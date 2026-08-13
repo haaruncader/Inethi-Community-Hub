@@ -1,0 +1,45 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+.navbar{
+    background-color: #5498ba;
+    padding: 17px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+.navbar .logo{
+    font-size: 30px;
+    color: #fff;
+}
+
+.navbar ul{
+    list-style: none;
+    display: flex;
+    gap: 30px;
+
+}
+
+.navbar ul li a:hover{
+    color: 1a33340;
+}
+
+.hero{
+    height: 100vh;
+    background-image: url('../images.img.jpg');
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    color: #fff;
+}
