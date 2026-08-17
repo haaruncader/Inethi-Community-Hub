@@ -16,9 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from accounts.views import landing_page
+from django.contrib.auth.views import LogoutView
+from accounts import views as account_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', landing_page, name='landing_page'),
+    path('', account_views.landing_page, name='landing'),
+    path('signup/', account_views.signup, name='signup'),
+    path('login/', account_views.EmailLoginView.as_view(), name='login'),
+    path('logout/', LogoutView.as_view(), name='logout'),
 ]

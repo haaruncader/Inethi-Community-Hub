@@ -40,8 +40,13 @@ INSTALLED_APPS = [
     
     # Local Apps
     'accounts',
-    'adverts'
+
 ]
+
+AUTH_USER_MODEL = 'accounts.User'
+LOGIN_REDIRECT_URL = 'landing'
+LOGOUT_REDIRECT_URL = "landing"
+LOGIN_URL = 'LOGIN'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -76,15 +81,16 @@ WSGI_APPLICATION = 'comhub.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
+
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'comhub_db',
-        'USER': 'root',
-        'PASSWORD': 'capstonePassword',
-        'HOST': '127.0.0.1',
-        'PORT': '3306',
-    }
+   'default': {
+       'ENGINE': 'django.db.backends.mysql',
+       'NAME': 'comhub_db',
+       'USER': 'root',
+     'PASSWORD': 'capstonePassword',
+       'HOST': '127.0.0.1',
+       'PORT': '3306',
+ }
 }
 
 # Password validation
