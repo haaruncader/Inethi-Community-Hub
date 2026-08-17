@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="auth-container">
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            <h2>Create an account</h2>
+
+            <label for="id_email">Email</label>
+            <input type="email" name="email" id="id_email" placeholder="you@example.com" required autofocus>
+
+            <label for="id_password1">Password</label>
+            <input type="password" name="password1" id="id_password1" placeholder="••••••••" required>
+
+            <label for="id_password2">Confirm password</label>
+            <input type="password" name="password2" id="id_password2" placeholder="••••••••" required>
+
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <p class="error">{{ error }}</p>
+                {% endfor %}
+            {% endfor %}
+
+            <button type="submit">Sign Up</button>
+            <p>Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+        </form>
+    </div>
+</body>
+</html>
