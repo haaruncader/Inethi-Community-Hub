@@ -9,15 +9,15 @@ class UserManager(BaseUserManager):
             raise ValueError("email is required")
         email = self.normalize_email(email)
         user = self.model(email= email, **extra_fields)
-        user.set_password(password)
+        user.set_password(password)            
         user.save()
-        return user
-    
-    def create_superuser(self, emial, password=None, **extra_fields):
+        return use
+                                                                    
+    def create_superuser(self, email, password=None, **extra_fields):
         extra_fields.setdefault("is_staff", True)
         extra_fields.setdefault("is_superuser", True)
-        return self.create_superuser(email, password, **extra_fields)
-    
+        return self.create_user(email, password, **extra_fields)
+                                                                                                    
 class User(AbstractUser):
     username = None
     email = models.EmailField(unique=True)
@@ -25,6 +25,6 @@ class User(AbstractUser):
     REQUIRED_FIELDS = []
     objects = UserManager()
 
-    def __str__(self):
-        return self.email
+def __str__(self):
+return self.email
 
