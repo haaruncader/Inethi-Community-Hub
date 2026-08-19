@@ -1,5 +1,6 @@
 from django import forms
 from .models import Advert
+from .models import Application
 
 class AdvertForm(forms.ModelForm):
     class Meta:
@@ -19,4 +20,14 @@ class AdvertForm(forms.ModelForm):
             'skills_needed': forms.TextInput(attrs={'placeholder': 'e.g. Python, MySQL, Design'}),
             'duration': forms.TextInput(attrs={'placeholder': 'e.g. 2 weeks, 1-3 months'}),
             'budget_or_rate': forms.NumberInput(attrs={'placeholder': 'Amount in ZAR'}),
+        }    
+
+
+class ApplicationForm(forms.ModelForm):
+    class Meta:
+        model = Application
+        fields = ['full_name', 'phone_number']
+        widgets = {
+            'full_name': forms.TextInput(attrs={'placeholder': 'Full Name'}),
+            'phone_number': forms.TextInput(attrs={'placeholder': '082 123 4567'}),
         }

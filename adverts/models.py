@@ -40,3 +40,17 @@ class Advert(models.Model):
 
     def __str__(self):
         return f"{self.title} ({self.get_payment_type_display()} - R{self.budget_or_rate})"
+
+
+class Application(models.Model):
+    advert = models.ForeignKey(Advert, on_delete=models.CASCADE, related_name='applications')
+    applicant = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='job_applications')
+    full_name = models.CharField(max_length=100)
+    phone_number = models.CharField(max_length=20)
+    applied_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ('advert', 'applicant')  # Stops duplicate applications
+
+    def __str__(self):
+        return f"{self.full_name} -> {self.advert.title}"    
