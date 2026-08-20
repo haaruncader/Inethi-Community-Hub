@@ -1,21 +1,46 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
-from .models import User
+from .models import User, ResearcherApplication
+from django.utils import timezone
 
 # Register your models here.
 class CustomUserAdmin(UserAdmin):
     model = User
     fieldsets = (
         (None, {'fields': ('email', 'password')}),
+        ('Role', {'fields': ('role',)}),
         ('Permissions', {'fields': ('is_staff', 'is_active', 'is_superuser')}),
      )
 
     add_fieldsets = (
-        (None, {'classes': ('wide',), 'fields': ('email', 'password1', 'password2')}),
+        (None, {'classes': ('wide',), 'fields': ('email', 'password1', 'password2','role')}),
     )
 
     list_display = ('email', 'is_staff')
     ordering = ('email',)
     search_fields = ('email',)
 
+class ResearcherApplicationAdmin(admin.ModelAdmin):
+    list_display = ('user', 'institution', 'research_area', 'status', 'submitted_at')
+    list_filter = ('status',)
+    actions = ['approve_applications', 'reject_applications']
+
+    @admin.action(description="Approve selected applications")
+    def approve_applications(self, request, queryset):
+        for application in queryset.filter(status='pending'):
+            application.status = 'approved'
+            application.reviewed_at = timezone.now()
+            application.reviewed_by = request.user
+            application.save()
+            application.user.role = 'researcher'
+            application.user.save()
+
+    @admin.action(description="Reject selected applications")
+    def reject_applications(self, request, queryset):
+        queryset.filter(status='pending').update(
+            status='rejected', reviewed_at=timezone.now(), reviewed_by=request.user
+        )
+
+
 admin.site.register(User, CustomUserAdmin)
+admin.site.register(ResearcherApplication, ResearcherApplicationAdmin)
