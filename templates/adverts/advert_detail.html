@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <!-- Navigation & Messages -->
+        <a href="{% url 'advert_list' %}" class="btn btn-outline-secondary btn-sm mb-3">
+            &larr; Back to Jobs
+        </a>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Job Details Card -->
+        <div class="card bg-white p-4 mb-4 border">
+            <span class="text-muted small">Posted {{ advert.created_at|timesince }} ago</span>
+            <h2 class="fw-bold my-2">{{ advert.title }}</h2>
+
+            <div class="text-muted mb-3">
+                <span class="fw-bold text-dark">{{ advert.get_payment_type_display }}: R{{ advert.budget_or_rate }}</span>
+                &nbsp;•&nbsp;
+                <span>{{ advert.get_experience_level_display }}</span>
+                &nbsp;•&nbsp;
+                <span>Duration: {{ advert.duration }}</span>
+            </div>
+
+            <hr>
+
+            <h6 class="fw-bold text-dark">Job Description</h6>
+            <p class="text-secondary mb-4">{{ advert.summary }}</p>
+
+            <h6 class="fw-bold text-dark">Skills Needed</h6>
+            <div class="d-flex flex-wrap gap-2 mb-4">
+                <span class="badge bg-light text-dark border fs-6">{{ advert.skills_needed }}</span>
+            </div>
+
+            <div class="text-muted small pt-2 border-top">
+                <span>Posted by: <strong>{{ advert.author.email }}</strong></span>
+            </div>
+        </div>
+
+        <!-- Section: Employer View vs. Job Seeker View -->
+        {% if user == advert.author %}
+            <!-- EMPLOYER VIEW: Applicants List -->
+            <div class="card p-4 border bg-white">
+                <h5 class="fw-bold mb-3">Received Applications ({{ total_applications }})</h5>
+                {% if applications %}
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Full Name</th>
+                                    <th>Phone Number</th>
+                                    <th>Applied Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for app in applications %}
+                                    <tr>
+                                        <td><strong>{{ app.full_name }}</strong></td>
+                                        <td>{{ app.phone_number }}</td>
+                                        <td>{{ app.applied_at|date:"d M Y, H:i" }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted m-0">No one has applied for this job yet.</p>
+                {% endif %}
+            </div>
+
+        {% else %}
+            <!-- JOB SEEKER VIEW: Application Form -->
+            <div class="card p-4 border bg-white">
+                <h5 class="fw-bold mb-3">Apply for this Job</h5>
+
+                {% if has_applied %}
+                    <div class="alert alert-success mb-0">
+                        <strong>Application Submitted!</strong> You have already applied for this advert.
+                    </div>
+                {% else %}
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Full Name</label>
+                            <input type="text" name="full_name" class="form-control" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Phone Number</label>
+                            <input type="text" name="phone_number" class="form-control" placeholder="082 123 4567" required>
+                        </div>
+                        <button type="submit" class="btn btn-success px-4">Submit Application</button>
+                    </form>
+                {% endif %}
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

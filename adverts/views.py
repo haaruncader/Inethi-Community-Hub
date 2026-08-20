@@ -1,13 +1,32 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.db.models import Q
 from .models import Advert, Application
-from .forms import ApplicationForm
+from .forms import ApplicationForm, AdvertForm
+
+# def advert_list(request):
+#     """View to list all posted job adverts"""
+#     adverts = Advert.objects.all().order_by('-created_at')
+#     return render(request, 'adverts/advert_list.html', {'adverts': adverts})
+
 
 def advert_list(request):
-    """View to list all posted job adverts"""
+    """View to list and search all posted job adverts"""
+    query = request.GET.get('q', '').strip()
     adverts = Advert.objects.all().order_by('-created_at')
-    return render(request, 'adverts/advert_list.html', {'adverts': adverts})
+
+    if query:
+        adverts = adverts.filter(
+            Q(title__icontains=query) |
+            Q(summary__icontains=query) |
+            Q(skills_needed__icontains=query)
+        )
+
+    return render(request, 'adverts/advert_list.html', {
+        'adverts': adverts,
+        'query': query
+    })
 
 @login_required
 def advert_detail(request, pk):
@@ -41,4 +60,33 @@ def advert_detail(request, pk):
         'has_applied': has_applied,
         'total_applications': advert.applications.count(),
         'applications': advert.applications.all() if advert.author == request.user else None
+    })
+
+
+@login_required
+def advert_create(request):
+    """View to post a new job listing"""
+    if request.method == 'POST':
+        form = AdvertForm(request.POST)
+        if form.is_valid():
+            advert = form.save(commit=False)
+            advert.author = request.user
+            advert.save()
+            messages.success(request, "Job advert created successfully!")
+            return redirect('advert_detail', pk=advert.pk)
+    else:
+        form = AdvertForm()
+
+    return render(request, 'adverts/advert_form.html', {'form': form})    
+
+
+@login_required
+def profile_view(request):
+    """User profile page showing posted jobs and job applications"""
+    posted_adverts = Advert.objects.filter(author=request.user).order_by('-created_at')
+    my_applications = Application.objects.filter(applicant=request.user).select_related('advert').order_by('-applied_at')
+
+    return render(request, 'adverts/profile.html', {
+        'posted_adverts': posted_adverts,
+        'my_applications': my_applications,
     })

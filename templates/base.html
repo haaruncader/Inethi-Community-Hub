@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComHub - Job Marketplace</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body { 
+            background-color: #f7f9fa; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+            padding-bottom: 80px; /* Prevents bottom navigation from covering content */
+        }
+        .job-card { border-radius: 8px; border: 1px solid #e0e0e0; transition: box-shadow 0.2s ease; }
+        .job-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .badge-skill { background-color: #f2f4f6; color: #5e6d55; font-weight: 500; border-radius: 12px; padding: 6px 12px; }
+        .bottom-nav { background-color: #ffffff; border-top: 1px solid #e0e0e0; z-index: 1030; }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-success fs-4" href="{% url 'advert_list' %}">ComHub</a>
+            <div class="d-flex align-items-center gap-3">
+                {% if user.is_authenticated %}
+                    <span class="text-muted small">{{ user.email }}</span>
+                {% else %}
+                    <a href="/admin/login/" class="btn btn-outline-success btn-sm">Log In</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Block -->
+    <div class="container my-4">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Sticky Bottom Navigation Bar -->
+    <nav class="navbar fixed-bottom bottom-nav shadow-lg">
+        <div class="container d-flex justify-content-around py-1">
+            <!-- Left: Survey -->
+            <a href="#" class="text-center text-decoration-none text-secondary flex-fill">
+                <i class="bi bi-clipboard-data fs-4 d-block"></i>
+                <span class="small fw-semibold">Survey</span>
+            </a>
+            <!-- Middle: Post Job -->
+            <a href="{% url 'advert_create' %}" class="text-center text-decoration-none text-success flex-fill">
+                <i class="bi bi-plus-circle-fill fs-3 d-block"></i>
+                <span class="small fw-bold">Post Job</span>
+            </a>
+            <!-- Right: Profile -->
+            <a href="{% url 'profile' %}" class="text-center text-decoration-none text-secondary flex-fill">
+                <i class="bi bi-person-circle fs-4 d-block"></i>
+                <span class="small fw-semibold">Profile</span>
+            </a>
+        </div>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
