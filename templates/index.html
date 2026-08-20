@@ -1,27 +1,16 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'base.html' %}
 
-<head>
-    <meta charset="UTF-8">
-    <title>Website Landing Page</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{% static 'style.css' %}">
-</head>
-<body>
-    <header class="navbar">
-        <h1 class="logo">iNethi</h1>
-        <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Services</a></li>
-            <li><a href="#">Contact</a></li>
-        </ul>
-    </header>
-    <section class="hero">
-        <h1>Welcome to iNethi</h1>
-        <p>iNethi seeks to work with communities to co-design a content sharing and services platform for community wireless networks</p>
-        <a href="#" class="btn">Get Started</a>
-    </section>
-</body>
-</html>
+{% block content %}
+<div class="row justify-content-center text-center py-5">
+    <div class="col-lg-8">
+        <h1 class="display-4 fw-bold text-success mb-3">Welcome to iNethi ComHub</h1>
+        <p class="lead text-secondary mb-4">
+            A community-driven marketplace connecting local talent with project opportunities.
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{% url 'advert_list' %}" class="btn btn-success btn-lg px-4">Browse Jobs</a>
+            <a href="/admin/" class="btn btn-outline-secondary btn-lg px-4">Post a Job</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
