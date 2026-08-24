@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block content %}
 <div class="row justify-content-center text-center py-5">
@@ -13,4 +14,16 @@
         </div>
     </div>
 </div>
+
+<div class="row justify-content-center text-center py-4">
+    <div class="col-lg-8">
+        <h2 class="fw-bold mb-3">How It Works</h2>
+        <video class="w-100 rounded" controls preload="metadata" playsinline>
+            <source src="{% static 'videos/explainer.mp4' %}" type="video/mp4">
+            Your browser doesnt support video playback.
+        </video>
+    </div>
+</div>
+    
+
 {% endblock %}

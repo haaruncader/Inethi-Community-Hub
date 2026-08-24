@@ -28,7 +28,7 @@ urlpatterns = [
     path('apply-researcher/', account_views.apply_researcher, name='apply-researcher'),
     path('adverts/', include('adverts.urls')),
 
-    path('', advert_list, name='home'),
-    #path('', account_views.landing_page, name='landing'),
+    path('jobs', advert_list, name='home'),
+    path('', account_views.landing_page, name='landing'),
 ]
 
