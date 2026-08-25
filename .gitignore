@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 .env
 *.sqlite3static/videos/*.mp4
+*.sqlite3
+db.sqlite3
