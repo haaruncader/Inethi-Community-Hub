@@ -4,6 +4,16 @@
 <div class="row justify-content-center">
     <div class="col-md-10">
 
+        <!-- Display Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show mb-4" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
         <!-- Account Info Header -->
         <div class="card p-4 bg-white border mb-4 shadow-sm">
             <h3 class="fw-bold mb-1">My Profile</h3>
@@ -46,7 +56,15 @@
                                     {{ job.title }}
                                 </a>
                             </h5>
-                            <span class="badge bg-secondary">{{ job.applications.count }} Applicants</span>
+                            
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-secondary">{{ job.applications.count }} Applicants</span>
+                                
+                                <!-- Trigger Modal Button -->
+                                <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal{{ job.pk }}">
+                                    <i class="bi bi-trash"></i> Delete
+                                </button>
+                            </div>
                         </div>
 
                         <!-- Applicants Table -->
@@ -73,6 +91,29 @@
                             <p class="text-muted small m-0">No applications received yet.</p>
                         {% endif %}
                     </div>
+
+                    <!-- Styled Delete Modal for each job -->
+                    <div class="modal fade" id="deleteModal{{ job.pk }}" tabindex="-1" aria-labelledby="deleteModalLabel{{ job.pk }}" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 shadow">
+                                <div class="modal-header border-bottom-0 pb-0">
+                                    <h5 class="modal-title fw-bold text-dark" id="deleteModalLabel{{ job.pk }}">Delete Job Listing</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body py-3 text-secondary">
+                                    Are you sure you want to delete <strong>"{{ job.title }}"</strong>? This will permanently remove the listing and all submitted applications.
+                                </div>
+                                <div class="modal-footer border-top-0 pt-0">
+                                    <button type="button" class="btn btn-light px-4" data-bs-dismiss="modal">Cancel</button>
+                                    <form method="POST" action="{% url 'advert_delete' job.pk %}" class="d-inline">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-danger px-4">Delete Job</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                 {% endfor %}
             {% else %}
                 <p class="text-muted m-0">You haven't posted any jobs yet.</p>

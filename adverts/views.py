@@ -64,6 +64,18 @@ def advert_detail(request, pk):
 
 
 @login_required
+def advert_delete(request, pk):
+    """View to delete a job advert posted by the user"""
+    advert = get_object_or_404(Advert, pk=pk, author=request.user)
+    
+    if request.method == 'POST':
+        advert.delete()
+        messages.success(request, "Job advert deleted successfully!")
+        return redirect('profile')
+        
+    return redirect('profile')
+
+@login_required
 def advert_create(request):
     """View to post a new job listing"""
     if request.method == 'POST':
