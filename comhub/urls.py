@@ -30,5 +30,6 @@ urlpatterns = [
 
     path('jobs', advert_list, name='home'),
     path('', account_views.landing_page, name='landing'),
+    path('notifications/', include('notifications.urls'))
 ]
 

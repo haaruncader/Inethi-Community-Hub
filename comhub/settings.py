@@ -41,12 +41,13 @@ INSTALLED_APPS = [
     # Local Apps
     'accounts',
     'adverts',
+    'notifications',
 ]
 
 AUTH_USER_MODEL = 'accounts.User'
 LOGIN_REDIRECT_URL = '/adverts/'
 LOGOUT_REDIRECT_URL = '/'
-LOGIN_URL = 'LOGIN'
+LOGIN_URL = 'login'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -67,9 +68,12 @@ TEMPLATES = [
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
+                
+                'django.template.context_processors.debug',
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'notifications.context_processors.unread_notifications', 
             ],
         },
     },
@@ -80,23 +84,23 @@ WSGI_APPLICATION = 'comhub.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
-#DATABASES = {     
-#   'default':{ 
-#        'ENGINE': 'django.db.backends.sqlite3',         
-#        'NAME': BASE_DIR / 'db.sqlite3',     
-#       } 
-#}
-
-DATABASES = {
-   'default': {
-       'ENGINE': 'django.db.backends.mysql',
-       'NAME': 'comhub_db',
-       'USER': 'root',
-     'PASSWORD': 'capstonePassword',
-       'HOST': '127.0.0.1',
-       'PORT': '3306',
- }
+DATABASES = {     
+   'default':{ 
+        'ENGINE': 'django.db.backends.sqlite3',         
+        'NAME': BASE_DIR / 'db.sqlite3',     
+       } 
 }
+
+#DATABASES = {
+#   'default': {
+#       'ENGINE': 'django.db.backends.mysql',
+#       'NAME': 'comhub_db',
+#       'USER': 'root',
+#     'PASSWORD': 'capstonePassword',
+#       'HOST': '127.0.0.1',
+#       'PORT': '3306',
+# }
+#}
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
