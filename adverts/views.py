@@ -4,6 +4,7 @@ from django.contrib import messages
 from django.db.models import Q
 from .models import Advert, Application
 from .forms import ApplicationForm, AdvertForm
+from notifications.services import notify_user
 
 # def advert_list(request):
 #     """View to list all posted job adverts"""
@@ -49,6 +50,8 @@ def advert_detail(request, pk):
             application.advert = advert
             application.applicant = request.user
             application.save()
+            # notify advert creator of appliaction
+            notify_user(advert.author, f"{request.user} applied to your job: {advert.title}", 'job_activity', link=f'/adverts/{advert.pk}/')
             messages.success(request, "Application submitted successfully!")
             return redirect('advert_detail', pk=pk)
     else:
@@ -78,6 +81,11 @@ def advert_delete(request, pk):
 @login_required
 def advert_create(request):
     """View to post a new job listing"""
+    # prevent regular users from posting jobs
+    if request.user.role not in ('admin', 'researcher'):
+        messages.error(request, 'Only researchers and admins can post jobs')
+        return redirect('advert_list')
+    
     if request.method == 'POST':
         form = AdvertForm(request.POST)
         if form.is_valid():

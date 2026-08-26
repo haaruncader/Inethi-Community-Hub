@@ -2,6 +2,7 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from .models import User, ResearcherApplication
 from django.utils import timezone
+from notifications.services import notify_user
 
 # Register your models here.
 class CustomUserAdmin(UserAdmin):
@@ -20,6 +21,7 @@ class CustomUserAdmin(UserAdmin):
     ordering = ('email',)
     search_fields = ('email',)
 
+
 class ResearcherApplicationAdmin(admin.ModelAdmin):
     list_display = ('user', 'institution', 'research_area', 'status', 'submitted_at')
     list_filter = ('status',)
@@ -28,18 +30,27 @@ class ResearcherApplicationAdmin(admin.ModelAdmin):
     @admin.action(description="Approve selected applications")
     def approve_applications(self, request, queryset):
         for application in queryset.filter(status='pending'):
+            if not application.user.email:
+                self.message_user(request, f"Cannot approve {application.user}: no email on file", level='error')
+                continue
+
             application.status = 'approved'
             application.reviewed_at = timezone.now()
             application.reviewed_by = request.user
             application.save()
+
             application.user.role = 'researcher'
             application.user.save()
 
+            notify_user(application.user, "Your researcher application was approved!", 'application_status')
+
     @admin.action(description="Reject selected applications")
     def reject_applications(self, request, queryset):
-        queryset.filter(status='pending').update(
-            status='rejected', reviewed_at=timezone.now(), reviewed_by=request.user
-        )
+        applications = queryset.filter(status='pending')
+        for application in applications:
+            notify_user(application.user, "Your researcher application has been rejected.", 'application_status')
+
+        applications.update(status='rejected', reviewed_at=timezone.now(), reviewed_by=request.user)
 
 
 admin.site.register(User, CustomUserAdmin)
