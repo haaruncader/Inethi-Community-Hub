@@ -23,9 +23,13 @@ class CustomUserAdmin(UserAdmin):
 
 
 class ResearcherApplicationAdmin(admin.ModelAdmin):
-    list_display = ('user', 'institution', 'research_area', 'status', 'submitted_at')
+    list_display = ('user', 'institution', 'research_area', 'motivation_preview', 'status', 'submitted_at')
     list_filter = ('status',)
     actions = ['approve_applications', 'reject_applications']
+
+    @admin.display(description="Motivation")
+    def motivation_preview(self, obj):
+        return(obj.motivation[:50] + '...') if len(obj.motivation) > 50 else obj.motivation
 
     @admin.action(description="Approve selected applications")
     def approve_applications(self, request, queryset):
