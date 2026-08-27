@@ -81,11 +81,6 @@ def advert_delete(request, pk):
 @login_required
 def advert_create(request):
     """View to post a new job listing"""
-    # prevent regular users from posting jobs
-    if request.user.role not in ('admin', 'researcher'):
-        messages.error(request, 'Only researchers and admins can post jobs')
-        return redirect('advert_list')
-    
     if request.method == 'POST':
         form = AdvertForm(request.POST)
         if form.is_valid():
@@ -97,7 +92,7 @@ def advert_create(request):
     else:
         form = AdvertForm()
 
-    return render(request, 'adverts/advert_form.html', {'form': form})    
+    return render(request, 'adverts/advert_form.html', {'form': form})   
 
 
 @login_required

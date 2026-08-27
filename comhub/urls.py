@@ -24,7 +24,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('signup/', account_views.signup, name='signup'),
     path('login/', account_views.EmailLoginView.as_view(), name='login'),
-    path('logout/', LogoutView.as_view(), name='logout'),
+    path('logout/', LogoutView.as_view(next_page='landing'), name='logout'),
     path('apply-researcher/', account_views.apply_researcher, name='apply-researcher'),
     path('adverts/', include('adverts.urls')),
 
