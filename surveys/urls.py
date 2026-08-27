@@ -1,0 +1,10 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.survey_list, name='survey_list'),
+    path('create/', views.survey_create, name='survey_create'),
+    path('dashboard/', views.survey_dashboard, name='survey_dashboard'),
+    path('<int:pk>/', views.survey_detail, name='survey_detail'),
+    path('<int:pk>/delete/', views.survey_delete, name='survey_delete'),
+]

@@ -7,6 +7,7 @@ class Notification(models.Model):
         ANNOUNCEMENT = 'announcement', 'Announcement'
         APPLICATION_STATUS = 'application_status', 'Researcher Application Status'
         JOB_ACTIVITY = 'job_activity', 'Job Activity'
+        SURVEY_ACTIVITY = 'survey_activity', 'Survey Activity'
 
     recipient = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='notifications')
     notification_type = models.CharField(max_length=30, choices=NotificationType.choices)

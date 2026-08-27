@@ -100,8 +100,12 @@ def profile_view(request):
     """User profile page showing posted jobs and job applications"""
     posted_adverts = Advert.objects.filter(author=request.user).order_by('-created_at')
     my_applications = Application.objects.filter(applicant=request.user).select_related('advert').order_by('-applied_at')
+    my_survey_signups = request.user.survey_signups.select_related('survey').order_by('-signed_up_at')
+    posted_surveys = request.user.surveys.all()
 
     return render(request, 'adverts/profile.html', {
         'posted_adverts': posted_adverts,
         'my_applications': my_applications,
+        'my_survey_signups': my_survey_signups,
+        'posted_surveys': posted_surveys,
     })
