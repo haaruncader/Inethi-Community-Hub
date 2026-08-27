@@ -7,12 +7,25 @@ class SignUpForm(UserCreationForm):
         model = User
         fields = ('email',)
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs['class'] = 'form-control'
 
 class LoginForm(AuthenticationForm):
     username = forms.EmailField(label='Email')
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs['class'] = 'form-control'
+
 class ResearcherApplicationForm(forms.ModelForm):
     class Meta:
         model = ResearcherApplication
-        fields =('institution', 'research_area', 'motivation')
-        
+        fields = ('institution', 'research_area', 'motivation')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs['class'] = 'form-control'
