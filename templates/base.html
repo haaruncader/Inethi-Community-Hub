@@ -14,8 +14,8 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
             padding-bottom: 90px;
         }
-        .job-card { border-radius: 8px; border: 1px solid #e0e0e0; transition: box-shadow 0.2s ease; }
-        .job-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .job-card { border-radius: 8px; border: 1px solid #e0e0e0; transition: box-shadow 0.3s ease; }
+        .job-card:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); }
         .badge-skill { background-color: #fff3cd; color: #856404; font-weight: 500; border-radius: 12px; padding: 6px 12px; }
         .bottom-nav { background-color: #ffffff; border-top: 1px solid #e0e0e0; z-index: 1030; }
         
@@ -49,12 +49,12 @@
             </div>
 
             <!-- Top-Center: ComHub Logo -->
-            <a class="navbar-brand fw-bold text-success fs-3 m-0 position-absolute start-50 translate-middle-x" href="{% url 'advert_list' %}">
+            <a  class="navbar-brand fw-bold text-success fs-3 m-0 position-absolute start-50 translate-middle-x" 
+                href="{% if user.is_authenticated %}{% url 'advert_list' %}{% else %}/{% endif %}">
                 ComHub
             </a>
 
-            <!-- Top-Right: Hamburger Menu (Settings & Logout) -->
-            <!-- Top-Right: Notifications + Hamburger Menu -->        
+            <!-- Top-Right: Hamburger Menu (Settings & Logout) -->       
             <div class="d-flex align-items-center gap-2">
                 {% if unread_notification_count > 0 %}
                     <a href="{% url 'notification_list' %}" class="btn btn-light border-0 p-1 position-relative" aria-label="Notifications">
