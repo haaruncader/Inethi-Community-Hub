@@ -1,5 +1,6 @@
 from django.db import models
 from django.conf import settings
+from django.core.validators import MinValueValidator
 
 class Advert(models.Model):
     EXPERIENCE_CHOICES = [
@@ -17,6 +18,13 @@ class Advert(models.Model):
         ('ONE_TIME', 'One-time project'),
         ('ONGOING', 'Ongoing project'),
     ]
+
+    budget_or_rate = models.DecimalField(
+        max_digits=10, 
+        decimal_places=2, 
+        validators=[MinValueValidator(0)],
+        help_text="Rate or price in ZAR"
+    )
 
     # Job Provider Info
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='adverts')

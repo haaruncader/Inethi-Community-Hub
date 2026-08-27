@@ -8,6 +8,9 @@ class SurveyForm(forms.ModelForm):
         for field in self.fields.values():
             field.widget.attrs.setdefault('class', 'form-control')
 
+        self.fields['is_active'].widget.attrs['class'] = 'form-check-input'
+        self.fields['is_active'].widget.attrs['role'] = 'switch'
+
     class Meta:
         model = Survey
         fields = [
