@@ -52,3 +52,7 @@ def apply_researcher(request):
         form = ResearcherApplicationForm()
 
     return render(request, 'apply-researcher.html', {'form': form})
+
+
+def settings_view(request):
+    return render(request, 'settings.html')
