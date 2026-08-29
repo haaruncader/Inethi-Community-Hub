@@ -32,5 +32,6 @@ urlpatterns = [
     path('', account_views.landing_page, name='landing'),
     path('notifications/', include('notifications.urls')),
     path('surveys/', include('surveys.urls')),
+    path('stats/', include('stats.urls')),
 ]
 

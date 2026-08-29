@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="fw-bold mb-4">Community Stats</h2>
+
+<div class="row g-3">
+    <div class="col-6 col-md-3">
+        <div class="card text-center p-3 border bg-white">
+            <span class="fs-2 fw-bold text-success">{{ stats.user_count }}</span>
+            <span class="text-muted small">Users</span>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center p-3 border bg-white">
+            <span class="fs-2 fw-bold text-success">{{ stats.researcher_count }}</span>
+            <span class="text-muted small">Researchers</span>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center p-3 border bg-white">
+            <span class="fs-2 fw-bold text-success">{{ stats.job_count }}</span>
+            <span class="text-muted small">Jobs Posted</span>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center p-3 border bg-white">
+            <span class="fs-2 fw-bold text-success">{{ stats.survey_count }}</span>
+            <span class="text-muted small">Surveys Posted</span>
+        </div>
+    </div>
+</div>
+{% endblock %}
