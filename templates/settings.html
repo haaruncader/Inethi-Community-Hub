@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block bottom_nav %}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-4">
+    <div class="col-md-6 col-lg-5">
+        <h3 class="fw-bold mb-4">{% trans "Settings" %}</h3>
+
+        <!-- Section 1: Data Usage -->
+        <div class="card border-0 shadow-sm rounded-3 mb-3">
+            <div class="card-body">
+                <h6 class="fw-bold text-muted text-uppercase mb-3 small">{% trans "Data Usage" %}</h6>
+                <div class="form-check form-switch d-flex justify-content-between align-items-center ps-0">
+                    <label class="form-check-label fw-semibold" for="highDataSwitch">
+                        {% trans "High Data Mode" %}
+                    </label>
+                    <input class="form-check-input ms-auto" type="checkbox" id="highDataSwitch">
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Display -->
+        <div class="card border-0 shadow-sm rounded-3 mb-3">
+            <div class="card-body">
+                <h6 class="fw-bold text-muted text-uppercase mb-3 small">{% trans "Display" %}</h6>
+                <div class="form-check form-switch d-flex justify-content-between align-items-center ps-0">
+                    <label class="form-check-label fw-semibold" for="darkModeSwitch">
+                        {% trans "Dark Mode" %}
+                    </label>
+                    <input class="form-check-input ms-auto" type="checkbox" id="darkModeSwitch">
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Language -->
+        <div class="card border-0 shadow-sm rounded-3 mb-3">
+            <div class="card-body">
+                <h6 class="fw-bold text-muted text-uppercase mb-3 small">{% trans "Language" %}</h6>
+                <form action="{% url 'set_language' %}" method="post">
+                    {% csrf_token %}
+                    <select name="language" onchange="this.form.submit()" class="form-select border-0 bg-light fw-semibold">
+                        {% get_current_language as CURRENT_LANG %}
+                        {% get_available_languages as LANGUAGES %}
+                        {% for lang_code, lang_name in LANGUAGES %}
+                            <option value="{{ lang_code }}" {% if lang_code == CURRENT_LANG %}selected{% endif %}>
+                                {{ lang_name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </form>
+            </div>
+        </div>
+
+        <!-- Back Link -->
+        <div class="text-center mt-4">
+            <a href="javascript:history.back()" class="text-dark text-decoration-none small">
+                <i class="bi bi-arrow-left me-1"></i> {% trans "Back" %}
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

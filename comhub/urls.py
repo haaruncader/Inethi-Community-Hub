@@ -19,6 +19,7 @@ from django.urls import include, path
 from django.contrib.auth.views import LogoutView
 from accounts import views as account_views
 from adverts.views import advert_list
+from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -27,11 +28,12 @@ urlpatterns = [
     path('logout/', LogoutView.as_view(next_page='landing'), name='logout'),
     path('apply-researcher/', account_views.apply_researcher, name='apply-researcher'),
     path('adverts/', include('adverts.urls')),
-
     path('jobs', advert_list, name='home'),
     path('', account_views.landing_page, name='landing'),
     path('notifications/', include('notifications.urls')),
     path('surveys/', include('surveys.urls')),
+    path('i18n/', include('django.conf.urls.i18n')),
+    path('settings/', account_views.settings_view, name='settings'),
     path('stats/', include('stats.urls')),
     path('workshops/', include('workshops.urls')),
 ]

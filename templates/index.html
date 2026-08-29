@@ -1,12 +1,19 @@
 {% extends 'base.html' %}
+{% load i18n %}
 
-<!-- Minimal Public Header (No Post Job, No Hamburger Menu) -->
 {% block navbar %}
-<nav class="navbar navbar-light bg-white border-bottom py-3">
-    <div class="container justify-content-center">
-        <a class="navbar-brand fw-bold text-success fs-3 m-0" href="/">
+<nav class="navbar navbar-light bg-white border-bottom sticky-top py-2">
+    <div class="container position-relative d-flex justify-content-between align-items-center">
+        <div></div>
+        <a class="navbar-brand fw-bold text-success fs-3 m-0 position-absolute start-50 translate-middle-x" href="/">
             ComHub
         </a>
+        <div>
+            <a href="{% url 'settings' %}" class="btn btn-light border-0 text-secondary fw-semibold d-flex align-items-center gap-1">
+                <i class="bi bi-gear fs-5"></i>
+                <span class="d-none d-sm-inline">{% trans "Settings" %}</span>
+            </a>
+        </div>                                          
     </div>
 </nav>
 {% endblock %}
@@ -36,13 +43,13 @@
     <div class="col-lg-8">
         
         <!-- Hero Section -->
-        <h1 class="display-4 fw-bold text-success mb-3">Welcome to iNethi ComHub</h1>
+        <h1 class="display-4 fw-bold text-success mb-3">{% trans "Welcome to ComHub" %}</h1>
         <p class="lead text-secondary mb-5 px-md-4">
-            A community-driven marketplace connecting local talent with project opportunities.
+            {% trans "A community-driven marketplace connecting local talent with project opportunities." %}
         </p>
 
         <!-- Role Selection Header -->
-        <h5 class="fw-bold text-dark mb-3">To get started, select your role:</h5>
+        <h5 class="fw-bold text-dark mb-3">{% trans "To get started, select your role:" %}</h5>
 
         <!-- Role Choice Cards -->
         <div class="row g-3 justify-content-center mb-4" id="role-cards-container">
@@ -50,8 +57,8 @@
                 <div class="card role-card p-4 h-100 rounded-3" onclick="selectRole('community', 'Community Member')">
                     <div class="card-body py-2">
                         <i class="bi bi-people-fill text-success fs-1 mb-2 d-block"></i>
-                        <h5 class="fw-bold text-dark mb-1">I'm a Community Member</h5>
-                        <p class="text-muted small m-0">Browse local jobs or offer your services to projects.</p>
+                        <h5 class="fw-bold text-dark mb-1">{% trans "I'm a Community Member" %}</h5>
+                        <p class="text-muted small m-0">{% trans "Browse local jobs or offer your services to projects." %}</p>
                     </div>
                 </div>
             </div>
@@ -60,8 +67,8 @@
                 <div class="card role-card p-4 h-100 rounded-3" onclick="selectRole('researcher', 'Researcher')">
                     <div class="card-body py-2">
                         <i class="bi bi-journal-bookmark-fill text-success fs-1 mb-2 d-block"></i>
-                        <h5 class="fw-bold text-dark mb-1">I'm a Researcher</h5>
-                        <p class="text-muted small m-0">Post opportunities or participate in community surveys.</p>
+                        <h5 class="fw-bold text-dark mb-1">{% trans "I'm a Researcher" %}</h5>
+                        <p class="text-muted small m-0">{% trans "Post opportunities or participate in community surveys." %}</p>
                     </div>
                 </div>
             </div>
@@ -69,19 +76,19 @@
 
         <!-- Dynamic Login/Signup Options (Hidden until role selected) -->
         <div id="auth-section" class="d-none bg-white p-4 rounded-3 border shadow-sm mb-5">
-            <p class="text-muted small mb-2">Continuing as <strong id="selected-role-name" class="text-success"></strong></p>
+            <p class="text-muted small mb-2">{% trans "Continuing as" %} <strong id="selected-role-name" class="text-success"></strong></p>
             
             <div class="d-flex justify-content-center gap-3 my-3">
                 <a id="login-btn" href="#" class="btn btn-success btn-lg px-4 fw-bold">
-                    Log In
+                    {% trans "Log In" %}
                 </a>
                 <a id="signup-btn" href="#" class="btn btn-outline-success btn-lg px-4 fw-bold">
-                    Sign Up
+                    {% trans "Sign Up" %}
                 </a>
             </div>
 
             <button type="button" class="btn btn-link text-secondary text-decoration-none small" onclick="resetRoleSelection()">
-                &larr; Choose a different role
+                &larr; {% trans "Choose a different role" %}
             </button>
         </div>
 
@@ -89,13 +96,13 @@
 
         <!-- How It Works Section (Below the Fold, low data usage) -->
         <div class="py-3">
-            <h3 class="fw-bold text-dark mb-3">How It Works</h3>
-            <p class="text-secondary mb-4">Watch this short overview to learn how ComHub empowers local wireless communities.</p>
+            <h3 class="fw-bold text-dark mb-3">{% trans "How It Works" %}</h3>
+            <p class="text-secondary mb-4">{% trans "Watch this short overview to learn how ComHub empowers local wireless communities." %}</p>
             
             <div class="ratio ratio-16x9 rounded-3 shadow-sm border overflow-hidden bg-black mx-auto" style="max-width: 720px;">
                 <video controls preload="none" poster="https://via.placeholder.com/720x405?text=ComHub+Overview+Video">
                     <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
+                    {% trans "Your browser does not support the video tag." %}
                 </video>
             </div>
         </div>

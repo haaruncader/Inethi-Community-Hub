@@ -1,0 +1,112 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-29 17:35+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\templates\index.html:14 .\templates\settings.html:9
+msgid "Settings"
+msgstr "Instellings"
+
+#: .\templates\index.html:46
+msgid "Welcome to ComHub"
+msgstr "Welkom by ComHub"
+
+#: .\templates\index.html:48
+msgid ""
+"A community-driven marketplace connecting local talent with project "
+"opportunities."
+msgstr ""
+"'n Gemeenskapsgedrewe markplek wat plaaslike talent met projekgeleenthede "
+"verbind."
+
+#: .\templates\index.html:52
+msgid "To get started, select your role:"
+msgstr "Om te begin, kies jou rol:"
+
+#: .\templates\index.html:60
+msgid "I'm a Community Member"
+msgstr "Ek is 'n gemeenskapslid"
+
+#: .\templates\index.html:61
+msgid "Browse local jobs or offer your services to projects."
+msgstr ""
+"Blaai deur plaaslike werksgeleenthede of bied jou dienste aan projekte."
+
+#: .\templates\index.html:70
+msgid "I'm a Researcher"
+msgstr "Ek is 'n navorser"
+
+#: .\templates\index.html:71
+msgid "Post opportunities or participate in community surveys."
+msgstr "Plaas geleenthede of neem aan gemeenskapsopnames deel."
+
+#: .\templates\index.html:79
+msgid "Continuing as"
+msgstr "Gaan voort as"
+
+#: .\templates\index.html:83
+msgid "Log In"
+msgstr "Meld aan"
+
+#: .\templates\index.html:86
+msgid "Sign Up"
+msgstr "Registreer"
+
+#: .\templates\index.html:91
+msgid "Choose a different role"
+msgstr "Kies 'n ander rol"
+
+#: .\templates\index.html:99
+msgid "How It Works"
+msgstr "Hoe dit werk"
+
+#: .\templates\index.html:100
+msgid ""
+"Watch this short overview to learn how ComHub empowers local wireless "
+"communities."
+msgstr ""
+"Kyk na hierdie kort oorsig om te leer hoe ComHub plaaslike draadlose "
+"gemeenskappe bemagtig."
+
+#: .\templates\index.html:105
+msgid "Your browser does not support the video tag."
+msgstr "Jou blaaier ondersteun nie die videotag nie."
+
+#: .\templates\settings.html:14
+msgid "Data Usage"
+msgstr "Datagebruik"
+
+#: .\templates\settings.html:17
+msgid "High Data Mode"
+msgstr "Hoë Data Modus"
+
+#: .\templates\settings.html:27
+msgid "Display"
+msgstr "Vertoon"
+
+#: .\templates\settings.html:30
+msgid "Dark Mode"
+msgstr "Donker Modus"
+
+#: .\templates\settings.html:40
+msgid "Language"
+msgstr "Taal"
+
+#: .\templates\settings.html:59
+msgid "Back"
+msgstr "Terug"
