@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Book an Interview — {{ advert.title }}</h2>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+{% if my_slot %}
+    <div class="alert alert-success d-flex justify-content-between align-items-center">
+        <span>You're booked for {{ my_slot.start_time|date:"d M Y, H:i" }}.</span>
+        <a href="{% url 'reschedule_booking' my_slot.id %}" class="btn btn-sm btn-outline-secondary"
+           onclick="return confirm('Cancel this booking so you can pick a new time?');">
+            Reschedule
+        </a>
+    </div>
+{% else %}
+    <ul class="list-group">
+        {% for slot in available_slots %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                {{ slot.start_time|date:"d M Y, H:i" }} – {{ slot.end_time|date:"H:i" }}
+                <a href="{% url 'book_slot' slot.id %}" class="btn btn-sm btn-success"
+                   onclick="return confirm('Book this interview slot?');">
+                    Book
+                </a>
+            </li>
+        {% empty %}
+            <li class="list-group-item">No slots available yet — check back later.</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+{% endblock %}

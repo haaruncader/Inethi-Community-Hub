@@ -2,8 +2,8 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db.models import Q
-from .models import Advert, Application
-from .forms import ApplicationForm, AdvertForm
+from .models import Advert, Application, InterviewSlot
+from .forms import ApplicationForm, AdvertForm, InterviewSlotForm
 from notifications.services import notify_user
 
 # def advert_list(request):
@@ -61,6 +61,7 @@ def advert_detail(request, pk):
         'advert': advert,
         'form': form,
         'has_applied': has_applied,
+        'my_application': Application.objects.filter(advert=advert, applicant=request.user).first(),
         'total_applications': advert.applications.count(),
         'applications': advert.applications.all() if advert.author == request.user else None
     })
@@ -109,3 +110,172 @@ def profile_view(request):
         'my_survey_signups': my_survey_signups,
         'posted_surveys': posted_surveys,
     })
+
+@login_required
+def manage_interview_slots(request, pk):
+    """Job poster creates available interview slots for their advert"""
+    advert = get_object_or_404(Advert, pk=pk, author=request.user)
+
+    if request.method == 'POST':
+        form = InterviewSlotForm(request.POST)
+        if form.is_valid():
+            slot = form.save(commit=False)
+            slot.advert = advert
+            slot.save()
+            messages.success(request, "Interview slot added.")
+            return redirect('manage_interview_slots', pk=pk)
+    else:
+        form = InterviewSlotForm()
+
+    slots = advert.interview_slots.all()
+    return render(request, 'adverts/manage_interview_slots.html', {
+        'advert': advert,
+        'form': form,
+        'slots': slots,
+    })
+
+@login_required
+def accept_application(request, application_id):
+    application = get_object_or_404(Application, id=application_id, advert__author=request.user)
+    application.status = 'accepted'
+    application.save()
+
+    notify_user(
+        application.applicant,
+        f"Your application for {application.advert.title} was accepted! Choose an interview time.",
+        'job_activity',
+        link=f'/adverts/{application.advert.pk}/available-slots/'
+    )
+    messages.success(request, f"{application.full_name} has been accepted. They can now book an interview slot.")
+    return redirect('advert_detail', pk=application.advert.pk)
+
+
+@login_required
+def reject_application(request, application_id):
+    application = get_object_or_404(Application, id=application_id, advert__author=request.user)
+    application.status = 'rejected'
+    application.save()
+
+    notify_user(
+        application.applicant,
+        f"Your application for {application.advert.title} was not successful this time.",
+        'job_activity'
+    )
+    messages.success(request, f"{application.full_name} has been rejected.")
+    return redirect('advert_detail', pk=application.advert.pk)
+
+@login_required
+def view_available_slots(request, pk):
+    advert = get_object_or_404(Advert, pk=pk)
+    application = Application.objects.filter(advert=advert, applicant=request.user, status='accepted').first()
+
+    if not application:
+        messages.error(request, "You need to be accepted for this job before booking an interview.")
+        return redirect('advert_detail', pk=pk)
+
+    available_slots = advert.interview_slots.filter(is_booked=False)
+    my_slot = advert.interview_slots.filter(application=application).first()
+
+    return render(request, 'adverts/available_slots.html', {
+        'advert': advert,
+        'available_slots': available_slots,
+        'my_slot': my_slot,
+    })
+
+
+@login_required
+def book_slot(request, slot_id):
+    slot = get_object_or_404(InterviewSlot, id=slot_id, is_booked=False)
+    application = Application.objects.filter(advert=slot.advert, applicant=request.user, status='accepted').first()
+
+    if not application:
+        messages.error(request, "You need to be accepted for this job before booking an interview.")
+        return redirect('advert_detail', pk=slot.advert.pk)
+
+    already_booked = InterviewSlot.objects.filter(advert=slot.advert, application=application).exists()
+    if already_booked:
+        messages.error(request, "You've already booked an interview slot for this job.")
+        return redirect('view_available_slots', pk=slot.advert.pk)
+
+    slot.is_booked = True
+    slot.booked_by = request.user
+    slot.application = application
+    slot.save()
+
+    notify_user(
+        slot.advert.author,
+        f"{request.user} booked an interview for {slot.advert.title} on {slot.start_time:%d %b %Y %H:%M}",
+        'job_activity',
+        link=f'/adverts/{slot.advert.pk}/interview-slots/'
+    )
+    notify_user(
+        request.user,
+        f"Interview confirmed for {slot.advert.title} on {slot.start_time:%d %b %Y %H:%M}",
+        'job_activity',
+        link=f'/adverts/{slot.advert.pk}/available-slots/'
+    )
+
+    messages.success(request, "Interview booked!")
+    return redirect('view_available_slots', pk=slot.advert.pk)
+
+
+@login_required
+def my_interviews(request):
+    """Dashboard of all interviews the user is involved in, as applicant or poster"""
+    as_applicant = InterviewSlot.objects.filter(booked_by=request.user)
+    as_poster = InterviewSlot.objects.filter(advert__author=request.user, is_booked=True)
+
+    return render(request, 'adverts/my_interviews.html', {
+        'as_applicant': as_applicant,
+        'as_poster': as_poster,
+    })
+
+@login_required
+def cancel_slot(request, slot_id):
+    """Job author cancels a booked interview slot, freeing it back up"""
+    slot = get_object_or_404(InterviewSlot, id=slot_id, advert__author=request.user)
+
+    if slot.is_booked:
+        notify_user(
+            slot.booked_by,
+            f"Your interview for {slot.advert.title} on {slot.start_time:%d %b %Y %H:%M} was cancelled by the employer.",
+            'job_activity'
+        )
+
+    slot.is_booked = False
+    slot.booked_by = None
+    slot.application = None
+    slot.save()
+
+    messages.success(request, "Interview slot cancelled and freed up.")
+    return redirect('manage_interview_slots', pk=slot.advert.pk)
+
+
+@login_required
+def delete_slot(request, slot_id):
+    """Job author deletes an unbooked slot entirely"""
+    slot = get_object_or_404(InterviewSlot, id=slot_id, advert__author=request.user, is_booked=False)
+    slot.delete()
+    messages.success(request, "Slot removed.")
+    return redirect('manage_interview_slots', pk=slot.advert.pk)
+
+
+@login_required
+def reschedule_booking(request, slot_id):
+    """Applicant cancels their own booking, freeing the slot, so they can pick a different one"""
+    slot = get_object_or_404(InterviewSlot, id=slot_id, booked_by=request.user)
+
+    notify_user(
+        slot.advert.author,
+        f"{request.user} rescheduled their interview for {slot.advert.title} (was {slot.start_time:%d %b %Y %H:%M})",
+        'job_activity',
+        link=f'/adverts/{slot.advert.pk}/interview-slots/'
+    )
+
+    slot.is_booked = False
+    slot.booked_by = None
+    slot.application = None
+    slot.save()
+
+    messages.success(request, "Booking cancelled — pick a new time below.")
+    return redirect('view_available_slots', pk=slot.advert.pk)

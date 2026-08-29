@@ -1,6 +1,7 @@
 from django import forms
 from .models import Advert
 from .models import Application
+from .models import InterviewSlot
 
 class AdvertForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
@@ -59,3 +60,11 @@ class ApplicationForm(forms.ModelForm):
             'full_name': forms.TextInput(attrs={'placeholder': 'Full Name'}),
             'phone_number': forms.TextInput(attrs={'placeholder': '082 123 4567'}),
         }
+
+class InterviewSlotForm(forms.ModelForm):
+    class Meta:
+        model = InterviewSlot
+        fields = ('start_time', 'end_time')
+        widgets = {'start_time': forms.DateTimeInput(attrs={'type': 'datetime-local'}),
+                   'end_time': forms.DateTimeInput(attrs={'type': 'datetime-local'}),}
+                
