@@ -1,34 +1,74 @@
 {% extends 'base.html' %}
+{% load i18n %}
+
 {% block content %}
 <div class="row justify-content-center">
   <div class="col-lg-8">
-    <a href="{% url 'survey_list' %}" class="text-decoration-none">← Back to surveys</a>
+    <a href="{% url 'survey_list' %}" class="text-decoration-none">&larr; {% translate "Back to surveys" %}</a>
     <div class="card job-card mt-3">
       <div class="card-body p-4">
         <div class="d-flex justify-content-between gap-3">
-          <div><h1 class="h3">{{ survey.title }}</h1>{% if survey.topic %}<span class="badge-skill d-inline-block">{{ survey.topic }}</span>{% endif %}</div>
-          {% if survey.is_open %}<span class="badge bg-success align-self-start">Open</span>{% else %}<span class="badge bg-secondary align-self-start">Closed</span>{% endif %}
+          <div>
+            <h1 class="h3">{{ survey.title }}</h1>
+            {% if survey.topic %}<span class="badge-skill d-inline-block">{{ survey.topic }}</span>{% endif %}
+          </div>
+          {% if survey.is_open %}
+            <span class="badge bg-success align-self-start">{% translate "Open" %}</span>
+          {% else %}
+            <span class="badge bg-secondary align-self-start">{% translate "Closed" %}</span>
+          {% endif %}
         </div>
         <hr>
         <p class="mb-4">{{ survey.description|linebreaksbr }}</p>
         <dl class="row small">
-          <dt class="col-sm-4">Researcher</dt><dd class="col-sm-8">{{ survey.researcher.email }}</dd>
-          <dt class="col-sm-4">Estimated time</dt><dd class="col-sm-8">{{ survey.estimated_minutes }} minutes</dd>
-          <dt class="col-sm-4">Participants</dt><dd class="col-sm-8">{% if survey.participant_limit %}{{ survey.spots_left }} spot{{ survey.spots_left|pluralize }} remaining{% else %}No limit{% endif %}</dd>
-          {% if survey.closing_date %}<dt class="col-sm-4">Closes</dt><dd class="col-sm-8">{{ survey.closing_date }}</dd>{% endif %}
+          <dt class="col-sm-4">{% translate "Researcher" %}</dt>
+          <dd class="col-sm-8">{{ survey.researcher.email }}</dd>
+          
+          <dt class="col-sm-4">{% translate "Estimated time" %}</dt>
+          <dd class="col-sm-8">{% blocktranslate with minutes=survey.estimated_minutes %}{{ minutes }} minutes{% endblocktranslate %}</dd>
+          
+          <dt class="col-sm-4">{% translate "Participants" %}</dt>
+          <dd class="col-sm-8">
+            {% if survey.participant_limit %}
+              {% blocktranslate count count=survey.spots_left %}{{ count }} spot remaining{% plural %}{{ count }} spots remaining{% endblocktranslate %}
+            {% else %}
+              {% translate "No limit" %}
+            {% endif %}
+          </dd>
+          
+          {% if survey.closing_date %}
+            <dt class="col-sm-4">{% translate "Closes" %}</dt>
+            <dd class="col-sm-8">{{ survey.closing_date }}</dd>
+          {% endif %}
         </dl>
 
         {% if is_researcher_owner %}
-          <div class="alert alert-info">You posted this survey. You can see registered participants below.</div>
-          <h2 class="h5">Participants ({{ signups|length }})</h2>
-          {% for signup in signups %}<div class="border-bottom py-2">{{ signup.participant.email }} <span class="text-muted small">— {{ signup.signed_up_at }}</span></div>{% empty %}<p class="text-muted">No participants yet.</p>{% endfor %}
-          <form method="post" action="{% url 'survey_delete' survey.pk %}" class="mt-4">{% csrf_token %}<button class="btn btn-outline-danger" type="submit" onclick="return confirm('Delete this survey?')">Delete survey</button></form>
+          <div class="alert alert-info">{% translate "You posted this survey. You can see registered participants below." %}</div>
+          <h2 class="h5">{% blocktranslate count count=signups|length %}Participant ({{ count }}){% plural %}Participants ({{ count }}){% endblocktranslate %}</h2>
+          {% for signup in signups %}
+            <div class="border-bottom py-2">{{ signup.participant.email }} <span class="text-muted small">— {{ signup.signed_up_at }}</span></div>
+          {% empty %}
+            <p class="text-muted">{% translate "No participants yet." %}</p>
+          {% endfor %}
+          
+          {% translate "Delete this survey?" asvar confirm_delete %}
+          <form method="post" action="{% url 'survey_delete' survey.pk %}" class="mt-4">
+            {% csrf_token %}
+            <button class="btn btn-outline-danger" type="submit" onclick="return confirm('{{ confirm_delete|escapejs }}')">{% translate "Delete survey" %}</button>
+          </form>
         {% elif user.is_authenticated %}
-          {% if has_signed_up %}<button class="btn btn-success" disabled>Already signed up</button>
-          {% elif survey.is_open %}<form method="post">{% csrf_token %}<button class="btn btn-success" type="submit">Sign up for this survey</button></form>
-          {% else %}<button class="btn btn-secondary" disabled>Registration closed</button>{% endif %}
+          {% if has_signed_up %}
+            <button class="btn btn-success" disabled>{% translate "Already signed up" %}</button>
+          {% elif survey.is_open %}
+            <form method="post">
+              {% csrf_token %}
+              <button class="btn btn-success" type="submit">{% translate "Sign up for this survey" %}</button>
+            </form>
+          {% else %}
+            <button class="btn btn-secondary" disabled>{% translate "Registration closed" %}</button>
+          {% endif %}
         {% else %}
-          <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn-success">Log in to sign up</a>
+          <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn-success">{% translate "Log in to sign up" %}</a>
         {% endif %}
       </div>
     </div>

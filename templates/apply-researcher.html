@@ -1,17 +1,18 @@
 {% load static %}
+{% load i18n %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Apply to Become a Researcher</title>
+    <title>{% trans "Apply to Become a Researcher" %}</title>
     <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 <body>
     <div class="auth-container">
         <form method="post" class="auth-form">
             {% csrf_token %}
-            <h2>Apply to Become a Researcher</h2>
-            <p>Tell us a bit about your background and interests.</p>
+            <h2>{% trans "Apply to Become a Researcher" %}</h2>
+            <p>{% trans "Tell us a bit about your background and interests." %}</p>
 
             {% if messages %}
                 {% for message in messages %}
@@ -19,13 +20,13 @@
                 {% endfor %}
             {% endif %}
 
-            <label for="id_institution">Institution</label>
+            <label for="id_institution">{% trans "Institution" %}</label>
             {{ form.institution }}
 
-            <label for="id_research_area">Research area</label>
+            <label for="id_research_area">{% trans "Research area" %}</label>
             {{ form.research_area }}
 
-            <label for="id_motivation">Why do you want to become a researcher?</label>
+            <label for="id_motivation">{% trans "Why do you want to become a researcher?" %}</label>
             {{ form.motivation }}
 
             {% for field in form %}
@@ -34,7 +35,7 @@
                 {% endfor %}
             {% endfor %}
 
-            <button type="submit">Submit Application</button>
+            <button type="submit">{% trans "Submit Application" %}</button>
         </form>
     </div>
 </body>

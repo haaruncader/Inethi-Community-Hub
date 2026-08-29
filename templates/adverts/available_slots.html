@@ -1,6 +1,8 @@
 {% extends 'base.html' %}
+{% load i18n %}
+
 {% block content %}
-<h2>Book an Interview — {{ advert.title }}</h2>
+<h2>{% blocktranslate with title=advert.title %}Book an Interview — {{ title }}{% endblocktranslate %}</h2>
 
 {% if messages %}
     {% for message in messages %}
@@ -10,10 +12,11 @@
 
 {% if my_slot %}
     <div class="alert alert-success d-flex justify-content-between align-items-center">
-        <span>You're booked for {{ my_slot.start_time|date:"d M Y, H:i" }}.</span>
+        <span>{% blocktranslate with time=my_slot.start_time|date:"d M Y, H:i" %}You're booked for {{ time }}.{% endblocktranslate %}</span>
+        {% translate "Cancel this booking so you can pick a new time?" as cancel_confirm %}
         <a href="{% url 'reschedule_booking' my_slot.id %}" class="btn btn-sm btn-outline-secondary"
-           onclick="return confirm('Cancel this booking so you can pick a new time?');">
-            Reschedule
+           onclick="return confirm('{{ cancel_confirm|escapejs }}');">
+            {% translate "Reschedule" %}
         </a>
     </div>
 {% else %}
@@ -21,13 +24,14 @@
         {% for slot in available_slots %}
             <li class="list-group-item d-flex justify-content-between align-items-center">
                 {{ slot.start_time|date:"d M Y, H:i" }} – {{ slot.end_time|date:"H:i" }}
+                {% translate "Book this interview slot?" as book_confirm %}
                 <a href="{% url 'book_slot' slot.id %}" class="btn btn-sm btn-success"
-                   onclick="return confirm('Book this interview slot?');">
-                    Book
+                   onclick="return confirm('{{ book_confirm|escapejs }}');">
+                    {% translate "Book" %}
                 </a>
             </li>
         {% empty %}
-            <li class="list-group-item">No slots available yet — check back later.</li>
+            <li class="list-group-item">{% translate "No slots available yet — check back later." %}</li>
         {% endfor %}
     </ul>
 {% endif %}

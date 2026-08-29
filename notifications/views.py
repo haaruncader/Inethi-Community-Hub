@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.http import JsonResponse
+from django.utils.translation import gettext as _
 from .models import Notification, Announcement
 from .forms import AnnouncementForm
 from .services import notify_all_users
@@ -30,7 +31,7 @@ def mark_all_read(request):
 @login_required
 def create_announcement(request):
     if request.user.role not in ('admin', 'researcher'):
-        messages.error(request, "You don't have permission to post announcements.")
+        messages.error(request, _("You don't have permission to post announcements."))
         return redirect('landing')
 
     if request.method == 'POST':
@@ -41,11 +42,11 @@ def create_announcement(request):
             announcement.save()
 
             notify_all_users(
-                message=f"New announcement: {announcement.title}",
+                message=_("New announcement: %(title)s") % {'title': announcement.title},
                 notification_type='announcement',
                 exclude_user=request.user
             )
-            messages.success(request, "Announcement posted.")
+            messages.success(request, _("Announcement posted."))
             return redirect('landing')
     else:
         form = AnnouncementForm()

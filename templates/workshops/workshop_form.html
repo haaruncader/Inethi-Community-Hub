@@ -1,9 +1,11 @@
 {% extends 'base.html' %}
+{% load i18n %}
+
 {% block content %}
-<h2 class="fw-bold mb-3">Create a Workshop</h2>
+<h2 class="fw-bold mb-3">{% translate "Create a Workshop" %}</h2>
 <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit" class="btn btn-success">Create Workshop</button>
+    <button type="submit" class="btn btn-success">{% translate "Create Workshop" %}</button>
 </form>
 {% endblock %}

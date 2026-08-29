@@ -1,47 +1,46 @@
 from django.db import models
 from django.conf import settings
 from django.core.validators import MinValueValidator
+from django.utils.translation import gettext_lazy as _
 
 class Advert(models.Model):
     EXPERIENCE_CHOICES = [
-        ('BEGINNER', 'Beginner'),
-        ('INTERMEDIATE', 'Intermediate'),
-        ('EXPERT', 'Expert'),
+        ('BEGINNER', _('Beginner')),
+        ('INTERMEDIATE', _('Intermediate')),
+        ('EXPERT', _('Expert')),
     ]
 
     PAYMENT_CHOICES = [
-        ('HOURLY', 'Hourly Rate'),
-        ('FIXED', 'Fixed Price'),
+        ('HOURLY', _('Hourly Rate')),
+        ('FIXED', _('Fixed Price')),
     ]
 
     PROJECT_TYPE_CHOICES = [
-        ('ONE_TIME', 'One-time project'),
-        ('ONGOING', 'Ongoing project'),
+        ('ONE_TIME', _('One-time project')),
+        ('ONGOING', _('Ongoing project')),
     ]
-
-    budget_or_rate = models.DecimalField(
-        max_digits=10, 
-        decimal_places=2, 
-        validators=[MinValueValidator(0)],
-        help_text="Rate or price in ZAR"
-    )
 
     # Job Provider Info
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='adverts')
     title = models.CharField(max_length=200)
-    summary = models.TextField(help_text="Detailed job description")
+    summary = models.TextField(help_text=_("Detailed job description"))
     
     # Work Parameters
-    duration = models.CharField(max_length=100, help_text="e.g., 1-3 months, Less than 1 month")
+    duration = models.CharField(max_length=100, help_text=_("e.g., 1-3 months, Less than 1 month"))
     experience_level = models.CharField(max_length=20, choices=EXPERIENCE_CHOICES, default='BEGINNER')
     
     # Pricing
     payment_type = models.CharField(max_length=10, choices=PAYMENT_CHOICES, default='FIXED')
-    budget_or_rate = models.DecimalField(max_digits=10, decimal_places=2, help_text="Rate or price in ZAR")
+    budget_or_rate = models.DecimalField(
+        max_digits=10, 
+        decimal_places=2, 
+        validators=[MinValueValidator(0)],
+        help_text=_("Rate or price in ZAR")
+    )
     
     # Requirements & Categorization
     project_type = models.CharField(max_length=20, choices=PROJECT_TYPE_CHOICES, default='ONE_TIME')
-    skills_needed = models.CharField(max_length=255, help_text="e.g. Python, Django, Graphic Design")
+    skills_needed = models.CharField(max_length=255, help_text=_("e.g. Python, Django, Graphic Design"))
     
     # Timestamps
     created_at = models.DateTimeField(auto_now_add=True)
@@ -52,9 +51,9 @@ class Advert(models.Model):
 
 class Application(models.Model):
     class Status(models.TextChoices):
-        PENDING = 'pending', 'Pending'
-        ACCEPTED = 'accepted', 'Accepted'
-        REJECTED = 'rejection', "Rejected"
+        PENDING = 'pending', _('Pending')
+        ACCEPTED = 'accepted', _('Accepted')
+        REJECTED = 'rejection', _('Rejected')
 
     advert = models.ForeignKey(Advert, on_delete=models.CASCADE, related_name='applications')
     applicant = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='job_applications')
@@ -64,7 +63,7 @@ class Application(models.Model):
     applied_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        unique_together = ('advert', 'applicant')  # Stops duplicate applications
+        unique_together = ('advert', 'applicant')
 
     def __str__(self):
         return f"{self.full_name} -> {self.advert.title}"    
@@ -89,6 +88,5 @@ class InterviewSlot(models.Model):
         ordering = ['start_time']
 
     def __str__(self):
-        status = "Booked" if self.is_booked else "Available"
+        status = _("Booked") if self.is_booked else _("Available")
         return f"{self.advert.title} — {self.start_time:%d %b %Y %H:%M} ({status})"
-    

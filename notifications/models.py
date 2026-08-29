@@ -1,13 +1,13 @@
 from django.db import models
 from django.conf import settings
-
+from django.utils.translation import gettext_lazy as _
 
 class Notification(models.Model):
     class NotificationType(models.TextChoices):
-        ANNOUNCEMENT = 'announcement', 'Announcement'
-        APPLICATION_STATUS = 'application_status', 'Researcher Application Status'
-        JOB_ACTIVITY = 'job_activity', 'Job Activity'
-        SURVEY_ACTIVITY = 'survey_activity', 'Survey Activity'
+        ANNOUNCEMENT = 'announcement', _('Announcement')
+        APPLICATION_STATUS = 'application_status', _('Researcher Application Status')
+        JOB_ACTIVITY = 'job_activity', _('Job Activity')
+        SURVEY_ACTIVITY = 'survey_activity', _('Survey Activity')
 
     recipient = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='notifications')
     notification_type = models.CharField(max_length=30, choices=NotificationType.choices)
@@ -34,5 +34,3 @@ class Announcement(models.Model):
 
     def __str__(self):
         return self.title
-
-# Create your models here.
