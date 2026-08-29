@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{% url 'workshop_list' %}" class="btn btn-outline-secondary btn-sm mb-3">&larr; Back to Workshops</a>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+<div class="card bg-white p-4 mb-4 border">
+    <span class="text-muted small">{{ workshop.get_format_display }}</span>
+    <h2 class="fw-bold my-2">{{ workshop.title }}</h2>
+    <p class="text-secondary">{{ workshop.description }}</p>
+
+    <hr>
+
+    <p><strong>When:</strong> {{ workshop.start_time|date:"d M Y, H:i" }} – {{ workshop.end_time|date:"H:i" }}</p>
+    {% if workshop.format == 'in_person' %}
+        <p><strong>Location:</strong> {{ workshop.location }}</p>
+    {% else %}
+        <p><strong>Link:</strong> <a href="{{ workshop.online_link }}">{{ workshop.online_link }}</a></p>
+    {% endif %}
+    {% if workshop.capacity %}
+        <p><strong>Spots left:</strong> {{ workshop.spots_left }} / {{ workshop.capacity }}</p>
+    {% endif %}
+    <p class="text-muted small">Hosted by {{ workshop.researcher.email }}</p>
+</div>
+
+{% if user == workshop.researcher or user.role == 'admin' %}
+    {% if user == workshop.researcher %}
+        <a href="{% url 'workshop_attendees' workshop.pk %}" class="btn btn-outline-success btn-sm">View Attendees</a>
+    {% endif %}
+    <form method="post" action="{% url 'workshop_delete' workshop.pk %}" class="d-inline"
+          onsubmit="return confirm('Delete this workshop? This cannot be undone.');">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline-danger btn-sm">Delete Workshop</button>
+    </form>
+{% elif user.is_authenticated %}
+    {% if has_signed_up %}
+        <a href="{% url 'workshop_cancel_signup' workshop.pk %}" class="btn btn-outline-danger btn-sm"
+           onclick="return confirm('Cancel your signup?');">Cancel Signup</a>
+    {% elif workshop.is_open %}
+        <a href="{% url 'workshop_signup' workshop.pk %}" class="btn btn-success btn-sm">Sign Up</a>
+    {% else %}
+        <span class="text-muted">Signups closed</span>
+    {% endif %}
+{% else %}
+    <a href="{% url 'login' %}" class="btn btn-success btn-sm">Log in to sign up</a>
+{% endif %}
+{% endblock %}
