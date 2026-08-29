@@ -1,26 +1,28 @@
 {% extends 'base.html' %}
-{% block content %}
-<h2>My Interviews</h2>
+{% load i18n %}
 
-<h5>As Applicant</h5>
+{% block content %}
+<h2>{% translate "My Interviews" %}</h2>
+
+<h5>{% translate "As Applicant" %}</h5>
 <ul class="list-group mb-4">
     {% for slot in as_applicant %}
         <li class="list-group-item">
             {{ slot.advert.title }} — {{ slot.start_time|date:"d M Y, H:i" }}
         </li>
     {% empty %}
-        <li class="list-group-item">No upcoming interviews.</li>
+        <li class="list-group-item">{% translate "No upcoming interviews." %}</li>
     {% endfor %}
 </ul>
 
-<h5>As Job Poster</h5>
+<h5>{% translate "As Job Poster" %}</h5>
 <ul class="list-group">
     {% for slot in as_poster %}
         <li class="list-group-item">
-            {{ slot.advert.title }} with {{ slot.booked_by }} — {{ slot.start_time|date:"d M Y, H:i" }}
+            {% blocktranslate with title=slot.advert.title user=slot.booked_by time=slot.start_time|date:"d M Y, H:i" %}{{ title }} with {{ user }} — {{ time }}{% endblocktranslate %}
         </li>
     {% empty %}
-        <li class="list-group-item">No booked interviews yet.</li>
+        <li class="list-group-item">{% translate "No booked interviews yet." %}</li>
     {% endfor %}
 </ul>
 {% endblock %}

@@ -1,46 +1,47 @@
 {% extends 'base.html' %}
+{% load i18n %}
 
 {% block content %}
 <div class="row justify-content-center">
     <div class="col-md-8">
-        <a href="{% url 'home' %}" class="text-decoration-none">← Back to jobs</a>
+        <a href="{% url 'home' %}" class="text-decoration-none">&larr; {% translate "Back to jobs" %}</a>
         <div class="card p-4 bg-white border shadow-sm">
-            <h3 class="fw-bold mb-4">Post a Job Advert</h3>
+            <h3 class="fw-bold mb-4">{% translate "Post a Job Advert" %}</h3>
             <form method="POST">
                 {% csrf_token %}
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">Job Title</label>
+                    <label class="form-label fw-semibold">{% translate "Job Title" %}</label>
                     {{ form.title }}
                 </div>
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">Description</label>
+                    <label class="form-label fw-semibold">{% translate "Description" %}</label>
                     {{ form.summary }}
                 </div>
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">Payment Type</label>
+                    <label class="form-label fw-semibold">{% translate "Payment Type" %}</label>
                     {{ form.payment_type }}
                 </div>
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">Budget / Rate (ZAR)</label>
+                    <label class="form-label fw-semibold">{% translate "Budget / Rate (ZAR)" %}</label>
                     {{ form.budget_or_rate }}
                 </div>
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">Experience Level</label>
+                    <label class="form-label fw-semibold">{% translate "Experience Level" %}</label>
                     {{ form.experience_level }}
                 </div>
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">Duration</label>
+                    <label class="form-label fw-semibold">{% translate "Duration" %}</label>
                     {{ form.duration }}
                 </div>
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">Project Type</label>
+                    <label class="form-label fw-semibold">{% translate "Project Type" %}</label>
                     {{ form.project_type }}
                 </div>
                 <div class="mb-4">
-                    <label class="form-label fw-semibold">Skills Needed</label>
+                    <label class="form-label fw-semibold">{% translate "Skills Needed" %}</label>
                     {{ form.skills_needed }}
                 </div>
-                <button type="submit" class="btn btn-success btn-lg w-100">Publish Job Advert</button>
+                <button type="submit" class="btn btn-success btn-lg w-100">{% translate "Publish Job Advert" %}</button>
             </form>
         </div>
     </div>

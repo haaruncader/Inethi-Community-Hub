@@ -1,10 +1,12 @@
 {% extends 'base.html' %}
+{% load i18n %}
+
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2 class="fw-bold m-0">Workshops</h2>
+    <h2 class="fw-bold m-0">{% translate "Workshops" %}</h2>
     {% if user.is_authenticated and user.role in 'researcher,admin' %}
         <a href="{% url 'workshop_create' %}" class="btn btn-success btn-sm">
-            <i class="bi bi-plus-lg"></i> New Workshop
+            <i class="bi bi-plus-lg"></i> {% translate "New Workshop" %}
         </a>
     {% endif %}
 </div>
@@ -17,13 +19,15 @@
         </h5>
         <p class="text-secondary mb-2">{{ workshop.description|truncatewords:30 }}</p>
         <div class="text-muted small">
-            Hosted by {{ workshop.researcher.email }}
-            {% if workshop.capacity %} • {{ workshop.spots_left }} spots left{% endif %}
+            {% blocktranslate with email=workshop.researcher.email %}Hosted by {{ email }}{% endblocktranslate %}
+            {% if workshop.capacity %}
+                {% blocktranslate count count=workshop.spots_left %} • {{ count }} spot left{% plural %} • {{ count }} spots left{% endblocktranslate %}
+            {% endif %}
         </div>
     </div>
 {% empty %}
     <div class="card p-5 text-center text-muted">
-        <p class="fs-5 m-0">No workshops scheduled yet.</p>
+        <p class="fs-5 m-0">{% translate "No workshops scheduled yet." %}</p>
     </div>
 {% endfor %}
 {% endblock %}

@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load i18n %}
 
 {% block content %}
 <div class="row justify-content-center">
@@ -6,7 +7,7 @@
 
         <!-- Navigation & Messages -->
         <a href="{% url 'advert_list' %}" class="btn btn-outline-secondary btn-sm mb-3">
-            &larr; Back to Jobs
+            &larr; {% translate "Back to Jobs" %}
         </a>
 
         {% if messages %}
@@ -20,7 +21,7 @@
 
         <!-- Job Details Card -->
         <div class="card bg-white p-4 mb-4 border">
-            <span class="text-muted small">Posted {{ advert.created_at|timesince }} ago</span>
+            <span class="text-muted small">{% blocktranslate with time=advert.created_at|timesince %}Posted {{ time }} ago{% endblocktranslate %}</span>
             <h2 class="fw-bold my-2">{{ advert.title }}</h2>
 
             <div class="text-muted mb-3">
@@ -28,21 +29,21 @@
                 &nbsp;•&nbsp;
                 <span>{{ advert.get_experience_level_display }}</span>
                 &nbsp;•&nbsp;
-                <span>Duration: {{ advert.duration }}</span>
+                <span>{% blocktranslate with duration=advert.duration %}Duration: {{ duration }}{% endblocktranslate %}</span>
             </div>
 
             <hr>
 
-            <h6 class="fw-bold text-dark">Job Description</h6>
+            <h6 class="fw-bold text-dark">{% translate "Job Description" %}</h6>
             <p class="text-secondary mb-4">{{ advert.summary }}</p>
 
-            <h6 class="fw-bold text-dark">Skills Needed</h6>
+            <h6 class="fw-bold text-dark">{% translate "Skills Needed" %}</h6>
             <div class="d-flex flex-wrap gap-2 mb-4">
                 <span class="badge bg-light text-dark border fs-6">{{ advert.skills_needed }}</span>
             </div>
 
             <div class="text-muted small pt-2 border-top">
-                <span>Posted by: <strong>{{ advert.author.email }}</strong></span>
+                <span>{% blocktranslate with email=advert.author.email %}Posted by: <strong>{{ email }}</strong>{% endblocktranslate %}</span>
             </div>
         </div>
 
@@ -51,9 +52,9 @@
             <!-- EMPLOYER VIEW: Applicants List -->
             <div class="card p-4 border bg-white">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="fw-bold m-0">Received Applications ({{ total_applications }})</h5>
+                    <h5 class="fw-bold m-0">{% blocktranslate count count=total_applications %}Received Application ({{ count }}){% plural %}Received Applications ({{ count }}){% endblocktranslate %}</h5>
                     <a href="{% url 'manage_interview_slots' advert.pk %}" class="btn btn-outline-success btn-sm">
-                        <i class="bi bi-calendar-plus"></i> Manage Interview Slots
+                        <i class="bi bi-calendar-plus"></i> {% translate "Manage Interview Slots" %}
                     </a>
                 </div>
                 {% if applications %}
@@ -61,11 +62,11 @@
                         <table class="table table-hover align-middle">
                             <thead class="table-light">
                                 <tr>
-                                    <th>Full Name</th>
-                                    <th>Phone Number</th>
-                                    <th>Applied Date</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
+                                    <th>{% translate "Full Name" %}</th>
+                                    <th>{% translate "Phone Number" %}</th>
+                                    <th>{% translate "Applied Date" %}</th>
+                                    <th>{% translate "Status" %}</th>
+                                    <th>{% translate "Actions" %}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -76,19 +77,22 @@
                                         <td>{{ app.applied_at|date:"d M Y, H:i" }}</td>
                                         <td>
                                             {% if app.status == 'accepted' %}
-                                                <span class="badge bg-success">Accepted</span>
+                                                <span class="badge bg-success">{% translate "Accepted" %}</span>
                                             {% elif app.status == 'rejected' %}
-                                                <span class="badge bg-danger">Rejected</span>
+                                                <span class="badge bg-danger">{% translate "Rejected" %}</span>
                                             {% else %}
-                                                <span class="badge bg-secondary">Pending</span>
+                                                <span class="badge bg-secondary">{% translate "Pending" %}</span>
                                             {% endif %}
                                         </td>
                                         <td>
                                             {% if app.status == 'pending' %}
+                                                {% blocktranslate with name=app.full_name asvar accept_confirm %}Accept {{ name }}?{% endblocktranslate %}
                                                 <a href="{% url 'accept_application' app.id %}" class="btn btn-sm btn-success"
-                                                   onclick="return confirm('Accept {{ app.full_name }}?');">Accept</a>
+                                                   onclick="return confirm('{{ accept_confirm|escapejs }}');">{% translate "Accept" %}</a>
+                                                
+                                                {% blocktranslate with name=app.full_name asvar reject_confirm %}Reject {{ name }}?{% endblocktranslate %}
                                                 <a href="{% url 'reject_application' app.id %}" class="btn btn-sm btn-outline-danger"
-                                                   onclick="return confirm('Reject {{ app.full_name }}?');">Reject</a>
+                                                   onclick="return confirm('{{ reject_confirm|escapejs }}');">{% translate "Reject" %}</a>
                                             {% endif %}
                                         </td>
                                     </tr>
@@ -97,38 +101,38 @@
                         </table>
                     </div>
                 {% else %}
-                    <p class="text-muted m-0">No one has applied for this job yet.</p>
+                    <p class="text-muted m-0">{% translate "No one has applied for this job yet." %}</p>
                 {% endif %}
             </div>
 
         {% else %}
             <!-- JOB SEEKER VIEW: Application Form -->
             <div class="card p-4 border bg-white">
-                <h5 class="fw-bold mb-3">Apply for this Job</h5>
+                <h5 class="fw-bold mb-3">{% translate "Apply for this Job" %}</h5>
 
                 {% if has_applied %}
                     <div class="alert alert-success mb-0">
-                        <strong>Application Submitted!</strong> You have already applied for this advert.
+                        <strong>{% translate "Application Submitted!" %}</strong> {% translate "You have already applied for this advert." %}
                     </div>
                     {% if my_application.status == 'accepted' %}
                         <a href="{% url 'view_available_slots' advert.pk %}" class="btn btn-outline-success btn-sm mt-2">
-                            View Interview Slots
+                            {% translate "View Interview Slots" %}
                         </a>
                     {% elif my_application.status == 'rejected' %}
-                        <div class="alert alert-secondary mt-2 mb-0">This application was not successful.</div>
+                        <div class="alert alert-secondary mt-2 mb-0">{% translate "This application was not successful." %}</div>
                     {% endif %}
                 {% else %}
                     <form method="POST">
                         {% csrf_token %}
                         <div class="mb-3">
-                            <label class="form-label fw-semibold">Full Name</label>
-                            <input type="text" name="full_name" class="form-control" placeholder="Enter your full name" required>
+                            <label class="form-label fw-semibold">{% translate "Full Name" %}</label>
+                            <input type="text" name="full_name" class="form-control" placeholder="{% translate 'Enter your full name' %}" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label fw-semibold">Phone Number</label>
+                            <label class="form-label fw-semibold">{% translate "Phone Number" %}</label>
                             <input type="text" name="phone_number" class="form-control" placeholder="082 123 4567" required>
                         </div>
-                        <button type="submit" class="btn btn-success px-4">Submit Application</button>
+                        <button type="submit" class="btn btn-success px-4">{% translate "Submit Application" %}</button>
                     </form>
                 {% endif %}
             </div>

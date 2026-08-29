@@ -1,12 +1,13 @@
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 
 class Workshop(models.Model):
     class Format(models.TextChoices):
-        IN_PERSON = 'in_person', 'In-Person'
-        ONLINE = 'online', 'Online'
+        IN_PERSON = 'in_person', _('In-Person')
+        ONLINE = 'online', _('Online')
 
     researcher = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -16,11 +17,11 @@ class Workshop(models.Model):
     title = models.CharField(max_length=200)
     description = models.TextField()
     format = models.CharField(max_length=10, choices=Format.choices, default=Format.IN_PERSON)
-    location = models.CharField(max_length=255, blank=True, help_text="Address, for in-person workshops")
-    online_link = models.URLField(blank=True, help_text="Meeting link, for online workshops")
+    location = models.CharField(max_length=255, blank=True, help_text=_("Address, for in-person workshops"))
+    online_link = models.URLField(blank=True, help_text=_("Meeting link, for online workshops"))
     start_time = models.DateTimeField()
     end_time = models.DateTimeField()
-    capacity = models.PositiveIntegerField(null=True, blank=True, help_text="Leave blank for unlimited")
+    capacity = models.PositiveIntegerField(null=True, blank=True, help_text=_("Leave blank for unlimited"))
     created_at = models.DateTimeField(auto_now_add=True)
     is_active = models.BooleanField(default=True)
 

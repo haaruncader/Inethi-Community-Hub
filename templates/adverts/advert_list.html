@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load i18n %}
 
 {% block content %}
 <div class="row justify-content-center">
@@ -11,14 +12,14 @@
                     type="text" 
                     name="q" 
                     class="form-control bg-white" 
-                    placeholder="Search jobs by title, skills, or keyword..." 
+                    placeholder="{% translate 'Search jobs by title, skills, or keyword...' %}" 
                     value="{{ query|default:'' }}"
                 >
                 <button class="btn btn-success px-4" type="submit">
-                    <i class="bi bi-search"></i> Search
+                    <i class="bi bi-search"></i> {% translate "Search" %}
                 </button>
                 {% if query %}
-                    <a href="{% url 'advert_list' %}" class="btn btn-outline-secondary d-flex align-items-center">Clear</a>
+                    <a href="{% url 'advert_list' %}" class="btn btn-outline-secondary d-flex align-items-center">{% translate "Clear" %}</a>
                 {% endif %}
             </div>
         </form>
@@ -26,16 +27,22 @@
         <!-- Feed Header -->
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h3 class="fw-bold m-0">
-                {% if query %}Results for "{{ query }}"{% else %}Jobs You Might Like{% endif %}
+                {% if query %}
+                    {% blocktranslate %}Results for "{{ query }}"{% endblocktranslate %}
+                {% else %}
+                    {% translate "Jobs You Might Like" %}
+                {% endif %}
             </h3>
-            <span class="text-muted fs-6">{{ adverts.count }} jobs available</span>
+            <span class="text-muted fs-6">
+                {% blocktranslate count count=adverts.count %}{{ count }} job available{% plural %}{{ count }} jobs available{% endblocktranslate %}
+            </span>
         </div>
 
         {% for advert in adverts %}
             <div class="card job-card bg-white p-4 mb-3">
                 <!-- Posted Timestamp -->
                 <div class="text-muted small mb-1">
-                    Posted {{ advert.created_at|timesince }} ago
+                    {% blocktranslate with time=advert.created_at|timesince %}Posted {{ time }} ago{% endblocktranslate %}
                 </div>
 
                 <!-- Job Title -->
@@ -49,7 +56,7 @@
                     &nbsp;•&nbsp;
                     <span>{{ advert.get_experience_level_display }}</span>
                     &nbsp;•&nbsp;
-                    <span>Est. Time: {{ advert.duration }}</span>
+                    <span>{% blocktranslate with duration=advert.duration %}Est. Time: {{ duration }}{% endblocktranslate %}</span>
                 </div>
 
                 <!-- Summary snippet -->
@@ -69,19 +76,19 @@
                 <!-- View Job Button -->
                 <div class="mb-3">
                     <a href="{% url 'advert_detail' advert.pk %}" class="btn btn-outline-success btn-sm">
-                        View Job
+                        {% translate "View Job" %}
                     </a>
                 </div>
 
                 <!-- Footer info -->
                 <div class="d-flex align-items-center text-muted small pt-2 border-top">
-                    <span><i class="bi bi-person-fill"></i> Client: {{ advert.author.email }}</span>
-                    <span class="ms-auto"><i class="bi bi-file-earmark-person"></i> {{ advert.applications.count }} applicants</span>
+                    <span><i class="bi bi-person-fill"></i> {% blocktranslate with email=advert.author.email %}Client: {{ email }}{% endblocktranslate %}</span>
+                    <span class="ms-auto"><i class="bi bi-file-earmark-person"></i> {% blocktranslate count count=advert.applications.count %}{{ count }} applicant{% plural %}{{ count }} applicants{% endblocktranslate %}</span>
                 </div>
             </div>
         {% empty %}
             <div class="card p-5 text-center text-muted">
-                <p class="fs-5 m-0">No job adverts found.</p>
+                <p class="fs-5 m-0">{% translate "No job adverts found." %}</p>
             </div>
         {% endfor %}
 

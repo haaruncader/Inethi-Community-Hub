@@ -1,32 +1,36 @@
 {% extends 'base.html' %}
+{% load i18n %}
+
 {% block content %}
-<h2>Interview Slots for {{ advert.title }}</h2>
+<h2>{% blocktranslate with title=advert.title %}Interview Slots for {{ title }}{% endblocktranslate %}</h2>
 
 <form method="post" class="mb-4">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit" class="btn btn-success">Add Slot</button>
+    <button type="submit" class="btn btn-success">{% translate "Add Slot" %}</button>
 </form>
 
-<h5>Your Slots</h5>
+<h5>{% translate "Your Slots" %}</h5>
 <ul class="list-group">
     {% for slot in slots %}
         <li class="list-group-item d-flex justify-content-between align-items-center">
             <span>{{ slot.start_time|date:"d M Y, H:i" }} – {{ slot.end_time|date:"H:i" }}</span>
             <span>
                 {% if slot.is_booked %}
-                    <span class="badge bg-success me-2">Booked by {{ slot.booked_by }}</span>
+                    <span class="badge bg-success me-2">{% blocktranslate with user=slot.booked_by %}Booked by {{ user }}{% endblocktranslate %}</span>
+                    {% translate "Cancel this booked interview?" as cancel_confirm %}
                     <a href="{% url 'cancel_slot' slot.id %}" class="btn btn-sm btn-outline-danger"
-                       onclick="return confirm('Cancel this booked interview?');">Cancel</a>
+                       onclick="return confirm('{{ cancel_confirm|escapejs }}');">{% translate "Cancel" %}</a>
                 {% else %}
-                    <span class="badge bg-secondary me-2">Available</span>
+                    <span class="badge bg-secondary me-2">{% translate "Available" %}</span>
+                    {% translate "Delete this slot?" as delete_confirm %}
                     <a href="{% url 'delete_slot' slot.id %}" class="btn btn-sm btn-outline-secondary"
-                       onclick="return confirm('Delete this slot?');">Delete</a>
+                       onclick="return confirm('{{ delete_confirm|escapejs }}');">{% translate "Delete" %}</a>
                 {% endif %}
             </span>
         </li>
     {% empty %}
-        <li class="list-group-item">No slots created yet.</li>
+        <li class="list-group-item">{% translate "No slots created yet." %}</li>
     {% endfor %}
 </ul>
 {% endblock %}

@@ -1,14 +1,16 @@
 {% extends 'base.html' %}
+{% load i18n %}
+
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-4">
   <div>
-    <h1 class="h3 fw-bold mb-1">Research Surveys</h1>
-    <p class="text-muted mb-0">Find surveys posted by approved researchers.</p>
+    <h1 class="h3 fw-bold mb-1">{% translate "Research Surveys" %}</h1>
+    <p class="text-muted mb-0">{% translate "Find surveys posted by approved researchers." %}</p>
   </div>
   {% if user.is_authenticated and user.role == 'researcher' %}
     <div class="d-flex gap-2">
-      <a href="{% url 'survey_dashboard' %}" class="btn btn-outline-success">My Surveys</a>
-      <a href="{% url 'survey_create' %}" class="btn btn-success fw-semibold"><i class="bi bi-plus-lg me-1"></i>Post Survey</a>
+      <a href="{% url 'survey_dashboard' %}" class="btn btn-outline-success">{% translate "My Surveys" %}</a>
+      <a href="{% url 'survey_create' %}" class="btn btn-success fw-semibold"><i class="bi bi-plus-lg me-1"></i>{% translate "Post Survey" %}</a>
     </div>
   {% endif %}
 </div>
@@ -20,14 +22,14 @@
       type="text" 
       name="q" 
       class="form-control bg-white" 
-      placeholder="Search surveys by title, topic, or description..." 
+      placeholder="{% translate 'Search surveys by title, topic, or description...' %}" 
       value="{{ query|default:'' }}"
     >
     <button class="btn btn-success px-4" type="submit">
-      <i class="bi bi-search"></i> Search
+      <i class="bi bi-search"></i> {% translate "Search" %}
     </button>
     {% if query %}
-      <a href="." class="btn btn-outline-secondary d-flex align-items-center">Clear</a>
+      <a href="." class="btn btn-outline-secondary d-flex align-items-center">{% translate "Clear" %}</a>
     {% endif %}
   </div>
 </form>
@@ -39,21 +41,27 @@
       <div class="card-body">
         <div class="d-flex justify-content-between gap-3">
           <h2 class="h5 fw-bold mb-1">{{ survey.title }}</h2>
-          {% if survey.is_open %}<span class="badge bg-success align-self-start">Open</span>{% else %}<span class="badge bg-secondary align-self-start">Closed</span>{% endif %}
+          {% if survey.is_open %}
+            <span class="badge bg-success align-self-start">{% translate "Open" %}</span>
+          {% else %}
+            <span class="badge bg-secondary align-self-start">{% translate "Closed" %}</span>
+          {% endif %}
         </div>
         {% if survey.topic %}<span class="badge badge-skill d-inline-block mt-2">{{ survey.topic }}</span>{% endif %}
         <p class="text-secondary mt-3 mb-2">{{ survey.description|truncatechars:180 }}</p>
         <div class="small text-muted mb-3">
-          <i class="bi bi-clock me-1"></i>{{ survey.estimated_minutes }} min
-          {% if survey.participant_limit %} · {{ survey.spots_left }} spot{{ survey.spots_left|pluralize }} left{% endif %}
-          · By {{ survey.researcher.email }}
+          <i class="bi bi-clock me-1"></i>{% blocktranslate with mins=survey.estimated_minutes %}{{ mins }} min{% endblocktranslate %}
+          {% if survey.participant_limit %}
+            {% blocktranslate count count=survey.spots_left %} · {{ count }} spot left{% plural %} · {{ count }} spots left{% endblocktranslate %}
+          {% endif %}
+          {% blocktranslate with email=survey.researcher.email %} · By {{ email }}{% endblocktranslate %}
         </div>
-        <a href="{% url 'survey_detail' survey.pk %}" class="btn btn-outline-success fw-semibold">View survey</a>
+        <a href="{% url 'survey_detail' survey.pk %}" class="btn btn-outline-success fw-semibold">{% translate "View survey" %}</a>
       </div>
     </div>
   </div>
 {% empty %}
-  <div class="col-12"><div class="alert alert-light border p-4 text-center text-muted">No surveys found.</div></div>
+  <div class="col-12"><div class="alert alert-light border p-4 text-center text-muted">{% translate "No surveys found." %}</div></div>
 {% endfor %}
 </div>
 {% endblock %}

@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load i18n %}
 
 <!-- Minimal Header for Auth Pages -->
 {% block navbar %}
@@ -18,7 +19,7 @@
 <div class="row justify-content-center my-5">
     <div class="col-md-5 col-lg-4">
         <div class="card p-4 bg-white border-0 shadow-sm rounded-3">
-            <h3 class="fw-bold text-center mb-4">Create an account</h3>
+            <h3 class="fw-bold text-center mb-4">{% trans "Create an account" %}</h3>
             
             <form method="post">
                 {% csrf_token %}
@@ -40,16 +41,16 @@
                     </div>
                 {% endif %}
 
-                <button type="submit" class="btn btn-success btn-lg w-100 fw-bold mt-2">Sign Up</button>
+                <button type="submit" class="btn btn-success btn-lg w-100 fw-bold mt-2">{% trans "Sign Up" %}</button>
             </form>
 
             <p class="text-center text-muted small mt-4 mb-2">
-                Already have an account? <a href="{% url 'login' %}" class="text-success fw-bold text-decoration-none">Log in</a>
+                {% trans "Already have an account?" %} <a href="{% url 'login' %}" class="text-success fw-bold text-decoration-none">{% trans "Log in" %}</a>
             </p>
 
             <div class="text-center border-top pt-3 mt-3">
                 <a href="/" class="text-dark text-decoration-none small">
-                    <i class="bi bi-arrow-left me-1"></i> Back to role selection
+                    <i class="bi bi-arrow-left me-1"></i> {% trans "Back to role selection" %}
                 </a>
             </div>
         </div>

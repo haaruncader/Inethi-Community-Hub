@@ -1,18 +1,20 @@
 {% extends 'base.html' %}
+{% load i18n %}
+
 {% block content %}
-<h2>Notifications</h2>
-<a href="{% url 'mark_all_read' %}">Mark all as read</a>
+<h2>{% trans "Notifications" %}</h2>
+<a href="{% url 'mark_all_read' %}">{% trans "Mark all as read" %}</a>
 <ul class="list-group">
     {% for n in notifications %}
         <li class="list-group-item {% if not n.is_read %}fw-bold{% endif %}">
             {{ n.message }}
             <small class="text-muted d-block">{{ n.created_at }}</small>
             {% if not n.is_read %}
-                <a href="{% url 'mark_notification_read' n.id %}" class="small">Mark as read</a>
+                <a href="{% url 'mark_notification_read' n.id %}" class="small">{% trans "Mark as read" %}</a>
             {% endif %}
         </li>
     {% empty %}
-        <li class="list-group-item">No notifications yet.</li>
+        <li class="list-group-item">{% trans "No notifications yet." %}</li>
     {% endfor %}
 </ul>
 {% endblock %}

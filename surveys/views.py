@@ -2,6 +2,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
 
 from notifications.services import notify_user
 from .forms import SurveyForm
@@ -35,20 +36,23 @@ def survey_detail(request, pk):
 
     if request.method == 'POST':
         if is_researcher_owner:
-            messages.error(request, 'Researchers cannot sign up for their own survey.')
+            messages.error(request, _('Researchers cannot sign up for their own survey.'))
         elif has_signed_up:
-            messages.info(request, 'You are already signed up for this survey.')
+            messages.info(request, _('You are already signed up for this survey.'))
         elif not survey.is_open:
-            messages.error(request, 'This survey is no longer accepting participants.')
+            messages.error(request, _('This survey is no longer accepting participants.'))
         else:
             SurveySignup.objects.create(survey=survey, participant=request.user)
             notify_user(
                 survey.researcher,
-                f'{request.user.email} signed up for your survey: {survey.title}',
+                _('%(email)s signed up for your survey: %(title)s') % {
+                    'email': request.user.email,
+                    'title': survey.title,
+                },
                 'survey_activity',
                 link=f'/surveys/{survey.pk}/',
             )
-            messages.success(request, 'You are signed up for this survey!')
+            messages.success(request, _('You are signed up for this survey!'))
         return redirect('survey_detail', pk=survey.pk)
 
     return render(request, 'surveys/survey_detail.html', {
@@ -62,7 +66,7 @@ def survey_detail(request, pk):
 @login_required
 def survey_create(request):
     if request.user.role != 'researcher':
-        messages.error(request, 'Only approved researchers can post surveys.')
+        messages.error(request, _('Only approved researchers can post surveys.'))
         return redirect('survey_list')
 
     if request.method == 'POST':
@@ -71,7 +75,7 @@ def survey_create(request):
             survey = form.save(commit=False)
             survey.researcher = request.user
             survey.save()
-            messages.success(request, 'Survey published successfully!')
+            messages.success(request, _('Survey published successfully!'))
             return redirect('survey_detail', pk=survey.pk)
     else:
         form = SurveyForm()
@@ -84,14 +88,14 @@ def survey_delete(request, pk):
     survey = get_object_or_404(Survey, pk=pk, researcher=request.user)
     if request.method == 'POST':
         survey.delete()
-        messages.success(request, 'Survey deleted successfully.')
+        messages.success(request, _('Survey deleted successfully.'))
     return redirect('profile')
 
 
 @login_required
 def survey_dashboard(request):
     if request.user.role != 'researcher':
-        messages.error(request, 'Only researchers can access the researcher survey dashboard.')
+        messages.error(request, _('Only researchers can access the researcher survey dashboard.'))
         return redirect('survey_list')
 
     surveys = Survey.objects.filter(researcher=request.user).prefetch_related('signups__participant')

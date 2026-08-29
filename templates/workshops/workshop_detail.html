@@ -1,6 +1,8 @@
 {% extends 'base.html' %}
+{% load i18n %}
+
 {% block content %}
-<a href="{% url 'workshop_list' %}" class="btn btn-outline-secondary btn-sm mb-3">&larr; Back to Workshops</a>
+<a href="{% url 'workshop_list' %}" class="btn btn-outline-secondary btn-sm mb-3">&larr; {% translate "Back to Workshops" %}</a>
 
 {% if messages %}
     {% for message in messages %}
@@ -15,37 +17,39 @@
 
     <hr>
 
-    <p><strong>When:</strong> {{ workshop.start_time|date:"d M Y, H:i" }} – {{ workshop.end_time|date:"H:i" }}</p>
+    <p><strong>{% translate "When:" %}</strong> {{ workshop.start_time|date:"d M Y, H:i" }} – {{ workshop.end_time|date:"H:i" }}</p>
     {% if workshop.format == 'in_person' %}
-        <p><strong>Location:</strong> {{ workshop.location }}</p>
+        <p><strong>{% translate "Location:" %}</strong> {{ workshop.location }}</p>
     {% else %}
-        <p><strong>Link:</strong> <a href="{{ workshop.online_link }}">{{ workshop.online_link }}</a></p>
+        <p><strong>{% translate "Link:" %}</strong> <a href="{{ workshop.online_link }}">{{ workshop.online_link }}</a></p>
     {% endif %}
     {% if workshop.capacity %}
-        <p><strong>Spots left:</strong> {{ workshop.spots_left }} / {{ workshop.capacity }}</p>
+        <p><strong>{% translate "Spots left:" %}</strong> {{ workshop.spots_left }} / {{ workshop.capacity }}</p>
     {% endif %}
-    <p class="text-muted small">Hosted by {{ workshop.researcher.email }}</p>
+    <p class="text-muted small">{% blocktranslate with email=workshop.researcher.email %}Hosted by {{ email }}{% endblocktranslate %}</p>
 </div>
 
 {% if user == workshop.researcher or user.role == 'admin' %}
     {% if user == workshop.researcher %}
-        <a href="{% url 'workshop_attendees' workshop.pk %}" class="btn btn-outline-success btn-sm">View Attendees</a>
+        <a href="{% url 'workshop_attendees' workshop.pk %}" class="btn btn-outline-success btn-sm">{% translate "View Attendees" %}</a>
     {% endif %}
+    {% translate "Delete this workshop? This cannot be undone." asvar confirm_delete %}
     <form method="post" action="{% url 'workshop_delete' workshop.pk %}" class="d-inline"
-          onsubmit="return confirm('Delete this workshop? This cannot be undone.');">
+          onsubmit="return confirm('{{ confirm_delete|escapejs }}');">
         {% csrf_token %}
-        <button type="submit" class="btn btn-outline-danger btn-sm">Delete Workshop</button>
+        <button type="submit" class="btn btn-outline-danger btn-sm">{% translate "Delete Workshop" %}</button>
     </form>
 {% elif user.is_authenticated %}
     {% if has_signed_up %}
+        {% translate "Cancel your signup?" asvar confirm_cancel %}
         <a href="{% url 'workshop_cancel_signup' workshop.pk %}" class="btn btn-outline-danger btn-sm"
-           onclick="return confirm('Cancel your signup?');">Cancel Signup</a>
+           onclick="return confirm('{{ confirm_cancel|escapejs }}');">{% translate "Cancel Signup" %}</a>
     {% elif workshop.is_open %}
-        <a href="{% url 'workshop_signup' workshop.pk %}" class="btn btn-success btn-sm">Sign Up</a>
+        <a href="{% url 'workshop_signup' workshop.pk %}" class="btn btn-success btn-sm">{% translate "Sign Up" %}</a>
     {% else %}
-        <span class="text-muted">Signups closed</span>
+        <span class="text-muted">{% translate "Signups closed" %}</span>
     {% endif %}
 {% else %}
-    <a href="{% url 'login' %}" class="btn btn-success btn-sm">Log in to sign up</a>
+    <a href="{% url 'login' %}" class="btn btn-success btn-sm">{% translate "Log in to sign up" %}</a>
 {% endif %}
 {% endblock %}
