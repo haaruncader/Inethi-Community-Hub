@@ -31,6 +31,7 @@ INSTALLED_APPS = [
     'adverts',
     'notifications',
     'surveys',
+    'workshops',
 ]
 
 AUTH_USER_MODEL = 'accounts.User'

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="fw-bold mb-3">Attendees — {{ workshop.title }}</h2>
+<ul class="list-group">
+    {% for signup in signups %}
+        <li class="list-group-item">{{ signup.participant.email }} — signed up {{ signup.signed_up_at|date:"d M Y" }}</li>
+    {% empty %}
+        <li class="list-group-item text-muted">No signups yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
