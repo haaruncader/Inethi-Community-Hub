@@ -31,6 +31,7 @@ INSTALLED_APPS = [
     'adverts',
     'notifications',
     'surveys',
+    'workshops',
 ]
 
 AUTH_USER_MODEL = 'accounts.User'
@@ -73,7 +74,7 @@ WSGI_APPLICATION = 'comhub.wsgi.application'
 
 
 # Database
-# https://docs.djangoproject.com/en/6.1/ref/settings/#databases
+#https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 #DATABASES = {     
 #   'default':{ 
 #        'ENGINE': 'django.db.backends.sqlite3',         

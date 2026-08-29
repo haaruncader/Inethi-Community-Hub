@@ -1,0 +1,92 @@
+from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from .models import Workshop, WorkshopSignup
+from .forms import WorkshopForm
+
+
+def workshop_list(request):
+    workshops = Workshop.objects.filter(is_active=True).order_by('start_time')
+    return render(request, 'workshops/workshop_list.html', {'workshops': workshops})
+
+
+def workshop_detail(request, pk):
+    workshop = get_object_or_404(Workshop, pk=pk)
+    has_signed_up = False
+    if request.user.is_authenticated:
+        has_signed_up = WorkshopSignup.objects.filter(workshop=workshop, participant=request.user).exists()
+
+    return render(request, 'workshops/workshop_detail.html', {
+        'workshop': workshop,
+        'has_signed_up': has_signed_up,
+    })
+
+
+@login_required
+def workshop_signup(request, pk):
+    workshop = get_object_or_404(Workshop, pk=pk)
+
+    if not workshop.is_open:
+        messages.error(request, "This workshop is no longer open for signups.")
+        return redirect('workshop_detail', pk=pk)
+
+    _, created = WorkshopSignup.objects.get_or_create(workshop=workshop, participant=request.user)
+    if created:
+        messages.success(request, "You're signed up for this workshop!")
+    else:
+        messages.info(request, "You're already signed up.")
+
+    return redirect('workshop_detail', pk=pk)
+
+
+@login_required
+def workshop_cancel_signup(request, pk):
+    workshop = get_object_or_404(Workshop, pk=pk)
+    WorkshopSignup.objects.filter(workshop=workshop, participant=request.user).delete()
+    messages.success(request, "Signup cancelled.")
+    return redirect('workshop_detail', pk=pk)
+
+
+@login_required
+def workshop_create(request):
+    if request.user.role not in ('researcher', 'admin'):
+        messages.error(request, "Only researchers and admins can create workshops.")
+        return redirect('workshop_list')
+
+    if request.method == 'POST':
+        form = WorkshopForm(request.POST)
+        if form.is_valid():
+            workshop = form.save(commit=False)
+            workshop.researcher = request.user
+            workshop.save()
+            messages.success(request, "Workshop created.")
+            return redirect('workshop_detail', pk=workshop.pk)
+    else:
+        form = WorkshopForm()
+
+    return render(request, 'workshops/workshop_form.html', {'form': form})
+
+
+@login_required
+def workshop_attendees(request, pk):
+    workshop = get_object_or_404(Workshop, pk=pk, researcher=request.user)
+    signups = workshop.signups.select_related('participant')
+    return render(request, 'workshops/workshop_attendees.html', {
+        'workshop': workshop,
+        'signups': signups,
+    })
+
+@login_required
+def workshop_delete(request, pk):
+    workshop = get_object_or_404(Workshop, pk=pk)
+
+    if not (request.user == workshop.researcher or request.user.role == 'admin'):
+        messages.error(request, "You don't have permission to delete this workshop.")
+        return redirect('workshop_detail', pk=pk)
+
+    if request.method == 'POST':
+        workshop.delete()
+        messages.success(request, "Workshop deleted.")
+        return redirect('workshop_list')
+
+    return redirect('workshop_detail', pk=pk)

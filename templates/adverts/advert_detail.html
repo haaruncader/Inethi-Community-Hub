@@ -50,7 +50,12 @@
         {% if user == advert.author %}
             <!-- EMPLOYER VIEW: Applicants List -->
             <div class="card p-4 border bg-white">
-                <h5 class="fw-bold mb-3">Received Applications ({{ total_applications }})</h5>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold m-0">Received Applications ({{ total_applications }})</h5>
+                    <a href="{% url 'manage_interview_slots' advert.pk %}" class="btn btn-outline-success btn-sm">
+                        <i class="bi bi-calendar-plus"></i> Manage Interview Slots
+                    </a>
+                </div>
                 {% if applications %}
                     <div class="table-responsive">
                         <table class="table table-hover align-middle">
@@ -59,6 +64,8 @@
                                     <th>Full Name</th>
                                     <th>Phone Number</th>
                                     <th>Applied Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -67,6 +74,23 @@
                                         <td><strong>{{ app.full_name }}</strong></td>
                                         <td>{{ app.phone_number }}</td>
                                         <td>{{ app.applied_at|date:"d M Y, H:i" }}</td>
+                                        <td>
+                                            {% if app.status == 'accepted' %}
+                                                <span class="badge bg-success">Accepted</span>
+                                            {% elif app.status == 'rejected' %}
+                                                <span class="badge bg-danger">Rejected</span>
+                                            {% else %}
+                                                <span class="badge bg-secondary">Pending</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if app.status == 'pending' %}
+                                                <a href="{% url 'accept_application' app.id %}" class="btn btn-sm btn-success"
+                                                   onclick="return confirm('Accept {{ app.full_name }}?');">Accept</a>
+                                                <a href="{% url 'reject_application' app.id %}" class="btn btn-sm btn-outline-danger"
+                                                   onclick="return confirm('Reject {{ app.full_name }}?');">Reject</a>
+                                            {% endif %}
+                                        </td>
                                     </tr>
                                 {% endfor %}
                             </tbody>
@@ -86,6 +110,13 @@
                     <div class="alert alert-success mb-0">
                         <strong>Application Submitted!</strong> You have already applied for this advert.
                     </div>
+                    {% if my_application.status == 'accepted' %}
+                        <a href="{% url 'view_available_slots' advert.pk %}" class="btn btn-outline-success btn-sm mt-2">
+                            View Interview Slots
+                        </a>
+                    {% elif my_application.status == 'rejected' %}
+                        <div class="alert alert-secondary mt-2 mb-0">This application was not successful.</div>
+                    {% endif %}
                 {% else %}
                     <form method="POST">
                         {% csrf_token %}

@@ -34,5 +34,7 @@ urlpatterns = [
     path('surveys/', include('surveys.urls')),
     path('i18n/', include('django.conf.urls.i18n')),
     path('settings/', account_views.settings_view, name='settings'),
+    path('stats/', include('stats.urls')),
+    path('workshops/', include('workshops.urls')),
 ]
 
