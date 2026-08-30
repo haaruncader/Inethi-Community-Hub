@@ -36,5 +36,6 @@ urlpatterns = [
     path('settings/', account_views.settings_view, name='settings'),
     path('stats/', include('stats.urls')),
     path('workshops/', include('workshops.urls')),
+    path('research/', include('research.urls')),
 ]
 
