@@ -55,10 +55,20 @@
 
         <!-- Back Link -->
         <div class="text-center mt-4">
-            <a href="javascript:history.back()" class="text-dark text-decoration-none small">
-                <i class="bi bi-arrow-left me-1"></i> {% trans "Back" %}
+            <a id="backBtn" href="{% url 'home' %}" class="btn btn-outline-secondary btn-sm mb-3">
+                ← {% trans "Back" %}
             </a>
         </div>
+
+        <script>
+        if (document.referrer && !document.referrer.includes(window.location.pathname)) {
+            sessionStorage.setItem('settings_return_url', document.referrer);
+        }
+        const savedReturnUrl = sessionStorage.getItem('settings_return_url');
+        if (savedReturnUrl) {
+            document.getElementById('backBtn').href = savedReturnUrl;
+        }
+        </script>
 
     </div>
 </div>
