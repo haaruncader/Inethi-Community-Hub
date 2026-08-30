@@ -24,14 +24,14 @@ def workshop_detail(request, pk):
 
 
 @login_required
-def workshop_signup(request, pk):
+def signup_for_workshop(request, pk):
     workshop = get_object_or_404(Workshop, pk=pk)
 
     if not workshop.is_open:
         messages.error(request, _("This workshop is no longer open for signups."))
         return redirect('workshop_detail', pk=pk)
 
-    _, created = WorkshopSignup.objects.get_or_create(workshop=workshop, participant=request.user)
+    signup_obj, created = WorkshopSignup.objects.get_or_create(workshop=workshop, participant=request.user)
     if created:
         messages.success(request, _("You're signed up for this workshop!"))
     else:
