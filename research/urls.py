@@ -9,6 +9,7 @@ urlpatterns = [
     path('<int:pk>/', views.topic_detail, name='topic_detail'),
     path('<int:pk>/delete/', views.topic_delete, name='topic_delete'),
     path('comment/<int:pk>/delete/', views.comment_delete, name='comment_delete'),
+    path('<int:pk>/edit/', views.topic_edit, name='topic_edit'),
 ]
 
 if settings.DEBUG:

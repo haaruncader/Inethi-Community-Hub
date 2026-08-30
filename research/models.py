@@ -12,6 +12,7 @@ class ResearchTopic(models.Model):
     description = models.TextField()
     link = models.URLField(blank=True, help_text="Optional reference link")
     video = models.FileField(upload_to='research_videos/', blank=True, null=True)
+    image = models.ImageField(upload_to='research_images/', blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -36,5 +37,3 @@ class Comment(models.Model):
 
     def __str__(self):
         return f'{self.author} on {self.topic.title}'
-
-# Create your models here.

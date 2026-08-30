@@ -13,6 +13,10 @@
     <p class="text-muted small">By {{ topic.author.email }} • {{ topic.created_at|date:"d M Y" }}</p>
     <p class="text-secondary">{{ topic.description }}</p>
 
+    {% if topic.image %}
+        <img src="{{ topic.image.url }}" class="img-fluid rounded mb-3" alt="{{ topic.title }}">
+    {% endif %}
+
     {% if topic.link %}
         <p><a href="{{ topic.link }}" target="_blank">{{ topic.link }}</a></p>
     {% endif %}
@@ -22,6 +26,10 @@
             <source src="{{ topic.video.url }}" type="video/mp4">
             Your browser doesn't support video playback.
         </video>
+    {% endif %}
+
+    {% if user == topic.author %}
+        <a href="{% url 'topic_edit' topic.pk %}" class="btn btn-outline-success btn-sm mt-2">Edit</a>
     {% endif %}
 
     {% if user == topic.author or user.role == 'admin' %}

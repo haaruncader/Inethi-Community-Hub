@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     'surveys',
     'workshops',
     'research',
+    'contact',
 ]
 
 AUTH_USER_MODEL = 'accounts.User'
