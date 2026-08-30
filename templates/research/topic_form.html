@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
 {% block content %}
-<h2 class="fw-bold mb-3">Post a Research Topic</h2>
-<form method="post">
+<h2 class="fw-bold mb-3">{% if editing %}Edit Research Topic{% else %}Post a Research Topic{% endif %}</h2>
+<form method="post" enctype="multipart/form-data">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit" class="btn btn-success">Post Topic</button>
+    <button type="submit" class="btn btn-success">{% if editing %}Save Changes{% else %}Post Topic{% endif %}</button>
 </form>
 {% endblock %}

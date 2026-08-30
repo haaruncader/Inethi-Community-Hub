@@ -19,31 +19,46 @@
         .job-card:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); }
         .badge-skill { background-color: #fff3cd; color: #856404; font-weight: 500; border-radius: 12px; padding: 6px 12px; }
         .bottom-nav { background-color: #ffffff; border-top: 1px solid #e0e0e0; z-index: 1030; }
-        
-        /* Floating middle action button styling */
-        .floating-btn {
-            width: 52px;
-            height: 52px;
-            margin-top: -26px;
-            box-shadow: 0 6px 14px rgba(25, 135, 84, 0.35);
-            transition: transform 0.2s ease;
+
+        /* Form styling — applies to every {{ form.as_p }} rendered form site-wide */
+        form p {
+            margin-bottom: 1rem;
         }
-        .floating-btn:hover {
-            transform: scale(1.05);
+        form p label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 500;
+            color: #333;
+        }
+        form p input,
+        form p textarea,
+        form p select {
+            display: block;
+            width: 100%;
+            padding: 0.6rem 0.75rem;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        form p input:focus,
+        form p textarea:focus,
+        form p select:focus {
+            outline: none;
+            border-color: #198754;
+            box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.15);
         }
     </style>
 </head>
 <body>
 
-    <!-- Header Navbar -->
+<!-- Header Navbar -->
     {% block navbar %}
     <nav class="navbar navbar-light bg-white border-bottom sticky-top py-2">
         <div class="container position-relative d-flex justify-content-between align-items-center">
             <div style="width: 40px;"></div>
-            
             <!-- Top-Center: ComHub Logo -->
-            <a  class="navbar-brand fw-bold text-success fs-3 m-0 position-absolute start-50 translate-middle-x" 
-                href="{% if user.is_authenticated %}{% url 'advert_list' %}{% else %}/{% endif %}">
+            <a class="navbar-brand fw-bold text-success fs-3 m-0 position-absolute start-50 translate-middle-x" 
+               href="{% if user.is_authenticated %}{% url 'advert_list' %}{% else %}/{% endif %}">
                 ComHub
             </a>
 
@@ -79,8 +94,8 @@
                                 </a>
                             </li>
                             <li>
-                                <a class="dropdown-item py-2" href="{% url 'topic_list'%}">
-                                    <i class="bi bi-journal-text me-2 text-secondary"></i> Research
+                                <a class="dropdown-item py-2" href="{% url 'contact_view' %}">
+                                    <i class="bi bi-telephone me-2 text-secondary"></i> Contacts
                                 </a>
                             </li>
                             <li><hr class="dropdown-divider"></li>
@@ -107,40 +122,39 @@
     </nav>
     {% endblock %}
 
-    <!-- Main Content Block -->
-    <div class="container my-4">
-        {% block content %}{% endblock %}
-    </div>
+<!-- Main Content Block -->
+<div class="container my-4">
+    {% block content %}{% endblock %}
+</div>
 
-    <!-- Sticky Bottom Navigation Bar -->
+<!-- Sticky Bottom Navigation Bar -->
     {% block bottom_nav %}
     <nav class="navbar fixed-bottom bottom-nav shadow-lg">
-        <div class="container d-flex justify-content-around align-items-end py-1">
-            
-            <!-- Left: Survey -->
+        <div class="container d-flex justify-content-around align-items-center py-1">
             <a href="{% url 'survey_list' %}" class="text-center text-decoration-none text-secondary flex-fill">
                 <i class="bi bi-clipboard-data fs-4 d-block"></i>
-                <span class="small fw-semibold">{% trans "Survey" %}</span>
+                <span class="small fw-semibold">Survey</span>
             </a>
-
-            <!-- Middle: Floating Jobs Button -->
-            <a href="{% url 'advert_list' %}" class="text-center text-decoration-none flex-fill">
-                <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center mx-auto floating-btn">
-                    <i class="bi bi-briefcase-fill fs-4"></i>
-                </div>
-                <span class="small fw-bold text-success d-block mt-1">{% trans "Jobs" %}</span>
+            <a href="{% url 'advert_list' %}" class="text-center text-decoration-none text-secondary flex-fill">
+                <i class="bi bi-briefcase fs-4 d-block"></i>
+                <span class="small fw-semibold">Jobs</span>
             </a>
-
-            <!-- Right: Profile -->
+            <a href="{% url 'landing' %}" class="text-center text-decoration-none text-secondary flex-fill">
+                <i class="bi bi-house fs-4 d-block"></i>
+                <span class="small fw-semibold">Home</span>
+            </a>
+            <a href="{% url 'topic_list' %}" class="text-center text-decoration-none text-secondary flex-fill">
+                <i class="bi bi-journal-text fs-4 d-block"></i>
+                <span class="small fw-semibold">Research</span>
+            </a>
             <a href="{% url 'profile' %}" class="text-center text-decoration-none text-secondary flex-fill">
                 <i class="bi bi-person-circle fs-4 d-block"></i>
-                <span class="small fw-semibold">{% trans "Profile" %}</span>
+                <span class="small fw-semibold">Profile</span>
             </a>
-
         </div>
     </nav>
     {% endblock %}
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

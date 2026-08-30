@@ -6,9 +6,35 @@ from .models import ResearcherApplication
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.utils.translation import gettext as _
+import time
+from django.shortcuts import render
+from .models import User
+from adverts.models import Advert
+from surveys.models import Survey
+from research.models import ResearchTopic
+
 
 def landing_page(request):
-    return render(request, 'index.html')
+    if not request.user.is_authenticated:
+        return render(request, 'index.html')
+
+    stats = {
+        'researcher_count': User.objects.filter(role='researcher').count(),
+        'user_count': User.objects.count(),
+        'job_count': Advert.objects.count(),
+        'survey_count': Survey.objects.count(),
+    }
+
+    topics = list(ResearchTopic.objects.all())
+    featured_topic = None
+    if topics:
+        rotation_index = int(time.time() // (2 * 3600)) % len(topics)
+        featured_topic = topics[rotation_index]
+
+    return render(request, 'home.html', {
+        'stats': stats,
+        'featured_topic': featured_topic,
+    })
 
 def signup(request):
     if request.method == 'POST':

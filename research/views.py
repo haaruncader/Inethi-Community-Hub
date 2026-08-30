@@ -99,3 +99,42 @@ def topic_create(request):
         form = ResearchTopicForm()
 
     return render(request, 'research/topic_form.html', {'form': form})
+
+@login_required
+def topic_create(request):
+    if request.user.role not in ('researcher', 'admin'):
+        messages.error(request, "Only researchers and admins can post research topics.")
+        return redirect('topic_list')
+
+    if request.method == 'POST':
+        form = ResearchTopicForm(request.POST, request.FILES)
+        if form.is_valid():
+            topic = form.save(commit=False)
+            topic.author = request.user
+            topic.save()
+            messages.success(request, "Research topic posted.")
+            return redirect('topic_detail', pk=topic.pk)
+    else:
+        form = ResearchTopicForm()
+
+    return render(request, 'research/topic_form.html', {'form': form})
+
+
+@login_required
+def topic_edit(request, pk):
+    topic = get_object_or_404(ResearchTopic, pk=pk)
+
+    if request.user != topic.author:
+        messages.error(request, "Only the creator can edit this topic.")
+        return redirect('topic_detail', pk=pk)
+
+    if request.method == 'POST':
+        form = ResearchTopicForm(request.POST, request.FILES, instance=topic)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Research topic updated.")
+            return redirect('topic_detail', pk=pk)
+    else:
+        form = ResearchTopicForm(instance=topic)
+
+    return render(request, 'research/topic_form.html', {'form': form, 'editing': True})

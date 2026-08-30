@@ -5,7 +5,7 @@ from .models import ResearchTopic, Comment
 class ResearchTopicForm(forms.ModelForm):
     class Meta:
         model = ResearchTopic
-        fields = ('title', 'description', 'link', 'video')
+        fields = ('title', 'description', 'link', 'video', 'image')
 
 
 class CommentForm(forms.ModelForm):
@@ -15,3 +15,4 @@ class CommentForm(forms.ModelForm):
         widgets = {
             'body': forms.Textarea(attrs={'rows': 3, 'placeholder': 'Add a comment...'}),
         }
+

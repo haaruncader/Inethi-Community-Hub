@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center text-center py-4">
+    <div class="col-lg-8">
+        <h1 class="display-5 fw-bold text-success mb-2">Welcome back</h1>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card text-center p-3 border bg-white">
+            <span class="fs-2 fw-bold text-success">{{ stats.researcher_count }}</span>
+            <span class="text-muted small">Researchers</span>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center p-3 border bg-white">
+            <span class="fs-2 fw-bold text-success">{{ stats.user_count }}</span>
+            <span class="text-muted small">Total Users</span>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center p-3 border bg-white">
+            <span class="fs-2 fw-bold text-success">{{ stats.job_count }}</span>
+            <span class="text-muted small">Jobs Posted</span>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center p-3 border bg-white">
+            <span class="fs-2 fw-bold text-success">{{ stats.survey_count }}</span>
+            <span class="text-muted small">Surveys Posted</span>
+        </div>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h5 class="fw-bold mb-3">Featured Research Topic</h5>
+        {% if featured_topic %}
+            <div class="card p-4 border bg-white">
+                {% if featured_topic.image %}
+                    <img src="{{ featured_topic.image.url }}" class="img-fluid rounded mb-3" alt="{{ featured_topic.title }}">
+                {% endif %}
+                <h5 class="fw-bold mb-1">
+                    <a href="{% url 'topic_detail' featured_topic.pk %}" class="text-decoration-none text-dark">{{ featured_topic.title }}</a>
+                </h5>
+                <p class="text-secondary mb-0">{{ featured_topic.description|truncatewords:30 }}</p>
+            </div>
+        {% else %}
+            <p class="text-muted">No research topics at this time.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
