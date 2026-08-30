@@ -1,0 +1,1249 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-30 04:01+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#: .\accounts\forms.py:17
+msgid "Email"
+msgstr "Imeyile"
+
+#: .\accounts\models.py:9
+msgid "email is required"
+msgstr "imeyile iyadingeka"
+
+#: .\accounts\models.py:24
+msgid "User"
+msgstr "Umsebenzisi"
+
+#: .\accounts\models.py:25 .\templates\surveys\survey_detail.html:24
+msgid "Researcher"
+msgstr "Umphandi"
+
+#: .\accounts\models.py:26
+msgid "Admin"
+msgstr "Umlawuli"
+
+#: .\accounts\models.py:44 .\adverts\models.py:54
+#: .\templates\adverts\advert_detail.html:84
+msgid "Pending"
+msgstr "Kusalindwe"
+
+#: .\accounts\models.py:45
+msgid "Approved"
+msgstr "Ivunyiwe"
+
+#: .\accounts\models.py:46 .\adverts\models.py:56
+#: .\templates\adverts\advert_detail.html:82
+msgid "Rejected"
+msgstr "Inqatshiwe"
+
+#: .\accounts\models.py:51 .\templates\apply-researcher.html:29
+msgid "Why do you want to become a researcher?"
+msgstr "Kutheni ufuna ukuba ngumphandi?"
+
+#: .\accounts\views.py:35
+msgid "You already have researcher or admin access"
+msgstr "Sese unofikelelo lomphandi okanye lomlawuli"
+
+#: .\accounts\views.py:40
+msgid "You have a pending application"
+msgstr "Unesicelo esisalindileyo"
+
+#: .\accounts\views.py:49
+msgid "Your application has been submitted"
+msgstr "Isicelo sakho sifakiwe"
+
+#: .\adverts\forms.py:21
+msgid ""
+"Please list skills separated by commas (e.g. Painting, Gardening) rather "
+"than a full sentence."
+msgstr ""
+"Nceda udandalazise izakhono ezahlulwe ngeekhoma (isb. Ukupeyinta, Ukulima) endaweni "
+"yokusho epheleleyo."
+
+#: .\adverts\forms.py:38
+msgid "Describe the task or role..."
+msgstr "Chaza umsebenzi okanye indima..."
+
+#: .\adverts\forms.py:39
+msgid "e.g. Python, MySQL, Design"
+msgstr "isb. Python, MySQL, Design"
+
+#: .\adverts\forms.py:40
+msgid "e.g. 2 weeks, 1-3 months"
+msgstr "isb. iiveki ezi-2, iinyanga ezi-1-3"
+
+#: .\adverts\forms.py:41
+msgid "Amount in ZAR"
+msgstr "Imali nge-ZAR"
+
+#: .\adverts\forms.py:55 .\templates\adverts\advert_detail.html:65
+#: .\templates\adverts\advert_detail.html:128
+msgid "Full Name"
+msgstr "Igama Ngokupheleleyo"
+
+#: .\adverts\forms.py:56
+msgid "082 123 4567"
+msgstr "082 123 4567"
+
+#: .\adverts\models.py:8
+msgid "Beginner"
+msgstr "Osaqalayo"
+
+#: .\adverts\models.py:9
+msgid "Intermediate"
+msgstr "Ophakathi"
+
+#: .\adverts\models.py:10
+msgid "Expert"
+msgstr "Ingcali"
+
+#: .\adverts\models.py:14
+msgid "Hourly Rate"
+msgstr "Inani Ngeyure"
+
+#: .\adverts\models.py:15
+msgid "Fixed Price"
+msgstr "Ixabiso Elisisigxina"
+
+#: .\adverts\models.py:19
+msgid "One-time project"
+msgstr "Iprojekthi YeXesha Elinye"
+
+#: .\adverts\models.py:20
+msgid "Ongoing project"
+msgstr "Iprojekthi Eqhubekayo"
+
+#: .\adverts\models.py:26
+msgid "Detailed job description"
+msgstr "Inkcazelo Eneenkcukacha Ngomsebenzi"
+
+#: .\adverts\models.py:29
+msgid "e.g., 1-3 months, Less than 1 month"
+msgstr "isb., iinyanga ezi-1-3, Ngaphantsi kwenyanga e-1"
+
+#: .\adverts\models.py:38
+msgid "Rate or price in ZAR"
+msgstr "Inani okanye ixabiso nge-ZAR"
+
+#: .\adverts\models.py:43
+msgid "e.g. Python, Django, Graphic Design"
+msgstr "isb. Python, Django, Graphic Design"
+
+#: .\adverts\models.py:55 .\templates\adverts\advert_detail.html:80
+msgid "Accepted"
+msgstr "Yamkelwe"
+
+#: .\adverts\models.py:91
+msgid "Booked"
+msgstr "Izaliswe"
+
+#: .\adverts\models.py:91 .\templates\adverts\manage_interview_slots.html:25
+msgid "Available"
+msgstr "Iyafumaneka"
+
+#: .\adverts\views.py:35
+msgid "You have already applied for this job."
+msgstr "Sese ufake isicelo kulo msebenzi."
+
+#: .\adverts\views.py:39
+msgid "You cannot apply to your own job listing."
+msgstr "Akwazi ukufaka isicelo kumsebenzi owufakileyo."
+
+#: .\adverts\views.py:51
+#, python-format
+msgid "%(user)s applied to your job: %(title)s"
+msgstr "U-%(user)s ufake isicelo kumsebenzi wakho: %(title)s"
+
+#: .\adverts\views.py:55
+msgid "Application submitted successfully!"
+msgstr "Isicelo sifakiwe ngempumelelo!"
+
+#: .\adverts\views.py:76
+msgid "Job advert deleted successfully!"
+msgstr "Isaziso somsebenzi sicinywe ngempumelelo!"
+
+#: .\adverts\views.py:90
+msgid "Job advert created successfully!"
+msgstr "Isaziso somsebenzi sidalwe ngempumelelo!"
+
+#: .\adverts\views.py:123
+msgid "Interview slot added."
+msgstr "Isithuba nodliwano-ndlebe songeziwe."
+
+#: .\adverts\views.py:143
+#, python-format
+msgid "Your application for %(title)s was accepted! Choose an interview time."
+msgstr "Isicelo sakho se-%(title)s samkelwe! Khetha ixesha lodliwano-ndlebe."
+
+#: .\adverts\views.py:149
+#, python-format
+msgid "%(name)s has been accepted. They can now book an interview slot."
+msgstr "U-%(name)s wamkelwe. Ngoku bangabhukisha isithuba nodliwano-ndlebe."
+
+#: .\adverts\views.py:161
+#, python-format
+msgid "Your application for %(title)s was not successful this time."
+msgstr "Isicelo sakho se-%(title)s asiphumelelanga ngeli xesha."
+
+#: .\adverts\views.py:164
+#, python-format
+msgid "%(name)s has been rejected."
+msgstr "U-%(name)s uliwelwe/wanqatshwa."
+
+#: .\adverts\views.py:173 .\adverts\views.py:191
+msgid "You need to be accepted for this job before booking an interview."
+msgstr "Kufuneka uyamkelwe kulo msebenzi ngaphambi kokubhukisha udliwano-ndlebe."
+
+#: .\adverts\views.py:196
+msgid "You've already booked an interview slot for this job."
+msgstr "Ususibhukisile isithuba nodliwano-ndlebe kulo msebenzi."
+
+#: .\adverts\views.py:206
+#, python-format
+msgid "%(user)s booked an interview for %(title)s on %(time)s"
+msgstr "U-%(user)s ubhukishe udliwano-ndlebe lwe-%(title)s ngo-%(time)s"
+
+#: .\adverts\views.py:216
+#, python-format
+msgid "Interview confirmed for %(title)s on %(time)s"
+msgstr "Udliwano-ndlebe luqinisekisiwe lwe-%(title)s ngo-%(time)s"
+
+#: .\adverts\views.py:224
+msgid "Interview booked!"
+msgstr "Udliwano-ndlebe lubhukiwe!"
+
+#: .\adverts\views.py:246
+#, python-format
+msgid "Your interview for %(title)s on %(time)s was cancelled by the employer."
+msgstr "Udliwano-ndlebe lwakho lwe-%(title)s ngo-%(time)s lurhoxisiwe ngumqeshi."
+
+#: .\adverts\views.py:258
+msgid "Interview slot cancelled and freed up."
+msgstr "Isithuba nodliwano-ndlebe lurhoxisiwe sachithwa."
+
+#: .\adverts\views.py:266
+msgid "Slot removed."
+msgstr "Isithuba sasusiwe."
+
+#: .\adverts\views.py:276
+#, python-format
+msgid "%(user)s rescheduled their interview for %(title)s (was %(time)s)"
+msgstr "U-%(user)s ulutshintshile ixesha lodliwano-ndlebe lwe-%(title)s (belukho ngo-%(time)s)"
+
+#: .\adverts\views.py:290
+msgid "Booking cancelled — pick a new time below."
+msgstr "Ukubhukisha kurhoxisiwe — khetha ixesha elitsha ngezantsi."
+
+#: .\notifications\models.py:7
+msgid "Announcement"
+msgstr "Isaziso"
+
+#: .\notifications\models.py:8
+msgid "Researcher Application Status"
+msgstr "Isimo Sesicelo Somphandi"
+
+#: .\notifications\models.py:9
+msgid "Job Activity"
+msgstr "Imisebenzi Yomsebenzi"
+
+#: .\notifications\models.py:10
+msgid "Survey Activity"
+msgstr "Imisebenzi Yophando"
+
+#: .\notifications\views.py:34
+msgid "You don't have permission to post announcements."
+msgstr "Akunavume yokupapasha izaziso."
+
+#: .\notifications\views.py:45
+#, python-format
+msgid "New announcement: %(title)s"
+msgstr "Isaziso elitsha: %(title)s"
+
+#: .\notifications\views.py:49
+msgid "Announcement posted."
+msgstr "Isaziso sipapashiwe."
+
+#: .\surveys\forms.py:24
+msgid ""
+"Explain what the survey is about and what participants will be asked to do."
+msgstr ""
+"Chaza ukuba uphando lumalunga nantoni kwaye ntoni abathathi-nxaxheba abazocelwa "
+"ukuba bayenze."
+
+#: .\surveys\forms.py:26
+msgid "e.g. Education, Technology, Health"
+msgstr "isb. Imfundo, Ubuchwepheshe, Impilo"
+
+#: .\surveys\forms.py:28
+msgid "Leave blank for unlimited participants"
+msgstr "Shiya ngaphandle ukuba akukho mda wabathathi-nxaxheba"
+
+#: .\surveys\views.py:39
+msgid "Researchers cannot sign up for their own survey."
+msgstr "Abaphandi abakwazi ukubhalisela uphando lwabo."
+
+#: .\surveys\views.py:41
+msgid "You are already signed up for this survey."
+msgstr "Sese ubhalisele olu phando."
+
+#: .\surveys\views.py:43
+msgid "This survey is no longer accepting participants."
+msgstr "Olu phando alusamkeli bathathi-nxaxheba."
+
+#: .\surveys\views.py:48
+#, python-format
+msgid "%(email)s signed up for your survey: %(title)s"
+msgstr "U-%(email)s ubhalisele uphando wakho: %(title)s"
+
+#: .\surveys\views.py:55
+msgid "You are signed up for this survey!"
+msgstr "Ubhalisele olu phando!"
+
+#: .\surveys\views.py:69
+msgid "Only approved researchers can post surveys."
+msgstr "Abaphandi abamkelweyo kuphela abangapapasha uphando."
+
+#: .\surveys\views.py:78
+msgid "Survey published successfully!"
+msgstr "Uphando lupapashwe ngempumelelo!"
+
+#: .\surveys\views.py:91
+msgid "Survey deleted successfully."
+msgstr "Uphando lucinywe ngempumelelo."
+
+#: .\surveys\views.py:98
+msgid "Only researchers can access the researcher survey dashboard."
+msgstr "Abaphandi kuphela abanokufikelela kwidashbhodi yophando lwabaphandi."
+
+#: .\templates\adverts\advert_detail.html:10
+msgid "Back to Jobs"
+msgstr "Buyela Emisebenzini"
+
+#: .\templates\adverts\advert_detail.html:24
+#: .\templates\adverts\advert_list.html:45
+#, python-format
+msgid "Posted %(time)s ago"
+msgstr "Ipapashwe kwi-%(time)s edlulileyo"
+
+#: .\templates\adverts\advert_detail.html:32
+#, python-format
+msgid "Duration: %(duration)s"
+msgstr "Ixesha: %(duration)s"
+
+#: .\templates\adverts\advert_detail.html:37
+msgid "Job Description"
+msgstr "Inkcazelo Ngomsebenzi"
+
+#: .\templates\adverts\advert_detail.html:40
+#: .\templates\adverts\advert_form.html:41
+msgid "Skills Needed"
+msgstr "Izakhono Ezidingekayo"
+
+#: .\templates\adverts\advert_detail.html:46
+#, python-format
+msgid "Posted by: <strong>%(email)s</strong>"
+msgstr "Ipapashwe ngu: <strong>%(email)s</strong>"
+
+#: .\templates\adverts\advert_detail.html:55
+#, python-format
+msgid "Received Application (%(count)s)"
+msgid_plural "Received Applications (%(count)s)"
+msgstr[0] "Isicelo Esifunyenweyo (%(count)s)"
+msgstr[1] "Izicelo Ezifunyenweyo (%(count)s)"
+
+#: .\templates\adverts\advert_detail.html:57
+msgid "Manage Interview Slots"
+msgstr "Lawula Izithuba Zodliwano-ndlebe"
+
+#: .\templates\adverts\advert_detail.html:66
+#: .\templates\adverts\advert_detail.html:132
+#: .\templates\adverts\profile.html:77
+msgid "Phone Number"
+msgstr "Inombolo Yefowuni"
+
+#: .\templates\adverts\advert_detail.html:67
+#: .\templates\adverts\profile.html:78
+msgid "Applied Date"
+msgstr "Umhla Wokufaka Isicelo"
+
+#: .\templates\adverts\advert_detail.html:68
+msgid "Status"
+msgstr "Isimo"
+
+#: .\templates\adverts\advert_detail.html:69
+msgid "Actions"
+msgstr "Izenzo"
+
+#: .\templates\adverts\advert_detail.html:89
+#, python-format
+msgid "Accept %(name)s?"
+msgstr "Amkela u-%(name)s?"
+
+#: .\templates\adverts\advert_detail.html:91
+msgid "Accept"
+msgstr "Amkela"
+
+#: .\templates\adverts\advert_detail.html:93
+#, python-format
+msgid "Reject %(name)s?"
+msgstr "Citha u-%(name)s?"
+
+
+
+
+#: .\templates\adverts\advert_detail.html:95
+msgid "Reject"
+msgstr "Citha"
+
+#: .\templates\adverts\advert_detail.html:104
+msgid "No one has applied for this job yet."
+msgstr "Akukho mntu ufake isicelo kulo msebenzi okwangoku."
+
+#: .\templates\adverts\advert_detail.html:111
+msgid "Apply for this Job"
+msgstr "Faka Isicelo Kulo Msebenzi"
+
+#: .\templates\adverts\advert_detail.html:115
+msgid "Application Submitted!"
+msgstr "Isicelo Sifakiwe!"
+
+#: .\templates\adverts\advert_detail.html:115
+msgid "You have already applied for this advert."
+msgstr "Sese ufake isicelo kule advethi."
+
+#: .\templates\adverts\advert_detail.html:119
+msgid "View Interview Slots"
+msgstr "Jonga Izithuba Zodliwano-ndlebe"
+
+#: .\templates\adverts\advert_detail.html:122
+msgid "This application was not successful."
+msgstr "Isicelo asiphumelelanga."
+
+#: .\templates\adverts\advert_detail.html:129
+msgid "Enter your full name"
+msgstr "Faka igama lakho ngokupheleleyo"
+
+#: .\templates\adverts\advert_detail.html:135
+#: .\templates\apply-researcher.html:38
+msgid "Submit Application"
+msgstr "Faka Isicelo"
+
+#: .\templates\adverts\advert_form.html:7
+msgid "Back to jobs"
+msgstr "Buyela emisebenzini"
+
+#: .\templates\adverts\advert_form.html:9
+msgid "Post a Job Advert"
+msgstr "Papasha Isaziso Somsebenzi"
+
+#: .\templates\adverts\advert_form.html:13
+msgid "Job Title"
+msgstr "Isihloko Somsebenzi"
+
+#: .\templates\adverts\advert_form.html:17
+msgid "Description"
+msgstr "Inkcazelo"
+
+#: .\templates\adverts\advert_form.html:21
+msgid "Payment Type"
+msgstr "Uhlobo Lokuhlawula"
+
+#: .\templates\adverts\advert_form.html:25
+msgid "Budget / Rate (ZAR)"
+msgstr "Uhlahlo Lwabiwo-mali / Inani (ZAR)"
+
+#: .\templates\adverts\advert_form.html:29
+msgid "Experience Level"
+msgstr "Izinga Lwamava"
+
+#: .\templates\adverts\advert_form.html:33
+msgid "Duration"
+msgstr "Ixesha"
+
+#: .\templates\adverts\advert_form.html:37
+msgid "Project Type"
+msgstr "Uhlobo Lweprojekthi"
+
+#: .\templates\adverts\advert_form.html:44
+msgid "Publish Job Advert"
+msgstr "Papasha Isaziso Somsebenzi"
+
+#: .\templates\adverts\advert_list.html:15
+msgid "Search jobs by title, skills, or keyword..."
+msgstr "Khangela imisebenzi ngesihloko, izakhono, okanye igama elingundoqo..."
+
+#: .\templates\adverts\advert_list.html:19
+#: .\templates\surveys\survey_list.html:29
+msgid "Search"
+msgstr "Khangela"
+
+#: .\templates\adverts\advert_list.html:22
+#: .\templates\surveys\survey_list.html:32
+msgid "Clear"
+msgstr "Cima"
+
+#: .\templates\adverts\advert_list.html:31
+#, python-format
+msgid "Results for \"%(query)s\""
+msgstr "Izizathu ze-\"%(query)s\""
+
+#: .\templates\adverts\advert_list.html:33
+msgid "Jobs You Might Like"
+msgstr "Imisebenzi Ungayithanda"
+
+#: .\templates\adverts\advert_list.html:37
+#, python-format
+msgid "%(count)s job available"
+msgid_plural "%(count)s jobs available"
+msgstr[0] "%(count)s umsebenzi uyafumaneka"
+msgstr[1] "%(count)s imisebenzi iyafumaneka"
+
+#: .\templates\adverts\advert_list.html:59
+#, python-format
+msgid "Est. Time: %(duration)s"
+msgstr "Ixesha Elilinganiselwa: %(duration)s"
+
+#: .\templates\adverts\advert_list.html:79
+msgid "View Job"
+msgstr "Jonga Umsebenzi"
+
+#: .\templates\adverts\advert_list.html:85
+#, python-format
+msgid "Client: %(email)s"
+msgstr "Umthengi: %(email)s"
+
+#: .\templates\adverts\advert_list.html:86
+#, python-format
+msgid "%(count)s applicant"
+msgid_plural "%(count)s applicants"
+msgstr[0] "%(count)s umfaki-sicelo"
+msgstr[1] "%(count)s abafaki-zicelo"
+
+#: .\templates\adverts\advert_list.html:91
+msgid "No job adverts found."
+msgstr "Azikho izaziso zomsebenzi ezifunyenweyo."
+
+#: .\templates\adverts\available_slots.html:5
+#, python-format
+msgid "Book an Interview — %(title)s"
+msgstr "Bhukisha Udliwano-ndlebe — %(title)s"
+
+#: .\templates\adverts\available_slots.html:15
+#, python-format
+msgid "You're booked for %(time)s."
+msgstr "Ubhukishelwe i-%(time)s."
+
+#: .\templates\adverts\available_slots.html:16
+msgid "Cancel this booking so you can pick a new time?"
+msgstr "Rhoxisa oku kubhukisha ukuze ukhethe ixesha elitsha?"
+
+#: .\templates\adverts\available_slots.html:19
+msgid "Reschedule"
+msgstr "Tshintsha Ixesha"
+
+#: .\templates\adverts\available_slots.html:27
+msgid "Book this interview slot?"
+msgstr "Bhukisha esi sithuba sodliwano-ndlebe?"
+
+#: .\templates\adverts\available_slots.html:30
+msgid "Book"
+msgstr "Bhukisha"
+
+#: .\templates\adverts\available_slots.html:34
+msgid "No slots available yet — check back later."
+msgstr "Azikho izithuba ezifumanekayo okwangoku — khangela kwakhona mva."
+
+#: .\templates\adverts\manage_interview_slots.html:5
+#, python-format
+msgid "Interview Slots for %(title)s"
+msgstr "Izithuba Zodliwano-ndlebe zeye-%(title)s"
+
+#: .\templates\adverts\manage_interview_slots.html:10
+msgid "Add Slot"
+msgstr "Faka Isithuba"
+
+#: .\templates\adverts\manage_interview_slots.html:13
+msgid "Your Slots"
+msgstr "Izithuba Zakho"
+
+#: .\templates\adverts\manage_interview_slots.html:20
+#, python-format
+msgid "Booked by %(user)s"
+msgstr "Ibhukishwe ngu-%(user)s"
+
+#: .\templates\adverts\manage_interview_slots.html:21
+msgid "Cancel this booked interview?"
+msgstr "Rhoxisa olu dliwano-ndlebe lubhukishiweyo?"
+
+#: .\templates\adverts\manage_interview_slots.html:23
+#: .\templates\adverts\profile.html:108 .\templates\surveys\survey_form.html:30
+msgid "Cancel"
+msgstr "Rhoxisa"
+
+#: .\templates\adverts\manage_interview_slots.html:26
+msgid "Delete this slot?"
+msgstr "Cima esi sithuba?"
+
+#: .\templates\adverts\manage_interview_slots.html:28
+#: .\templates\adverts\profile.html:66
+msgid "Delete"
+msgstr "Cima"
+
+#: .\templates\adverts\manage_interview_slots.html:33
+msgid "No slots created yet."
+msgstr "Azikho izithuba ezidalwe okwangoku."
+
+#: .\templates\adverts\my_interviews.html:5
+msgid "My Interviews"
+msgstr "Udliwano-ndlebe Lwam"
+
+#: .\templates\adverts\my_interviews.html:7
+msgid "As Applicant"
+msgstr "Njengomfaki-sicelo"
+
+#: .\templates\adverts\my_interviews.html:14
+msgid "No upcoming interviews."
+msgstr "Akukho dliwano-ndlebe lezayo."
+
+#: .\templates\adverts\my_interviews.html:18
+msgid "As Job Poster"
+msgstr "Njengompapashi Womsebenzi"
+
+#: .\templates\adverts\my_interviews.html:22
+#, python-format
+msgid "%(title)s with %(user)s — %(time)s"
+msgstr "%(title)s kunye no-%(user)s — %(time)s"
+
+#: .\templates\adverts\my_interviews.html:25
+msgid "No booked interviews yet."
+msgstr "Akukho dliwano-ndlebe lubhukishiweyo okwangoku."
+
+#: .\templates\adverts\profile.html:20
+msgid "My Profile"
+msgstr "Iprofayili Yam"
+
+#: .\templates\adverts\profile.html:26
+#, python-format
+msgid "Job You Applied To (%(count)s)"
+msgid_plural "Jobs You Applied To (%(count)s)"
+msgstr[0] "Umsebenzi Ufake Isicelo Kuyo (%(count)s)"
+msgstr[1] "Imisebenzi Ufake Isicelo Kuyo (%(count)s)"
+
+#: .\templates\adverts\profile.html:37
+#, python-format
+msgid "Applied as: %(name)s (%(phone)s)"
+msgstr "Ufake isicelo njengo: %(name)s (%(phone)s)"
+
+#: .\templates\adverts\profile.html:44
+msgid "You haven't applied for any jobs yet."
+msgstr "Awukafaki sicelo kuyo nayiphi na imisebenzi okwangoku."
+
+#: .\templates\adverts\profile.html:50
+#, python-format
+msgid "Job You Posted (%(count)s)"
+msgid_plural "Jobs You Posted (%(count)s)"
+msgstr[0] "Umsebenzi Owupapashileyo (%(count)s)"
+msgstr[1] "Imisebenzi Oyipapashileyo (%(count)s)"
+
+#: .\templates\adverts\profile.html:62
+#, python-format
+msgid "%(count)s Applicant"
+msgid_plural "%(count)s Applicants"
+msgstr[0] "%(count)s Umfaki-sicelo"
+msgstr[1] "%(count)s Abafaki-zicelo"
+
+#: .\templates\adverts\profile.html:76
+msgid "Applicant Name"
+msgstr "Igama Lomfaki-sicelo"
+
+#: .\templates\adverts\profile.html:92
+msgid "No applications received yet."
+msgstr "Azikho izicelo ezifunyenweyo okwangoku."
+
+#: .\templates\adverts\profile.html:101
+msgid "Delete Job Listing"
+msgstr "Cima Uluhlu Womsebenzi"
+
+#: .\templates\adverts\profile.html:105
+#, python-format
+msgid ""
+"Are you sure you want to delete <strong>\"%(title)s\"</strong>? This will "
+"permanently remove the listing and all submitted applications."
+msgstr ""
+"Uqinisekile ufuna ukucima <strong>\"%(title)s\"</strong>? Lokhu kuzosusa "
+"unaphakade uluhlu kunye nezicelo zonke ezifakiweyo."
+
+#: .\templates\adverts\profile.html:111
+msgid "Delete Job"
+msgstr "Cima Umsebenzi"
+
+#: .\templates\adverts\profile.html:120
+msgid "You haven't posted any jobs yet."
+msgstr "Awupapashanga nawuphi na umsebenzi okwangoku."
+
+#: .\templates\adverts\profile.html:129
+msgid "My Survey Sign-ups"
+msgstr "Ukubhalisa Kwam Kwi-Survey"
+
+#: .\templates\adverts\profile.html:130
+msgid "Browse Surveys"
+msgstr "Khangela Izicelo Zophando"
+
+#: .\templates\adverts\profile.html:133
+#, python-format
+msgid "Signed up %(date)s"
+msgstr "Ubhaliswe ngo-%(date)s"
+
+#: .\templates\adverts\profile.html:134
+msgid "You haven't signed up for any surveys yet."
+msgstr "Awubhaliselanga nakuphi na uphando okwangoku."
+
+#: .\templates\adverts\profile.html:138
+msgid "My Posted Surveys"
+msgstr "Uphando Lwam Olupapashiweyo"
+
+#: .\templates\adverts\profile.html:138
+#: .\templates\surveys\survey_dashboard.html:10
+#: .\templates\surveys\survey_list.html:13
+msgid "Post Survey"
+msgstr "Papasha Uphando"
+
+#: .\templates\adverts\profile.html:139
+#: .\templates\surveys\survey_dashboard.html:37
+msgid "You haven't posted any surveys yet."
+msgstr "Awupapashanga naluphi na uphando okwangoku."
+
+#: .\templates\apply-researcher.html:7 .\templates\apply-researcher.html:14
+msgid "Apply to Become a Researcher"
+msgstr "Faka Isicelo Sokuba Ngumphandi"
+
+#: .\templates\apply-researcher.html:15
+msgid "Tell us a bit about your background and interests."
+msgstr "Sixelele kancinci ngemvelaphi yakho kunye nezinto ozithandayo."
+
+#: .\templates\apply-researcher.html:23
+msgid "Institution"
+msgstr "Iziko"
+
+#: .\templates\apply-researcher.html:26
+msgid "Research area"
+msgstr "Indawo yophando"
+
+#: .\templates\base.html:7
+msgid "ComHub - Job Marketplace"
+msgstr "ComHub - Indawo Yentengiso Imisebenzi"
+
+#: .\templates\base.html:47
+msgid "Post Job"
+msgstr "Papasha Umsebenzi"
+
+#: .\templates\base.html:61 .\templates\notification_list.html:5
+msgid "Notifications"
+msgstr "Izaziso"
+
+#: .\templates\base.html:69
+msgid "Menu"
+msgstr "Imenyu"
+
+#: .\templates\base.html:76 .\templates\index.html:14
+#: .\templates\settings.html:9
+msgid "Settings"
+msgstr "Izilungiselelo"
+
+#: .\templates\base.html:81 .\templates\community_stats.html:5
+msgid "Community Stats"
+msgstr "Izibalo Zomphakathi"
+
+#: .\templates\base.html:86 .\templates\workshops\workshop_list.html:6
+msgid "Workshops"
+msgstr "Iindibano Zocweyo"
+
+#: .\templates\base.html:94
+msgid "Logout"
+msgstr "Phuma"
+
+#: .\templates\base.html:101 .\templates\index.html:83
+#: .\templates\login.html:44
+msgid "Log In"
+msgstr "Ngena"
+
+#: .\templates\base.html:126
+msgid "Survey"
+msgstr "Uphando"
+
+#: .\templates\base.html:134
+msgid "Jobs"
+msgstr "Imisebenzi"
+
+#: .\templates\base.html:140
+msgid "Profile"
+msgstr "Iprofayili"
+
+#: .\templates\community_stats.html:11
+msgid "Users"
+msgstr "Abasebenzisi"
+
+
+
+#: .\templates\community_stats.html:17
+msgid "Researchers"
+msgstr "Abaphandi"
+
+#: .\templates\community_stats.html:23
+msgid "Jobs Posted"
+msgstr "Imisebenzi Epapashiweyo"
+
+#: .\templates\community_stats.html:29
+msgid "Surveys Posted"
+msgstr "Uphando Olupapashiweyo"
+
+#: .\templates\create_announcement.html:5
+msgid "Post an Announcement"
+msgstr "Papasha Isaziso"
+
+#: .\templates\create_announcement.html:9
+msgid "Post"
+msgstr "Papasha"
+
+#: .\templates\index.html:46
+msgid "Welcome to ComHub"
+msgstr "Wamkelekile ku-ComHub"
+
+#: .\templates\index.html:48
+msgid ""
+"A community-driven marketplace connecting local talent with project "
+"opportunities."
+msgstr ""
+"Indawo yentengiso eqhutywa luluntu exhumanisa italente yasendaweni "
+"namathuba weeprojekthi."
+
+#: .\templates\index.html:52
+msgid "To get started, select your role:"
+msgstr "Ukuze uqalise, khetha indima yakho:"
+
+#: .\templates\index.html:60
+msgid "I'm a Community Member"
+msgstr "Ndililungu Lomphakathi"
+
+#: .\templates\index.html:61
+msgid "Browse local jobs or offer your services to projects."
+msgstr "Khangela imisebenzi yasekhaya okanye unikezele ngeenkonzo zakho kwiiprojekthi."
+
+#: .\templates\index.html:70
+msgid "I'm a Researcher"
+msgstr "Ndingumphandi"
+
+#: .\templates\index.html:71
+msgid "Post opportunities or participate in community surveys."
+msgstr "Papasha amathuba okanye uthathe inxaxheba kuphando lomphakathi."
+
+#: .\templates\index.html:79
+msgid "Continuing as"
+msgstr "Ughubeka njenga"
+
+#: .\templates\index.html:86 .\templates\signup.html:44
+#: .\templates\workshops\workshop_detail.html:48
+msgid "Sign Up"
+msgstr "Bhalisa"
+
+#: .\templates\index.html:91
+msgid "Choose a different role"
+msgstr "Khetha indima eyahlukileyo"
+
+#: .\templates\index.html:99
+msgid "How It Works"
+msgstr "Indlela Esebenza Ngayo"
+
+#: .\templates\index.html:100
+msgid ""
+"Watch this short overview to learn how ComHub empowers local wireless "
+"communities."
+msgstr ""
+"Bukela le mbonakalo emfutshane ukuze ufunde ukuba i-ComHub iyixhoba "
+"kanjani imiphakathi yasendaweni engasebenzisi ngcingo."
+
+#: .\templates\index.html:105
+msgid "Your browser does not support the video tag."
+msgstr "Isikhangeli sakho asiyithengisi ilebhu yevidiyo."
+
+#: .\templates\login.html:22 .\templates\signup.html:48
+msgid "Log in"
+msgstr "Ngena"
+
+#: .\templates\login.html:48
+msgid "Need an account?"
+msgstr "Udinga iakhawunti?"
+
+#: .\templates\login.html:48
+msgid "Sign up"
+msgstr "Bhalisa"
+
+#: .\templates\login.html:53 .\templates\signup.html:53
+msgid "Back to role selection"
+msgstr "Buyela kukhetho lwendima"
+
+#: .\templates\notification_list.html:6
+msgid "Mark all as read"
+msgstr "Phawula zonke njengezifundiweyo"
+
+#: .\templates\notification_list.html:13
+msgid "Mark as read"
+msgstr "Phawula njengeyifundiweyo"
+
+#: .\templates\notification_list.html:17
+msgid "No notifications yet."
+msgstr "Azikho izaziso okwangoku."
+
+#: .\templates\settings.html:14
+msgid "Data Usage"
+msgstr "Ukusetyenziswa Kweedatha"
+
+#: .\templates\settings.html:17
+msgid "High Data Mode"
+msgstr "Imo Yeedatha Ephezulu"
+
+#: .\templates\settings.html:27
+msgid "Display"
+msgstr "Isibonisi"
+
+#: .\templates\settings.html:30
+msgid "Dark Mode"
+msgstr "Imo Emnyama"
+
+#: .\templates\settings.html:40
+msgid "Language"
+msgstr "Ulwimi"
+
+#: .\templates\settings.html:59
+msgid "Back"
+msgstr "Buyela Emuva"
+
+#: .\templates\signup.html:22
+msgid "Create an account"
+msgstr "Dala iakhawunti"
+
+#: .\templates\signup.html:48
+msgid "Already have an account?"
+msgstr "Sese unayo iakhawunti?"
+
+#: .\templates\surveys\survey_dashboard.html:7
+#: .\templates\surveys\survey_list.html:12
+msgid "My Surveys"
+msgstr "Uphando Lwam"
+
+#: .\templates\surveys\survey_dashboard.html:8
+msgid "Manage your research surveys and view participants."
+msgstr "Lawula uphando lwakho kwaye ujonge abathathi-nxaxheba."
+
+#: .\templates\surveys\survey_dashboard.html:22
+#: .\templates\surveys\survey_detail.html:16
+#: .\templates\surveys\survey_list.html:45
+msgid "Open"
+msgstr "Ivulekile"
+
+#: .\templates\surveys\survey_dashboard.html:24
+#: .\templates\surveys\survey_detail.html:18
+#: .\templates\surveys\survey_list.html:47
+msgid "Closed"
+msgstr "Ivaliwe"
+
+#: .\templates\surveys\survey_dashboard.html:28
+#, python-format
+msgid "%(count)s participant"
+msgid_plural "%(count)s participants"
+msgstr[0] "%(count)s umthathi-nxaxheba"
+msgstr[1] "%(count)s abathathi-nxaxheba"
+
+#: .\templates\surveys\survey_dashboard.html:30
+#: .\templates\surveys\survey_list.html:55
+#, python-format
+msgid " · %(count)s spot left"
+msgid_plural " · %(count)s spots left"
+msgstr[0] " · %(count)s isithuba esiseleyo"
+msgstr[1] " · %(count)s izithuba eziseleyo"
+
+#: .\templates\surveys\survey_dashboard.html:33
+msgid "View participants"
+msgstr "Jonga abathathi-nxaxheba"
+
+#: .\templates\surveys\survey_detail.html:7
+#: .\templates\surveys\survey_form.html:7
+msgid "Back to surveys"
+msgstr "Buyela kuphando"
+
+#: .\templates\surveys\survey_detail.html:27
+msgid "Estimated time"
+msgstr "Ixesha elilinganiselwayo"
+
+#: .\templates\surveys\survey_detail.html:28
+#, python-format
+msgid "%(minutes)s minutes"
+msgstr "%(minutes)s imizuzu"
+
+#: .\templates\surveys\survey_detail.html:30
+msgid "Participants"
+msgstr "Abathathi-nxaxheba"
+
+#: .\templates\surveys\survey_detail.html:33
+#, python-format
+msgid "%(count)s spot remaining"
+msgid_plural "%(count)s spots remaining"
+msgstr[0] "%(count)s isithuba esiseleyo"
+msgstr[1] "%(count)s izithuba eziseleyo"
+
+#: .\templates\surveys\survey_detail.html:35
+msgid "No limit"
+msgstr "Akukho mda"
+
+#: .\templates\surveys\survey_detail.html:40
+msgid "Closes"
+msgstr "Ivalwa ngo"
+
+#: .\templates\surveys\survey_detail.html:46
+msgid "You posted this survey. You can see registered participants below."
+msgstr "Ulu papashile olu phando. Ungabona abathathi-nxaxheba ababhalisiweyo ngezantsi."
+
+#: .\templates\surveys\survey_detail.html:47
+#, python-format
+msgid "Participant (%(count)s)"
+msgid_plural "Participants (%(count)s)"
+msgstr[0] "Umthathi-nxaxheba (%(count)s)"
+msgstr[1] "Abathathi-nxaxheba (%(count)s)"
+
+#: .\templates\surveys\survey_detail.html:51
+msgid "No participants yet."
+msgstr "Akukho bathathi-nxaxheba okwangoku."
+
+#: .\templates\surveys\survey_detail.html:54
+msgid "Delete this survey?"
+msgstr "Cima olu phando?"
+
+#: .\templates\surveys\survey_detail.html:57
+msgid "Delete survey"
+msgstr "Cima uphando"
+
+#: .\templates\surveys\survey_detail.html:61
+msgid "Already signed up"
+msgstr "Sese ubhalise"
+
+#: .\templates\surveys\survey_detail.html:65
+msgid "Sign up for this survey"
+msgstr "Bhalisela olu phando"
+
+#: .\templates\surveys\survey_detail.html:68
+msgid "Registration closed"
+msgstr "Ukubhalisa kuvaliwe"
+
+#: .\templates\surveys\survey_detail.html:71
+#: .\templates\workshops\workshop_detail.html:53
+msgid "Log in to sign up"
+msgstr "Ngena ukuze ubhalise"
+
+#: .\templates\surveys\survey_form.html:10
+msgid "Post a Research Survey"
+msgstr "Papasha Uphando"
+
+#: .\templates\surveys\survey_form.html:11
+msgid "Only approved researchers can publish surveys."
+msgstr "Abaphandi abamkelweyo kuphela abangapapasha uphando."
+
+#: .\templates\surveys\survey_form.html:29
+msgid "Publish Survey"
+msgstr "Papasha Uphando"
+
+#: .\templates\surveys\survey_list.html:7
+msgid "Research Surveys"
+msgstr "Uphando"
+
+#: .\templates\surveys\survey_list.html:8
+msgid "Find surveys posted by approved researchers."
+msgstr "Fumana uphando olupapashwe ngabaphandi abamkelweyo."
+
+#: .\templates\surveys\survey_list.html:25
+msgid "Search surveys by title, topic, or description..."
+msgstr "Khangela uphando ngesihloko, ngemxholo, okanye ngenkcazelo..."
+
+#: .\templates\surveys\survey_list.html:53
+#, python-format
+msgid "%(mins)s min"
+msgstr "%(mins)s imin"
+
+#: .\templates\surveys\survey_list.html:57
+#, python-format
+msgid " · By %(email)s"
+msgstr " · Ngu %(email)s"
+
+#: .\templates\surveys\survey_list.html:59
+msgid "View survey"
+msgstr "Jonga uphando"
+
+#: .\templates\surveys\survey_list.html:64
+msgid "No surveys found."
+msgstr "Akukho phando lufunyenweyo."
+
+#: .\templates\workshops\workshop_attendees.html:5
+#, python-format
+msgid "Attendees — %(title)s"
+msgstr "Abazimasi — %(title)s"
+
+#: .\templates\workshops\workshop_attendees.html:9
+#, python-format
+msgid "%(email)s — signed up %(date)s"
+msgstr "%(email)s — ubhalise ngo-%(date)s"
+
+#: .\templates\workshops\workshop_attendees.html:12
+msgid "No signups yet."
+msgstr "Azikho izibhaliso okwangoku."
+
+#: .\templates\workshops\workshop_detail.html:5
+msgid "Back to Workshops"
+msgstr "Buyela Kwiindibano Zocweyo"
+
+#: .\templates\workshops\workshop_detail.html:20
+msgid "When:"
+msgstr "Nini:"
+
+#: .\templates\workshops\workshop_detail.html:22
+msgid "Location:"
+msgstr "Indawo:"
+
+#: .\templates\workshops\workshop_detail.html:24
+msgid "Link:"
+msgstr "Ilinki:"
+
+#: .\templates\workshops\workshop_detail.html:27
+msgid "Spots left:"
+msgstr "Izithuba eziseleyo:"
+
+#: .\templates\workshops\workshop_detail.html:29
+#: .\templates\workshops\workshop_list.html:22
+#, python-format
+msgid "Hosted by %(email)s"
+msgstr "Ibanjwe ngu-%(email)s"
+
+#: .\templates\workshops\workshop_detail.html:34
+msgid "View Attendees"
+msgstr "Jonga Abazimasi"
+
+#: .\templates\workshops\workshop_detail.html:36
+msgid "Delete this workshop? This cannot be undone."
+msgstr "Cima le ndibano yocweyo? Oku ngekhe kulungiswe kwakhona."
+
+#: .\templates\workshops\workshop_detail.html:40
+msgid "Delete Workshop"
+msgstr "Cima Indibano Yocweyo"
+
+#: .\templates\workshops\workshop_detail.html:44
+msgid "Cancel your signup?"
+msgstr "Rhoxisa ukubhalisa kwakho?"
+
+#: .\templates\workshops\workshop_detail.html:46
+msgid "Cancel Signup"
+msgstr "Rhoxisa Ukubhalisa"
+
+#: .\templates\workshops\workshop_detail.html:50
+msgid "Signups closed"
+msgstr "Ukubhalisa kuvaliwe"
+
+#: .\templates\workshops\workshop_form.html:5
+msgid "Create a Workshop"
+msgstr "Dala Indibano Yocweyo"
+
+#: .\templates\workshops\workshop_form.html:9
+msgid "Create Workshop"
+msgstr "Dala Indibano Yocweyo"
+
+#: .\templates\workshops\workshop_list.html:9
+msgid "New Workshop"
+msgstr "Indibano Yocweyo Entsha"
+
+#: .\templates\workshops\workshop_list.html:24
+#, python-format
+msgid " • %(count)s spot left"
+msgid_plural " • %(count)s spots left"
+msgstr[0] " • %(count)s isithuba esiseleyo"
+msgstr[1] " • %(count)s izithuba eziseleyo"
+
+#: .\templates\workshops\workshop_list.html:30
+msgid "No workshops scheduled yet."
+msgstr "Azikho iindibano zocweyo ezicwangcisiweyo okwangoku."
+
+#: .\workshops\forms.py:23
+msgid "Location is required for in-person workshops."
+msgstr "Indawo iyadingeka kwiindibano zocweyo ziqu kunequ."
+
+#: .\workshops\forms.py:25
+msgid "A link is required for online workshops."
+msgstr "Ilinki iyadingeka kwiindibano zocweyo kwi-intanethi."
+
+#: .\workshops\models.py:9
+msgid "In-Person"
+msgstr "Ziqu Kunequ"
+
+#: .\workshops\models.py:10
+msgid "Online"
+msgstr "Kwi-intanethi"
+
+#: .\workshops\models.py:20
+msgid "Address, for in-person workshops"
+msgstr "Idilesi, yendibano yocweyo ziqu kunequ"
+
+#: .\workshops\models.py:21
+msgid "Meeting link, for online workshops"
+msgstr "Ilinki yentlanganiso, yendibano yocweyo kwi-intanethi"
+
+#: .\workshops\models.py:24
+msgid "Leave blank for unlimited"
+msgstr "Shiya kungananto ukuba akukho mda"
+
+#: .\workshops\views.py:31
+msgid "This workshop is no longer open for signups."
+msgstr "Le ndibano yocweyo ayisavulelekanga ukubhalisa."
+
+#: .\workshops\views.py:36
+msgid "You're signed up for this workshop!"
+msgstr "Ubhalisele le ndibano yocweyo!"
+
+#: .\workshops\views.py:38
+msgid "You're already signed up."
+msgstr "Sese ubhalise."
+
+#: .\workshops\views.py:47
+msgid "Signup cancelled."
+msgstr "Ukubhalisa kurhoxisiwe."
+
+#: .\workshops\views.py:54
+msgid "Only researchers and admins can create workshops."
+msgstr "Abaphandi nabalawuli kuphela abangadala iindibano zocweyo."
+
+#: .\workshops\views.py:63
+msgid "Workshop created."
+msgstr "Indibano yocweyo idaliwe."
+
+#: .\workshops\views.py:86
+msgid "You don't have permission to delete this workshop."
+msgstr "Awunamvume yokucima le ndibano yocweyo."
+
+#: .\workshops\views.py:91
+msgid "Workshop deleted."
+msgstr "Indibano yocweyo icinywe."
+
+
+
