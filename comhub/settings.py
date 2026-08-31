@@ -154,3 +154,10 @@ MAILERS = {
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR/'media'
+
+
+CSRF_TRUSTED_ORIGINS = config(
+    'CSRF_TRUSTED_ORIGINS',
+    default='https://commhub-6.cs.uct.ac.za',
+    cast=lambda v: [s.strip() for s in v.split(',')]
+)
