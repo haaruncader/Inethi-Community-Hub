@@ -1,0 +1,29 @@
+:root {
+    --primary: #198754;
+    --primary-fg: #fff;
+    --header-color: #fff;
+    --header-bg: #198754;
+    --header-link-color: #fff;
+    --link-fg: #198754;
+    --link-hover-color: #146c43;
+    --button-bg: #198754;
+    --button-hover-bg: #146c43;
+    --default-button-bg: #198754;
+    --default-button-hover-bg: #146c43;
+}
+
+#header {
+    background: #198754;
+}
+
+.module h2, .module caption, .inline-group h2 {
+    background: #198754;
+}
+
+div.breadcrumbs {
+    background: #146c43;
+}
+
+.selector-chosen h2 {
+    background: #198754;
+}

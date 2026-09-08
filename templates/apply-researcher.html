@@ -1,42 +1,58 @@
-{% load static %}
+{% extends 'base.html' %}
 {% load i18n %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>{% trans "Apply to Become a Researcher" %}</title>
-    <link rel="stylesheet" href="{% static 'style.css' %}">
-</head>
-<body>
-    <div class="auth-container">
-        <form method="post" class="auth-form">
-            {% csrf_token %}
-            <h2>{% trans "Apply to Become a Researcher" %}</h2>
-            <p>{% trans "Tell us a bit about your background and interests." %}</p>
 
-            {% if messages %}
-                {% for message in messages %}
-                    <p class="error">{{ message }}</p>
-                {% endfor %}
-            {% endif %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <a href="{% url 'landing' %}" class="btn btn-outline-secondary btn-sm mb-3">
+            &larr; {% trans "Back" %}
+        </a>
 
-            <label for="id_institution">{% trans "Institution" %}</label>
-            {{ form.institution }}
-
-            <label for="id_research_area">{% trans "Research area" %}</label>
-            {{ form.research_area }}
-
-            <label for="id_motivation">{% trans "Why do you want to become a researcher?" %}</label>
-            {{ form.motivation }}
-
-            {% for field in form %}
-                {% for error in field.errors %}
-                    <p class="error">{{ error }}</p>
-                {% endfor %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
             {% endfor %}
+        {% endif %}
 
-            <button type="submit">{% trans "Submit Application" %}</button>
-        </form>
+        <div class="card p-4 border bg-white">
+            <h2 class="fw-bold mb-2">{% trans "Apply to Become a Researcher" %}</h2>
+            <p class="text-secondary mb-4">{% trans "Tell us a bit about your background and interests." %}</p>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label for="id_institution" class="form-label fw-semibold">{% trans "Institution" %}</label>
+                    {{ form.institution }}
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_institution_id" class="form-label fw-semibold">{% trans "Institution ID" %}</label>
+                    {{ form.institution_id }}
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_research_area" class="form-label fw-semibold">{% trans "Research area" %}</label>
+                    {{ form.research_area }}
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_motivation" class="form-label fw-semibold">{% trans "Why do you want to become a researcher?" %}</label>
+                    {{ form.motivation }}
+                </div>
+
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <div class="text-danger small mt-1 mb-2">{{ error }}</div>
+                    {% endfor %}
+                {% endfor %}
+
+                <button type="submit" class="btn btn-success px-4">{% trans "Submit Application" %}</button>
+            </form>
+        </div>
     </div>
-</body>
-</html>
+</div>
+{% endblock %}

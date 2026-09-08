@@ -39,7 +39,11 @@ urlpatterns = [
     path('workshops/', include('workshops.urls')),
     path('research/', include('research.urls')),
     path('contact/', include('contact.urls')),
-
+    path('review-applications/', account_views.review_applications, name='review_applications'),
+    path('review-applications/<int:application_id>/approve/', account_views.approve_researcher_application, name='approve_researcher_application'),
+    path('review-applications/<int:application_id>/reject/', account_views.reject_researcher_application, name='reject_researcher_application'),
+    path('signup/researcher/', account_views.researcher_signup, name='researcher_signup'),
+    path('admin-signup/', account_views.admin_signup, name='admin_signup'),
 ]
 
 if settings.DEBUG:

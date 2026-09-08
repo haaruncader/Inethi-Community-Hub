@@ -47,6 +47,7 @@ class ResearcherApplication(models.Model):
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='researcher_applications')
     institution = models.CharField(max_length=255)
+    institution_id = models.CharField(max_length=100, help_text="Staff/student ID number for verification")
     research_area = models.CharField(max_length=255)
     motivation = models.TextField(help_text=_("Why do you want to become a researcher?"))
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING)
