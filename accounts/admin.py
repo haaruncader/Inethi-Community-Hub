@@ -23,7 +23,7 @@ class CustomUserAdmin(UserAdmin):
 
 
 class ResearcherApplicationAdmin(admin.ModelAdmin):
-    list_display = ('user', 'institution', 'research_area', 'motivation_preview', 'status', 'submitted_at')
+    list_display = ('user', 'institution', 'institution_id', 'research_area', 'motivation_preview', 'status', 'submitted_at')
     list_filter = ('status',)
     actions = ['approve_applications', 'reject_applications']
 
@@ -59,3 +59,6 @@ class ResearcherApplicationAdmin(admin.ModelAdmin):
 
 admin.site.register(User, CustomUserAdmin)
 admin.site.register(ResearcherApplication, ResearcherApplicationAdmin)
+admin.site.site_header = "ComHub Administration"
+admin.site.site_title = "ComHub Admin"
+admin.site.index_title = "Dashboard"

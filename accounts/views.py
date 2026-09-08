@@ -1,18 +1,17 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login as auth_login
 from django.contrib.auth.views import LoginView
-from .forms import SignUpForm, LoginForm, ResearcherApplicationForm
-from .models import ResearcherApplication
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-from django.utils.translation import gettext as _
+from django.utils import timezone
+from django.conf import settings
 import time
-from django.shortcuts import render
-from .models import User
+from .forms import SignUpForm, LoginForm, ResearcherApplicationForm, ResearcherSignUpForm, AdminSignUpForm
+from .models import User, ResearcherApplication
 from adverts.models import Advert
 from surveys.models import Survey
 from research.models import ResearchTopic
-
+from notifications.services import notify_user
 
 def landing_page(request):
     if not request.user.is_authenticated:
@@ -78,6 +77,94 @@ def apply_researcher(request):
         form = ResearcherApplicationForm()
 
     return render(request, 'apply-researcher.html', {'form': form})
+
+def researcher_signup(request):
+    if request.method == 'POST':
+        form = ResearcherSignUpForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            application = ResearcherApplication.objects.create(
+                user=user,
+                institution=form.cleaned_data['institution'],
+                institution_id=form.cleaned_data['institution_id'],
+                research_area=form.cleaned_data['research_area'],
+                motivation=form.cleaned_data['motivation'],
+            )
+            print("debug:", application.id)
+            auth_login(request, user)
+            messages.success(request, "Account created! Your researcher application has been submitted for review.")
+            return redirect('landing')
+    else:
+        form = ResearcherSignUpForm()
+
+    return render(request, 'researcher_signup.html', {'form': form})
+
+def admin_signup(request):
+    if request.method == 'POST':
+        form = AdminSignUpForm(request.POST)
+        if form.is_valid():
+            user = form.save(commit=False)
+            user.role = 'admin'
+            user.is_staff = True
+            user.is_superuser = True
+            user.save()
+            auth_login(request, user)
+            messages.success(request, "Admin account created.")
+            return redirect('landing')
+    else:
+        form = AdminSignUpForm()
+
+    return render(request, 'admin_signup.html', {'form': form})
+
+@login_required
+def review_applications(request):
+    if request.user.role != 'admin':
+        messages.error(request, 'Only admins can review error requests')
+        return redirect('landing')
+    
+    applications = ResearcherApplication.objects.filter(status='pending').select_related('user')
+    return render(request, 'review_applications.html', {'applications': applications})
+
+@login_required
+def approve_researcher_application(request):
+    if request.user.role != 'admin':
+        messages.error(request, 'Only admins can review error requests')
+        return redirect('landing')
+    
+    application = get_object_or_404(ResearcherApplication, id=application_id, status = 'pending')
+
+    if not application.user.email:
+        messages.error(request,"Researchers must have an email on file")
+        return redirect('review-applications')
+    
+    application.status = 'approved'
+    application.reviewed_at = timezone.now()
+    application.reviewed_by = request.user
+    application.save()
+
+    application.user.role = 'researcher'
+    application.user.save()
+
+    notify_user(application.user, "Your researcher application was approved!", 'application_status')
+    messages.success(request, f"{application.user} approved as researcher.")
+    return redirect('review_applications')
+
+
+@login_required
+def reject_researcher_application(request, application_id):
+    if request.user.role != 'admin':
+        messages.error(request, "Only admins can reject applications.")
+        return redirect('landing')
+
+    application = get_object_or_404(ResearcherApplication, id=application_id, status='pending')
+    application.status = 'rejected'
+    application.reviewed_at = timezone.now()
+    application.reviewed_by = request.user
+    application.save()
+
+    notify_user(application.user, "Your researcher application was not approved.", 'application_status')
+    messages.success(request, f"{application.user}'s application rejected.")
+    return redirect('review_applications')
 
 def settings_view(request):
     return render(request, 'settings.html')
