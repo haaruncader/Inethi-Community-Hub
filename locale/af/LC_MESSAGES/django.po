@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-29 22:49+0200\n"
+"POT-Creation-Date: 2026-08-30 21:16+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -50,15 +50,15 @@ msgstr "Verwerp"
 msgid "Why do you want to become a researcher?"
 msgstr "Hoekom wil jy 'n navorser word?"
 
-#: .\accounts\views.py:35
+#: .\accounts\views.py:61
 msgid "You already have researcher or admin access"
 msgstr "Jy het reeds navorser- of admintoegang"
 
-#: .\accounts\views.py:40
+#: .\accounts\views.py:66
 msgid "You have a pending application"
 msgstr "Jy het 'n hangende aansoek"
 
-#: .\accounts\views.py:49
+#: .\accounts\views.py:75
 msgid "Your application has been submitted"
 msgstr "Jou aansoek is ingedien"
 
@@ -202,7 +202,8 @@ msgstr "%(name)s is verwerp."
 
 #: .\adverts\views.py:173 .\adverts\views.py:191
 msgid "You need to be accepted for this job before booking an interview."
-msgstr "Jy moet vir hierdie werk aanvaar word voordat jy 'n onderhoud kan bespreek."
+msgstr ""
+"Jy moet vir hierdie werk aanvaar word voordat jy 'n onderhoud kan bespreek."
 
 #: .\adverts\views.py:196
 msgid "You've already booked an interview slot for this job."
@@ -225,7 +226,8 @@ msgstr "Onderhoud bespreek!"
 #: .\adverts\views.py:246
 #, python-format
 msgid "Your interview for %(title)s on %(time)s was cancelled by the employer."
-msgstr "Jou onderhoud vir %(title)s op %(time)s is deur die werkgewer gekanselleer."
+msgstr ""
+"Jou onderhoud vir %(title)s op %(time)s is deur die werkgewer gekanselleer."
 
 #: .\adverts\views.py:258
 msgid "Interview slot cancelled and freed up."
@@ -324,12 +326,12 @@ msgstr "Opname suksesvol geskrap."
 msgid "Only researchers can access the researcher survey dashboard."
 msgstr "Slegs navorsers het toegang tot die navorser-opnamekontroleskerm."
 
-#: .\templates\adverts\advert_detail.html:10
+#: .\templates\adverts\advert_detail.html:10 .\templates\adverts\profile.html:9
 msgid "Back to Jobs"
 msgstr "Terug na werke"
 
 #: .\templates\adverts\advert_detail.html:24
-#: .\templates\adverts\advert_list.html:45
+#: .\templates\adverts\advert_list.html:53
 #, python-format
 msgid "Posted %(time)s ago"
 msgstr "%(time)s gelede geplaas"
@@ -349,8 +351,9 @@ msgid "Skills Needed"
 msgstr "Vaardighede benodig"
 
 #: .\templates\adverts\advert_detail.html:46
-#, python-format
-msgid "Posted by: %(email)s"
+#, fuzzy, python-format
+#| msgid "Posted by: %(email)s"
+msgid "Posted by: <strong>%(email)s</strong>"
 msgstr "Geplaas deur: %(email)s"
 
 #: .\templates\adverts\advert_detail.html:55
@@ -396,11 +399,6 @@ msgstr "Aanvaar"
 #, python-format
 msgid "Reject %(name)s?"
 msgstr "Verwerp %(name)s?"
-
-
-
-
-
 
 #: .\templates\adverts\advert_detail.html:95
 msgid "Reject"
@@ -452,6 +450,7 @@ msgid "Job Title"
 msgstr "Werkstitel"
 
 #: .\templates\adverts\advert_form.html:17
+#: .\templates\workshops\workshop_form.html:17
 msgid "Description"
 msgstr "Beskrywing"
 
@@ -493,44 +492,48 @@ msgstr "Soek"
 msgid "Clear"
 msgstr "Skoonmaak"
 
-#: .\templates\adverts\advert_list.html:31
+#: .\templates\adverts\advert_list.html:32
 #, python-format
 msgid "Results for \"%(query)s\""
 msgstr "Resultate vir \"%(query)s\""
 
-#: .\templates\adverts\advert_list.html:33
+#: .\templates\adverts\advert_list.html:34
 msgid "Jobs You Might Like"
 msgstr "Werke waarvan jy dalk sal hou"
 
-#: .\templates\adverts\advert_list.html:37
+#: .\templates\adverts\advert_list.html:38
 #, python-format
 msgid "%(count)s job available"
 msgid_plural "%(count)s jobs available"
 msgstr[0] "%(count)s werk beskikbaar"
 msgstr[1] "%(count)s werke beskikbaar"
 
-#: .\templates\adverts\advert_list.html:59
+#: .\templates\adverts\advert_list.html:43
+msgid "Post Job"
+msgstr "Plaas werk"
+
+#: .\templates\adverts\advert_list.html:67
 #, python-format
 msgid "Est. Time: %(duration)s"
 msgstr "Geskatte tyd: %(duration)s"
 
-#: .\templates\adverts\advert_list.html:79
+#: .\templates\adverts\advert_list.html:87
 msgid "View Job"
 msgstr "Bekyk werk"
 
-#: .\templates\adverts\advert_list.html:85
+#: .\templates\adverts\advert_list.html:93
 #, python-format
 msgid "Client: %(email)s"
 msgstr "Kliënt: %(email)s"
 
-#: .\templates\adverts\advert_list.html:86
+#: .\templates\adverts\advert_list.html:94
 #, python-format
 msgid "%(count)s applicant"
 msgid_plural "%(count)s applicants"
 msgstr[0] "%(count)s aansoeker"
 msgstr[1] "%(count)s aansoekers"
 
-#: .\templates\adverts\advert_list.html:91
+#: .\templates\adverts\advert_list.html:99
 msgid "No job adverts found."
 msgstr "Geen werksadvertensies gevind nie."
 
@@ -587,7 +590,8 @@ msgid "Cancel this booked interview?"
 msgstr "Kanselleer hierdie bespreekte onderhoud?"
 
 #: .\templates\adverts\manage_interview_slots.html:23
-#: .\templates\adverts\profile.html:108 .\templates\surveys\survey_form.html:30
+#: .\templates\adverts\profile.html:107 .\templates\surveys\survey_form.html:30
+#: .\templates\workshops\workshop_detail.html:83
 msgid "Cancel"
 msgstr "Kanselleer"
 
@@ -596,7 +600,7 @@ msgid "Delete this slot?"
 msgstr "Skrap hierdie tydgleuf?"
 
 #: .\templates\adverts\manage_interview_slots.html:28
-#: .\templates\adverts\profile.html:66
+#: .\templates\adverts\profile.html:67
 msgid "Delete"
 msgstr "Skrap"
 
@@ -629,34 +633,34 @@ msgstr "%(title)s met %(user)s — %(time)s"
 msgid "No booked interviews yet."
 msgstr "Nog geen bespreekte onderhoude nie."
 
-#: .\templates\adverts\profile.html:20
+#: .\templates\adverts\profile.html:22
 msgid "My Profile"
 msgstr "My profiel"
 
-#: .\templates\adverts\profile.html:26
+#: .\templates\adverts\profile.html:28
 #, python-format
 msgid "Job You Applied To (%(count)s)"
 msgid_plural "Jobs You Applied To (%(count)s)"
 msgstr[0] "Werk waarvoor jy aansoek gedoen het (%(count)s)"
 msgstr[1] "Werke waarvoor jy aansoek gedoen het (%(count)s)"
 
-#: .\templates\adverts\profile.html:37
+#: .\templates\adverts\profile.html:39
 #, python-format
 msgid "Applied as: %(name)s (%(phone)s)"
 msgstr "Aansoek gedoen as: %(name)s (%(phone)s)"
 
-#: .\templates\adverts\profile.html:44
+#: .\templates\adverts\profile.html:46
 msgid "You haven't applied for any jobs yet."
 msgstr "Jy het nog nie vir enige werke aansoek gedoen nie."
 
-#: .\templates\adverts\profile.html:50
+#: .\templates\adverts\profile.html:52
 #, python-format
 msgid "Job You Posted (%(count)s)"
 msgid_plural "Jobs You Posted (%(count)s)"
 msgstr[0] "Werk wat jy geplaas het (%(count)s)"
 msgstr[1] "Werke wat jy geplaas het (%(count)s)"
 
-#: .\templates\adverts\profile.html:62
+#: .\templates\adverts\profile.html:64
 #, python-format
 msgid "%(count)s Applicant"
 msgid_plural "%(count)s Applicants"
@@ -671,54 +675,59 @@ msgstr "Aansoeker se naam"
 msgid "No applications received yet."
 msgstr "Nog geen aansoeke ontvang nie."
 
-#: .\templates\adverts\profile.html:101
+#: .\templates\adverts\profile.html:100
 msgid "Delete Job Listing"
 msgstr "Skrap werksinskrywing"
 
-#, python-format
+#: .\templates\adverts\profile.html:104
+#, fuzzy, python-format
+#| msgid ""
+#| "Are you sure you want to delete \"%(title)s\"? This will permanently "
+#| "remove the listing and all submitted applications."
 msgid ""
-"Are you sure you want to delete \"%(title)s\"? This will "
+"Are you sure you want to delete <strong>\"%(title)s\"</strong>? This will "
 "permanently remove the listing and all submitted applications."
 msgstr ""
-"Is jy seker jy wil \"%(title)s\" skrap? Dit sal "
-"die inskrywing en alle ingediende aansoeke permanent verwyder."
+"Is jy seker jy wil \"%(title)s\" skrap? Dit sal die inskrywing en alle "
+"ingediende aansoeke permanent verwyder."
 
-#: .\templates\adverts\profile.html:111
+#: .\templates\adverts\profile.html:110
 msgid "Delete Job"
 msgstr "Skrap werk"
 
-#: .\templates\adverts\profile.html:120
+#: .\templates\adverts\profile.html:118
 msgid "You haven't posted any jobs yet."
 msgstr "Jy het nog nie enige werke geplaas nie."
 
-#: .\templates\adverts\profile.html:129
+#: .\templates\adverts\profile.html:125
 msgid "My Survey Sign-ups"
 msgstr "My opname-registrasies"
 
-#: .\templates\adverts\profile.html:130
+#: .\templates\adverts\profile.html:126
 msgid "Browse Surveys"
 msgstr "Blaai deur opnames"
 
-#: .\templates\adverts\profile.html:133
+#: .\templates\adverts\profile.html:132
+#: .\templates\workshops\workshop_attendees.html:24
 #, python-format
 msgid "Signed up %(date)s"
 msgstr "Geregistreer op %(date)s"
 
-#: .\templates\adverts\profile.html:134
+#: .\templates\adverts\profile.html:136
 msgid "You haven't signed up for any surveys yet."
 msgstr "Jy het nog nie vir enige opnames geregistreer nie."
 
-#: .\templates\adverts\profile.html:138
+#: .\templates\adverts\profile.html:144
 msgid "My Posted Surveys"
 msgstr "My geplaaste opnames"
 
-#: .\templates\adverts\profile.html:138
+#: .\templates\adverts\profile.html:146
 #: .\templates\surveys\survey_dashboard.html:10
 #: .\templates\surveys\survey_list.html:13
 msgid "Post Survey"
 msgstr "Plaas opname"
 
-#: .\templates\adverts\profile.html:139
+#: .\templates\adverts\profile.html:154
 #: .\templates\surveys\survey_dashboard.html:37
 msgid "You haven't posted any surveys yet."
 msgstr "Jy het nog nie enige opnames geplaas nie."
@@ -743,56 +752,39 @@ msgstr "Navorsingsgebied"
 msgid "ComHub - Job Marketplace"
 msgstr "ComHub - Werksmarkplein"
 
-#: .\templates\base.html:47
-msgid "Post Job"
-msgstr "Plaas werk"
-
-#: .\templates\base.html:61 .\templates\notification_list.html:5
+#: .\templates\base.html:68 .\templates\notification_list.html:5
 msgid "Notifications"
 msgstr "Kennisgewings"
 
-#: .\templates\base.html:69
+#: .\templates\base.html:76
 msgid "Menu"
 msgstr "Kieslys"
 
-#: .\templates\base.html:76 .\templates\index.html:14
+#: .\templates\base.html:83 .\templates\index.html:14
 #: .\templates\settings.html:9
 msgid "Settings"
 msgstr "Instellings"
 
-#: .\templates\base.html:81 .\templates\community_stats.html:5
+#: .\templates\base.html:88 .\templates\community_stats.html:5
 msgid "Community Stats"
 msgstr "Gemeenskapsstatistieke"
 
-#: .\templates\base.html:86 .\templates\workshops\workshop_list.html:6
+#: .\templates\base.html:93 .\templates\workshops\workshop_list.html:6
 msgid "Workshops"
 msgstr "Werkwinkels"
 
-#: .\templates\base.html:94
+#: .\templates\base.html:106
 msgid "Logout"
 msgstr "Teken uit"
 
-#: .\templates\base.html:101 .\templates\index.html:83
+#: .\templates\base.html:113 .\templates\index.html:83
 #: .\templates\login.html:44
 msgid "Log In"
 msgstr "Teken in"
 
-#: .\templates\base.html:126
-msgid "Survey"
-msgstr "Opname"
-
-#: .\templates\base.html:134
-msgid "Jobs"
-msgstr "Werke"
-
-#: .\templates\base.html:140
-msgid "Profile"
-msgstr "Profiel"
-
 #: .\templates\community_stats.html:11
 msgid "Users"
 msgstr "Gebruikers"
-
 
 #: .\templates\community_stats.html:17
 msgid "Researchers"
@@ -823,7 +815,8 @@ msgid ""
 "A community-driven marketplace connecting local talent with project "
 "opportunities."
 msgstr ""
-"'n Gemeenskapsgedrewe markplein wat plaaslike talent verbind met projekgeleenthede."
+"'n Gemeenskapsgedrewe markplein wat plaaslike talent verbind met "
+"projekgeleenthede."
 
 #: .\templates\index.html:52
 msgid "To get started, select your role:"
@@ -850,7 +843,6 @@ msgid "Continuing as"
 msgstr "Gaan voort as"
 
 #: .\templates\index.html:86 .\templates\signup.html:44
-#: .\templates\workshops\workshop_detail.html:48
 msgid "Sign Up"
 msgstr "Registreer"
 
@@ -867,7 +859,8 @@ msgid ""
 "Watch this short overview to learn how ComHub empowers local wireless "
 "communities."
 msgstr ""
-"Kyk na hierdie kort oorsig om te sien hoe ComHub plaaslike draadlose gemeenskappe bemagtig."
+"Kyk na hierdie kort oorsig om te sien hoe ComHub plaaslike draadlose "
+"gemeenskappe bemagtig."
 
 #: .\templates\index.html:105
 msgid "Your browser does not support the video tag."
@@ -921,7 +914,7 @@ msgstr "Donkermodus"
 msgid "Language"
 msgstr "Taal"
 
-#: .\templates\settings.html:59
+#: .\templates\settings.html:59 .\templates\workshops\workshop_attendees.html:6
 msgid "Back"
 msgstr "Terug"
 
@@ -1008,7 +1001,9 @@ msgstr "Sluit"
 
 #: .\templates\surveys\survey_detail.html:46
 msgid "You posted this survey. You can see registered participants below."
-msgstr "Jy het hierdie opname geplaas. Jy kan geregistreerde deelnemers hieronder sien."
+msgstr ""
+"Jy het hierdie opname geplaas. Jy kan geregistreerde deelnemers hieronder "
+"sien."
 
 #: .\templates\surveys\survey_detail.html:47
 #, python-format
@@ -1042,7 +1037,6 @@ msgid "Registration closed"
 msgstr "Registrasie gesluit"
 
 #: .\templates\surveys\survey_detail.html:71
-#: .\templates\workshops\workshop_detail.html:53
 msgid "Log in to sign up"
 msgstr "Teken in om te registreer"
 
@@ -1088,75 +1082,147 @@ msgstr "Bekyk opname"
 msgid "No surveys found."
 msgstr "Geen opnames gevind nie."
 
-#: .\templates\workshops\workshop_attendees.html:5
-#, python-format
-msgid "Attendees — %(title)s"
-msgstr "Bywoners — %(title)s"
-
-#: .\templates\workshops\workshop_attendees.html:9
-#, python-format
-msgid "%(email)s — signed up %(date)s"
-msgstr "%(email)s — geregistreer op %(date)s"
-
 #: .\templates\workshops\workshop_attendees.html:12
+#, python-format
+msgid "%(title)s"
+msgstr ""
+
+#: .\templates\workshops\workshop_attendees.html:15
+#, fuzzy, python-format
+#| msgid "%(count)s applicant"
+#| msgid_plural "%(count)s applicants"
+msgid "%(count)s signup"
+msgid_plural "%(count)s signups"
+msgstr[0] "%(count)s aansoeker"
+msgstr[1] "%(count)s aansoekers"
+
+#: .\templates\workshops\workshop_attendees.html:29
 msgid "No signups yet."
 msgstr "Nog geen registrasies nie."
 
-#: .\templates\workshops\workshop_detail.html:5
+#: .\templates\workshops\workshop_detail.html:6
 msgid "Back to Workshops"
 msgstr "Terug na werkwinkels"
 
-#: .\templates\workshops\workshop_detail.html:20
-msgid "When:"
-msgstr "Wanneer:"
-
-#: .\templates\workshops\workshop_detail.html:22
-msgid "Location:"
-msgstr "Ligging:"
-
-#: .\templates\workshops\workshop_detail.html:24
-msgid "Link:"
-msgstr "Skakel:"
-
-#: .\templates\workshops\workshop_detail.html:27
-msgid "Spots left:"
-msgstr "Plekke oor:"
-
-#: .\templates\workshops\workshop_detail.html:29
-#: .\templates\workshops\workshop_list.html:22
-#, python-format
-msgid "Hosted by %(email)s"
-msgstr "Aangebied deur %(email)s"
-
-#: .\templates\workshops\workshop_detail.html:34
+#: .\templates\workshops\workshop_detail.html:19
 msgid "View Attendees"
 msgstr "Bekyk bywoners"
 
-#: .\templates\workshops\workshop_detail.html:36
-msgid "Delete this workshop? This cannot be undone."
-msgstr "Skrap hierdie werkwinkel? Dit kan nie ongedaan gemaak word nie."
-
-#: .\templates\workshops\workshop_detail.html:40
+#: .\templates\workshops\workshop_detail.html:22
+#: .\templates\workshops\workshop_detail.html:76
+#: .\templates\workshops\workshop_detail.html:86
 msgid "Delete Workshop"
 msgstr "Skrap werkwinkel"
 
-#: .\templates\workshops\workshop_detail.html:44
-msgid "Cancel your signup?"
-msgstr "Kanselleer jou registrasie?"
+#: .\templates\workshops\workshop_detail.html:31
+msgid "Date & Time"
+msgstr ""
 
-#: .\templates\workshops\workshop_detail.html:46
-msgid "Cancel Signup"
-msgstr "Kanselleer registrasie"
+#: .\templates\workshops\workshop_detail.html:32
+#, fuzzy
+#| msgid "Hosted by %(email)s"
+msgid "Hosted by"
+msgstr "Aangebied deur %(email)s"
 
-#: .\templates\workshops\workshop_detail.html:50
-msgid "Signups closed"
+#: .\templates\workshops\workshop_detail.html:34
+#, fuzzy
+#| msgid "%(count)s spot remaining"
+#| msgid_plural "%(count)s spots remaining"
+msgid "Spots Remaining"
+msgstr "%(count)s plek oor"
+
+#: .\templates\workshops\workshop_detail.html:43
+msgid "You are registered"
+msgstr ""
+
+#: .\templates\workshops\workshop_detail.html:47
+#, fuzzy
+#| msgid "Registration closed"
+msgid "Cancel Registration"
+msgstr "Registrasie gesluit"
+
+#: .\templates\workshops\workshop_detail.html:52
+#, fuzzy
+#| msgid "Signups closed"
+msgid "Signups Closed"
 msgstr "Registrasies gesluit"
 
-#: .\templates\workshops\workshop_form.html:5
+#: .\templates\workshops\workshop_detail.html:57
+#, fuzzy
+#| msgid "Workshops"
+msgid "Join Workshop"
+msgstr "Werkwinkels"
+
+#: .\templates\workshops\workshop_detail.html:63
+#, fuzzy
+#| msgid "Log in to sign up"
+msgid "Log in to Join"
+msgstr "Teken in om te registreer"
+
+#: .\templates\workshops\workshop_detail.html:80
+#, fuzzy
+#| msgid "Delete this workshop? This cannot be undone."
+msgid ""
+"Are you sure you want to delete this workshop? This action cannot be undone."
+msgstr "Skrap hierdie werkwinkel? Dit kan nie ongedaan gemaak word nie."
+
+#: .\templates\workshops\workshop_form.html:7
+#, fuzzy
+#| msgid "Back to Workshops"
+msgid "Back to workshops"
+msgstr "Terug na werkwinkels"
+
+#: .\templates\workshops\workshop_form.html:9
 msgid "Create a Workshop"
 msgstr "Skep 'n werkwinkel"
 
-#: .\templates\workshops\workshop_form.html:9
+#: .\templates\workshops\workshop_form.html:13
+#, fuzzy
+#| msgid "Job Title"
+msgid "Title"
+msgstr "Werkstitel"
+
+#: .\templates\workshops\workshop_form.html:21
+msgid "Format"
+msgstr ""
+
+#: .\templates\workshops\workshop_form.html:25
+#, fuzzy
+#| msgid "Location:"
+msgid "Location"
+msgstr "Ligging:"
+
+#: .\templates\workshops\workshop_form.html:27 .\workshops\models.py:20
+msgid "Address, for in-person workshops"
+msgstr "Adres, vir persoonlike werkwinkels"
+
+#: .\templates\workshops\workshop_form.html:30
+#, fuzzy
+#| msgid "Online"
+msgid "Online Link"
+msgstr "Aanlyn"
+
+#: .\templates\workshops\workshop_form.html:32 .\workshops\models.py:21
+msgid "Meeting link, for online workshops"
+msgstr "Vergaderingskakel, vir aanlyn werkwinkels"
+
+#: .\templates\workshops\workshop_form.html:35
+msgid "Start Time"
+msgstr ""
+
+#: .\templates\workshops\workshop_form.html:39
+msgid "End Time"
+msgstr ""
+
+#: .\templates\workshops\workshop_form.html:43
+msgid "Capacity"
+msgstr ""
+
+#: .\templates\workshops\workshop_form.html:45 .\workshops\models.py:24
+msgid "Leave blank for unlimited"
+msgstr "Laat leeg vir onbeperk"
+
+#: .\templates\workshops\workshop_form.html:47
 msgid "Create Workshop"
 msgstr "Skep werkwinkel"
 
@@ -1166,20 +1232,31 @@ msgstr "Nuwe werkwinkel"
 
 #: .\templates\workshops\workshop_list.html:24
 #, python-format
+msgid "Hosted by %(email)s"
+msgstr "Aangebied deur %(email)s"
+
+#: .\templates\workshops\workshop_list.html:26
+#, python-format
 msgid " • %(count)s spot left"
 msgid_plural " • %(count)s spots left"
 msgstr[0] " • %(count)s plek oor"
 msgstr[1] " • %(count)s plekke oor"
 
 #: .\templates\workshops\workshop_list.html:30
+#, fuzzy
+#| msgid "New Workshop"
+msgid "View Workshop"
+msgstr "Nuwe werkwinkel"
+
+#: .\templates\workshops\workshop_list.html:36
 msgid "No workshops scheduled yet."
 msgstr "Nog geen werkwinkels geskeduleer nie."
 
-#: .\workshops\forms.py:23
+#: .\workshops\forms.py:29
 msgid "Location is required for in-person workshops."
 msgstr "Ligging word vereis vir persoonlike werkwinkels."
 
-#: .\workshops\forms.py:25
+#: .\workshops\forms.py:31
 msgid "A link is required for online workshops."
 msgstr "'n Skakel word vereis vir aanlyn werkwinkels."
 
@@ -1190,18 +1267,6 @@ msgstr "In persoon"
 #: .\workshops\models.py:10
 msgid "Online"
 msgstr "Aanlyn"
-
-#: .\workshops\models.py:20
-msgid "Address, for in-person workshops"
-msgstr "Adres, vir persoonlike werkwinkels"
-
-#: .\workshops\models.py:21
-msgid "Meeting link, for online workshops"
-msgstr "Vergaderingskakel, vir aanlyn werkwinkels"
-
-#: .\workshops\models.py:24
-msgid "Leave blank for unlimited"
-msgstr "Laat leeg vir onbeperk"
 
 #: .\workshops\views.py:31
 msgid "This workshop is no longer open for signups."
@@ -1235,7 +1300,34 @@ msgstr "Jy het nie toestemming om hierdie werkwinkel te skrap nie."
 msgid "Workshop deleted."
 msgstr "Werkwinkel geskrap."
 
+#~ msgid "Survey"
+#~ msgstr "Opname"
 
+#~ msgid "Jobs"
+#~ msgstr "Werke"
 
+#~ msgid "Profile"
+#~ msgstr "Profiel"
 
+#, python-format
+#~ msgid "Attendees — %(title)s"
+#~ msgstr "Bywoners — %(title)s"
 
+#, python-format
+#~ msgid "%(email)s — signed up %(date)s"
+#~ msgstr "%(email)s — geregistreer op %(date)s"
+
+#~ msgid "When:"
+#~ msgstr "Wanneer:"
+
+#~ msgid "Link:"
+#~ msgstr "Skakel:"
+
+#~ msgid "Spots left:"
+#~ msgstr "Plekke oor:"
+
+#~ msgid "Cancel your signup?"
+#~ msgstr "Kanselleer jou registrasie?"
+
+#~ msgid "Cancel Signup"
+#~ msgstr "Kanselleer registrasie"
