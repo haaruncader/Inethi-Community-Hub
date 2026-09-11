@@ -2,6 +2,7 @@ from django.db import models
 from django.conf import settings
 from django.core.validators import MinValueValidator
 from django.utils.translation import gettext_lazy as _
+from tags.models import Tag
 
 class Advert(models.Model):
     EXPERIENCE_CHOICES = [
@@ -61,6 +62,7 @@ class Application(models.Model):
     phone_number = models.CharField(max_length=20)
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING)
     applied_at = models.DateTimeField(auto_now_add=True)
+    tags = models.ManyToManyField(Tag, blank=True, related_name='adverts')
 
     class Meta:
         unique_together = ('advert', 'applicant')
@@ -83,6 +85,8 @@ class InterviewSlot(models.Model):
         related_name='interview_slot'
     )
     created_at = models.DateTimeField(auto_now_add=True)
+
+
 
     class Meta:
         ordering = ['start_time']

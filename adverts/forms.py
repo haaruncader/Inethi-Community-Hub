@@ -1,8 +1,17 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
 from .models import Advert, Application, InterviewSlot
+from tags.utils import parse_and_get_tags
+
 
 class AdvertForm(forms.ModelForm):
+    tags_input = forms.CharField(
+        required=False,
+        label=_("Tags"),
+        help_text=_("Comma-separated, e.g. Python, Design, Remote"),
+        widget=forms.TextInput(attrs={'placeholder': _('Python, Design, Remote')}),
+    )
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         for name, field in self.fields.items():
@@ -11,27 +20,36 @@ class AdvertForm(forms.ModelForm):
             else:
                 field.widget.attrs.setdefault('class', 'form-control')
 
+        # Pre-fill tags_input when editing an existing advert
+        if self.instance.pk:
+            self.fields['tags_input'].initial = ', '.join(t.name for t in self.instance.tags.all())
+
     def clean_skills_needed(self):
         value = self.cleaned_data['skills_needed']
         word_count = len(value.split())
         comma_count = value.count(',')
-        
         if word_count > 8 and comma_count == 0:
             raise forms.ValidationError(
                 _("Please list skills separated by commas (e.g. Painting, Gardening) rather than a full sentence.")
             )
         return value
 
+    def save(self, commit=True):
+        instance = super().save(commit=commit)
+        if commit:
+            instance.tags.set(parse_and_get_tags(self.cleaned_data['tags_input']))
+        return instance
+
     class Meta:
         model = Advert
         fields = [
-            'title', 
-            'summary', 
-            'duration', 
-            'experience_level', 
-            'payment_type', 
-            'budget_or_rate', 
-            'project_type', 
+            'title',
+            'summary',
+            'duration',
+            'experience_level',
+            'payment_type',
+            'budget_or_rate',
+            'project_type',
             'skills_needed'
         ]
         widgets = {

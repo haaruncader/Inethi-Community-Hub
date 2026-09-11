@@ -35,7 +35,6 @@ urlpatterns = [
     path('surveys/', include('surveys.urls')),
     path('i18n/', include('django.conf.urls.i18n')),
     path('settings/', account_views.settings_view, name='settings'),
-    path('stats/', include('stats.urls')),
     path('workshops/', include('workshops.urls')),
     path('research/', include('research.urls')),
     path('contact/', include('contact.urls')),
@@ -44,6 +43,8 @@ urlpatterns = [
     path('review-applications/<int:application_id>/reject/', account_views.reject_researcher_application, name='reject_researcher_application'),
     path('signup/researcher/', account_views.researcher_signup, name='researcher_signup'),
     path('admin-signup/', account_views.admin_signup, name='admin_signup'),
+    path('moderation/', include('moderation.urls')),
+    path('stats/', include('stats.urls')),
 ]
 
 if settings.DEBUG:

@@ -12,6 +12,11 @@ from adverts.models import Advert
 from surveys.models import Survey
 from research.models import ResearchTopic
 from notifications.services import notify_user
+from moderation.models import Report
+from workshops.models import Workshop, WorkshopSignup
+from surveys.models import SurveySignup
+from research.models import Comment
+from django.utils.translation import gettext as _
 
 def landing_page(request):
     if not request.user.is_authenticated:
@@ -22,7 +27,21 @@ def landing_page(request):
         'user_count': User.objects.count(),
         'job_count': Advert.objects.count(),
         'survey_count': Survey.objects.count(),
+        'workshop_count': Workshop.objects.count(),
     }
+
+    my_stats = {
+        'jobs_applied': request.user.job_applications.count(),
+        'surveys_joined': SurveySignup.objects.filter(participant=request.user).count(),
+        'workshops_joined': WorkshopSignup.objects.filter(participant=request.user).count(),
+    }
+
+    researcher_stats = None
+    if request.user.role in ('researcher', 'admin'):
+        researcher_stats = {
+            'active_workshops': Workshop.objects.filter(researcher=request.user, is_active=True).count(),
+            'topic_comments': Comment.objects.filter(topic__author=request.user).count(),
+        }
 
     topics = list(ResearchTopic.objects.all())
     featured_topic = None
@@ -32,6 +51,8 @@ def landing_page(request):
 
     return render(request, 'home.html', {
         'stats': stats,
+        'my_stats': my_stats,
+        'researcher_stats': researcher_stats,
         'featured_topic': featured_topic,
     })
 
@@ -119,14 +140,18 @@ def admin_signup(request):
 @login_required
 def review_applications(request):
     if request.user.role != 'admin':
-        messages.error(request, 'Only admins can review error requests')
+        messages.error(request, "Only admins can review this page.")
         return redirect('landing')
-    
-    applications = ResearcherApplication.objects.filter(status='pending').select_related('user')
-    return render(request, 'review_applications.html', {'applications': applications})
 
+    applications = ResearcherApplication.objects.filter(status='pending').select_related('user')
+    reports = Report.objects.filter(status='pending').select_related('reporter', 'content_type')
+
+    return render(request, 'review_applications.html', {
+        'applications': applications,
+        'reports': reports,
+    })
 @login_required
-def approve_researcher_application(request):
+def approve_researcher_application(request, application_id):
     if request.user.role != 'admin':
         messages.error(request, 'Only admins can review error requests')
         return redirect('landing')
@@ -168,3 +193,6 @@ def reject_researcher_application(request, application_id):
 
 def settings_view(request):
     return render(request, 'settings.html')
+
+
+

@@ -4,12 +4,35 @@ from django.contrib import messages
 from django.utils.translation import gettext as _
 from .models import Workshop, WorkshopSignup
 from .forms import WorkshopForm
-
+from django.db.models import Q
+from tags.models import Tag
 
 def workshop_list(request):
-    workshops = Workshop.objects.filter(is_active=True).order_by('start_time')
-    return render(request, 'workshops/workshop_list.html', {'workshops': workshops})
+    query = request.GET.get('q', '').strip()
+    tag_slug = request.GET.get('tag', '')
+    format_filter = request.GET.get('format', '')
 
+    workshops = Workshop.objects.filter(is_active=True).order_by('start_time')
+
+    if query:
+        workshops = workshops.filter(
+            Q(title__icontains=query) | Q(description__icontains=query)
+        )
+    if tag_slug:
+        workshops = workshops.filter(tags__slug=tag_slug)
+    if format_filter:
+        workshops = workshops.filter(format=format_filter)
+
+    all_tags = Tag.objects.filter(workshops__isnull=False).distinct()
+
+    return render(request, 'workshops/workshop_list.html', {
+        'workshops': workshops,
+        'all_tags': all_tags,
+        'selected_tag': tag_slug,
+        'selected_format': format_filter,
+        'format_choices': Workshop.Format.choices,
+        'query': query,
+    })
 
 def workshop_detail(request, pk):
     workshop = get_object_or_404(Workshop, pk=pk)

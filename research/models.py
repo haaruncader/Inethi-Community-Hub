@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from tags.models import Tag
 
 
 class ResearchTopic(models.Model):
@@ -14,7 +15,8 @@ class ResearchTopic(models.Model):
     video = models.FileField(upload_to='research_videos/', blank=True, null=True)
     image = models.ImageField(upload_to='research_images/', blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
-
+    tags = models.ManyToManyField(Tag, blank=True, related_name='research_topics')
+    
     class Meta:
         ordering = ['-created_at']
 

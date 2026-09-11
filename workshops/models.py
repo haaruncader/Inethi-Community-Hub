@@ -2,6 +2,7 @@ from django.conf import settings
 from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
+from tags.models import Tag
 
 
 class Workshop(models.Model):
@@ -24,7 +25,7 @@ class Workshop(models.Model):
     capacity = models.PositiveIntegerField(null=True, blank=True, help_text=_("Leave blank for unlimited"))
     created_at = models.DateTimeField(auto_now_add=True)
     is_active = models.BooleanField(default=True)
-
+    tags = models.ManyToManyField(Tag, blank=True, related_name='workshops')
     class Meta:
         ordering = ['start_time']
 

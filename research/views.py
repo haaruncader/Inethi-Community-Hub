@@ -3,12 +3,32 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from .models import ResearchTopic, Comment
 from .forms import ResearchTopicForm, CommentForm
+from tags.models import Tag
+from django.db.models import Q
 
 
 @login_required
 def topic_list(request):
+    query = request.GET.get('q', '').strip()
+    tag_slug = request.GET.get('tag', '')
+
     topics = ResearchTopic.objects.all()
-    return render(request, 'research/topic_list.html', {'topics': topics})
+
+    if query:
+        topics = topics.filter(
+            Q(title__icontains=query) | Q(description__icontains=query)
+        )
+    if tag_slug:
+        topics = topics.filter(tags__slug=tag_slug)
+
+    all_tags = Tag.objects.filter(research_topics__isnull=False).distinct()
+
+    return render(request, 'research/topic_list.html', {
+        'topics': topics,
+        'all_tags': all_tags,
+        'selected_tag': tag_slug,
+        'query': query,
+    })
 
 
 @login_required

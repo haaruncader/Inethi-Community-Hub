@@ -33,11 +33,17 @@
     {% endif %}
 
     {% if user == topic.author or user.role == 'admin' %}
-        <form method="post" action="{% url 'topic_delete' topic.pk %}" class="mt-2"
+        <form method="post" action="{% url 'topic_delete' topic.pk %}" class="mt-2 d-inline"
               onsubmit="return confirm('Delete this research topic?');">
             {% csrf_token %}
             <button type="submit" class="btn btn-outline-danger btn-sm">Delete Topic</button>
         </form>
+    {% endif %}
+
+    {% if user.is_authenticated and user != topic.author %}
+        <a href="{% url 'report_content' 'research' 'researchtopic' topic.pk %}" class="btn btn-sm btn-link text-muted mt-2">
+            <i class="bi bi-flag"></i> Report
+        </a>
     {% endif %}
 </div>
 
@@ -50,13 +56,20 @@
                 <span class="text-muted small">{{ comment.created_at|timesince }} ago</span>
             </div>
             <p class="mb-1">{{ comment.body }}</p>
-            {% if user == comment.author or user.role == 'admin' %}
-                <form method="post" action="{% url 'comment_delete' comment.pk %}"
-                      onsubmit="return confirm('Delete this comment?');">
-                    {% csrf_token %}
-                    <button type="submit" class="btn btn-sm btn-link text-danger p-0">Delete</button>
-                </form>
-            {% endif %}
+            <div class="d-flex gap-3">
+                {% if user == comment.author or user.role == 'admin' %}
+                    <form method="post" action="{% url 'comment_delete' comment.pk %}"
+                          onsubmit="return confirm('Delete this comment?');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-link text-danger p-0">Delete</button>
+                    </form>
+                {% endif %}
+                {% if user.is_authenticated and user != comment.author %}
+                    <a href="{% url 'report_content' 'research' 'comment' comment.pk %}" class="btn btn-sm btn-link text-muted p-0">
+                        <i class="bi bi-flag"></i> Report
+                    </a>
+                {% endif %}
+            </div>
         </div>
     {% empty %}
         <p class="text-muted">No comments yet.</p>

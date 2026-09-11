@@ -45,6 +45,12 @@
             <div class="text-muted small pt-2 border-top">
                 <span>{% blocktranslate with email=advert.author.email %}Posted by: <strong>{{ email }}</strong>{% endblocktranslate %}</span>
             </div>
+
+            {% if user.is_authenticated and user != advert.author %}
+                <a href="{% url 'report_content' 'adverts' 'advert' advert.pk %}" class="btn btn-sm btn-link text-muted mt-2 p-0">
+                    <i class="bi bi-flag"></i> {% translate "Report" %}
+                </a>
+            {% endif %}
         </div>
 
         <!-- Section: Employer View vs. Job Seeker View -->
