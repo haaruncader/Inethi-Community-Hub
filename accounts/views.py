@@ -64,7 +64,7 @@ def signup(request):
             user = form.save()
             print('user', user.email)
             auth_login(request, user)
-            return redirect('advert_list')
+            return redirect('home')
         
     else:
         form = SignUpForm()
@@ -79,12 +79,12 @@ class EmailLoginView(LoginView):
 def apply_researcher(request):
     if request.user.role != 'user':
         messages.info(request, _("You already have researcher or admin access"))
-        return redirect('advert_list')
+        return redirect('home')
 
     existing = ResearcherApplication.objects.filter(user=request.user, status='pending').first()
     if existing:
         messages.info(request, _("You have a pending application"))
-        return redirect('advert_list')
+        return redirect('home')
 
     if request.method == "POST":
         form = ResearcherApplicationForm(request.POST)
@@ -93,7 +93,7 @@ def apply_researcher(request):
             application.user = request.user
             application.save()
             messages.success(request, _("Your application has been submitted"))
-            return redirect("advert_list")
+            return redirect("home")
     else:
         form = ResearcherApplicationForm()
 

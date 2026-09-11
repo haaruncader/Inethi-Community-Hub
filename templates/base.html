@@ -58,7 +58,7 @@
             <div style="width: 40px;"></div>
             <!-- Top-Center: ComHub Logo -->
             <a class="navbar-brand fw-bold text-success fs-3 m-0 position-absolute start-50 translate-middle-x" 
-               href="{% if user.is_authenticated %}{% url 'advert_list' %}{% else %}/{% endif %}">
+               href="{% if user.is_authenticated %}{% url 'home' %}{% else %}/{% endif %}">
                 ComHub
             </a>
 
