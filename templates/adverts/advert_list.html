@@ -6,7 +6,7 @@
     <div class="col-md-9">
 
         <!-- Search Bar -->
-        <form method="GET" action="{% url 'advert_list' %}" class="mb-4">
+        <form method="GET" action="{% url 'advert_list' %}" class="mb-3">
             <div class="input-group shadow-sm">
                 <input 
                     type="text" 
@@ -18,13 +18,41 @@
                 <button class="btn btn-success px-4" type="submit">
                     <i class="bi bi-search"></i> {% translate "Search" %}
                 </button>
-                {% if query %}
+                {% if query or selected_tag or selected_experience %}
                     <a href="{% url 'advert_list' %}" class="btn btn-outline-secondary d-flex align-items-center">{% translate "Clear" %}</a>
                 {% endif %}
             </div>
         </form>
 
-        
+        <!-- Tag Filter Bar -->
+        {% if all_tags %}
+            <div class="d-flex flex-wrap gap-2 mb-2">
+                <a href="?{% if query %}q={{ query }}&{% endif %}{% if selected_experience %}experience={{ selected_experience }}{% endif %}"
+                   class="btn btn-sm {% if not selected_tag %}btn-success{% else %}btn-outline-secondary{% endif %}">
+                    {% translate "All Tags" %}
+                </a>
+                {% for tag in all_tags %}
+                    <a href="?{% if query %}q={{ query }}&{% endif %}tag={{ tag.slug }}{% if selected_experience %}&experience={{ selected_experience }}{% endif %}"
+                       class="btn btn-sm {% if selected_tag == tag.slug %}btn-success{% else %}btn-outline-secondary{% endif %}">
+                        {{ tag.name }}
+                    </a>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Experience Level Filter -->
+        <select onchange="window.location.href=this.value" class="form-select w-auto mb-4">
+            <option value="?{% if query %}q={{ query }}&{% endif %}{% if selected_tag %}tag={{ selected_tag }}{% endif %}">
+                {% translate "All Experience Levels" %}
+            </option>
+            {% for value, label in experience_choices %}
+                <option value="?{% if query %}q={{ query }}&{% endif %}{% if selected_tag %}tag={{ selected_tag }}&{% endif %}experience={{ value }}"
+                        {% if selected_experience == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
                 <h3 class="fw-bold m-0">
@@ -72,12 +100,10 @@
                     {{ advert.summary|truncatewords:35 }}
                 </p>
 
-                <!-- Skills Tags -->
+                <!-- Tags -->
                 <div class="d-flex flex-wrap gap-2 mb-3">
-                    {% for skill in advert.skills_needed.split %}
-                        <span class="badge badge-skill">{{ skill|slugify|title }}</span>
-                    {% empty %}
-                        <span class="badge badge-skill">{{ advert.skills_needed }}</span>
+                    {% for tag in advert.tags.all %}
+                        <span class="badge badge-skill">{{ tag.name }}</span>
                     {% endfor %}
                 </div>
 

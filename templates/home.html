@@ -33,7 +33,7 @@
     </div>
 </div>
 
-<div class="row justify-content-center">
+<div class="row justify-content-center mb-4">
     <div class="col-lg-8">
         <h5 class="fw-bold mb-3">Featured Research Topic</h5>
         {% if featured_topic %}
@@ -51,4 +51,58 @@
         {% endif %}
     </div>
 </div>
+
+<div class="row justify-content-center mb-4">
+    <div class="col-lg-8">
+        <h5 class="fw-bold mb-3">Your Activity</h5>
+        <div class="row g-3">
+            <div class="col-4">
+                <div class="card text-center p-3 border bg-white">
+                    <span class="fs-2 fw-bold text-success">{{ my_stats.jobs_applied }}</span>
+                    <span class="text-muted small">Jobs Applied To</span>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="card text-center p-3 border bg-white">
+                    <span class="fs-2 fw-bold text-success">{{ my_stats.surveys_joined }}</span>
+                    <span class="text-muted small">Surveys Joined</span>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="card text-center p-3 border bg-white">
+                    <span class="fs-2 fw-bold text-success">{{ my_stats.workshops_joined }}</span>
+                    <span class="text-muted small">Workshops Joined</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if researcher_stats %}
+<div class="row justify-content-center mb-4">
+    <div class="col-lg-8">
+        <h5 class="fw-bold mb-3">Researcher Activity</h5>
+        <div class="row g-3">
+            <div class="col-4">
+                <div class="card text-center p-3 border bg-white">
+                    <span class="fs-2 fw-bold text-success">{{ stats.workshop_count }}</span>
+                    <span class="text-muted small">Workshops Posted</span>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="card text-center p-3 border bg-white">
+                    <span class="fs-2 fw-bold text-success">{{ researcher_stats.active_workshops }}</span>
+                    <span class="text-muted small">Active Workshops</span>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="card text-center p-3 border bg-white">
+                    <span class="fs-2 fw-bold text-success">{{ researcher_stats.topic_comments }}</span>
+                    <span class="text-muted small">Comments on Your Topics</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
 {% endblock %}

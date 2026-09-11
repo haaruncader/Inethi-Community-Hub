@@ -6,22 +6,33 @@ from django.utils.translation import gettext as _
 from .models import Advert, Application, InterviewSlot
 from .forms import ApplicationForm, AdvertForm, InterviewSlotForm
 from notifications.services import notify_user
+from tags.models import Tag
 
 def advert_list(request):
-    """View to list and search all posted job adverts"""
     query = request.GET.get('q', '').strip()
+    tag_slug = request.GET.get('tag', '')
+    experience = request.GET.get('experience', '')
+
     adverts = Advert.objects.all().order_by('-created_at')
 
     if query:
         adverts = adverts.filter(
-            Q(title__icontains=query) |
-            Q(summary__icontains=query) |
-            Q(skills_needed__icontains=query)
+            Q(title__icontains=query) | Q(summary__icontains=query) | Q(skills_needed__icontains=query)
         )
+    if tag_slug:
+        adverts = adverts.filter(tags__slug=tag_slug)
+    if experience:
+        adverts = adverts.filter(experience_level=experience)
+
+    all_tags = Tag.objects.filter(adverts__isnull=False).distinct()
 
     return render(request, 'adverts/advert_list.html', {
         'adverts': adverts,
-        'query': query
+        'query': query,
+        'all_tags': all_tags,
+        'selected_tag': tag_slug,
+        'selected_experience': experience,
+        'experience_choices': Advert.EXPERIENCE_CHOICES,
     })
 
 @login_required

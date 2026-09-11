@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% block content %}
-<h2 class="fw-bold mb-4">Researcher Applications</h2>
+<h2 class="fw-bold mb-4">Admin Review</h2>
 
 {% if messages %}
     {% for message in messages %}
@@ -8,6 +8,8 @@
     {% endfor %}
 {% endif %}
 
+<!-- Researcher Applications -->
+<h5 class="fw-bold mb-3">Researcher Applications ({{ applications.count }})</h5>
 {% for app in applications %}
     <div class="card p-4 border bg-white mb-3">
         <div class="d-flex justify-content-between align-items-start">
@@ -26,8 +28,33 @@
         </div>
     </div>
 {% empty %}
-    <div class="card p-5 text-center text-muted">
-        <p class="fs-5 m-0">No pending applications.</p>
+    <p class="text-muted">No pending applications.</p>
+{% endfor %}
+
+<hr class="my-4">
+
+<!-- Reported Content -->
+<h5 class="fw-bold mb-3">Reported Content ({{ reports.count }})</h5>
+{% for report in reports %}
+    <div class="card p-4 border bg-white mb-3">
+        <div class="d-flex justify-content-between align-items-start">
+            <div>
+                <span class="badge bg-secondary mb-2">{{ report.content_type.model|title }}</span>
+                <h5 class="fw-bold mb-1">{{ report.content_object }}</h5>
+                <p class="text-muted small mb-1">Reported by {{ report.reporter.email }} • {{ report.created_at|timesince }} ago</p>
+                <p class="text-secondary mb-0"><strong>Reason:</strong> {{ report.reason }}</p>
+            </div>
+            <div class="d-flex flex-column gap-2">
+                <a href="{% url 'dismiss_report' report.id %}" class="btn btn-sm btn-outline-secondary"
+                   onclick="return confirm('Dismiss this report? No action will be taken.');">Dismiss</a>
+                <a href="{% url 'resolve_report' report.id %}" class="btn btn-sm btn-success"
+                   onclick="return confirm('Mark as reviewed? Content stays as-is.');">Mark Reviewed</a>
+                <a href="{% url 'delete_reported_content' report.id %}" class="btn btn-sm btn-outline-danger"
+                   onclick="return confirm('Permanently delete the reported content?');">Delete Content</a>
+            </div>
+        </div>
     </div>
+{% empty %}
+    <p class="text-muted">No pending reports.</p>
 {% endfor %}
 {% endblock %}

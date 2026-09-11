@@ -39,6 +39,8 @@ INSTALLED_APPS = [
     'workshops',
     'research',
     'contact',
+    'moderation',
+    'tags',
 ]
 
 AUTH_USER_MODEL = 'accounts.User'

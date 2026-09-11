@@ -9,12 +9,43 @@
     {% endif %}
 </div>
 
+<form method="GET" action="{% url 'topic_list' %}" class="mb-3">
+    <div class="input-group shadow-sm">
+        <input type="text" name="q" class="form-control bg-white"
+               placeholder="Search topics by title or description..." value="{{ query|default:'' }}">
+        <button class="btn btn-success px-4" type="submit"><i class="bi bi-search"></i> Search</button>
+        {% if query or selected_tag %}
+            <a href="{% url 'topic_list' %}" class="btn btn-outline-secondary d-flex align-items-center">Clear</a>
+        {% endif %}
+    </div>
+</form>
+
+{% if all_tags %}
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a href="?{% if query %}q={{ query }}{% endif %}" class="btn btn-sm {% if not selected_tag %}btn-success{% else %}btn-outline-secondary{% endif %}">
+            All Tags
+        </a>
+        {% for tag in all_tags %}
+            <a href="?{% if query %}q={{ query }}&{% endif %}tag={{ tag.slug }}" class="btn btn-sm {% if selected_tag == tag.slug %}btn-success{% else %}btn-outline-secondary{% endif %}">
+                {{ tag.name }}
+            </a>
+        {% endfor %}
+    </div>
+{% endif %}
+
 {% for topic in topics %}
     <div class="card job-card p-4 mb-3">
         <h5 class="fw-bold mb-1">
             <a href="{% url 'topic_detail' topic.pk %}" class="text-decoration-none text-dark">{{ topic.title }}</a>
         </h5>
         <p class="text-secondary mb-2">{{ topic.description|truncatewords:30 }}</p>
+
+        <div class="d-flex flex-wrap gap-2 mb-2">
+            {% for tag in topic.tags.all %}
+                <span class="badge badge-skill">{{ tag.name }}</span>
+            {% endfor %}
+        </div>
+
         <div class="text-muted small">
             By {{ topic.author.email }} • {{ topic.created_at|timesince }} ago • {{ topic.comments.count }} comments
         </div>
