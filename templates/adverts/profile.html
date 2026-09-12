@@ -119,22 +119,13 @@
             {% endif %}
         </div>
 
-        <!-- Section 3: My Survey Sign-ups -->
+        <!-- Section 3: Research Surveys -->
         <div class="card p-4 bg-white border mb-4 shadow-sm">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h4 class="fw-bold m-0">{% translate "My Survey Sign-ups" %}</h4>
+                <h4 class="fw-bold m-0">{% translate "Research Surveys" %}</h4>
                 <a href="{% url 'survey_list' %}" class="btn btn-outline-success btn-sm">{% translate "Browse Surveys" %}</a>
             </div>
-            {% for signup in my_survey_signups %}
-                <div class="border rounded p-3 mb-2 bg-light">
-                    <a class="fw-semibold text-decoration-none text-dark" href="{% url 'survey_detail' signup.survey.pk %}">{{ signup.survey.title }}</a>
-                    <div class="small text-muted mt-1">
-                        {% blocktranslate with date=signup.signed_up_at|date:"d M Y" %}Signed up {{ date }}{% endblocktranslate %}
-                    </div>
-                </div>
-            {% empty %}
-                <p class="text-muted m-0">{% translate "You haven't signed up for any surveys yet." %}</p>
-            {% endfor %}
+            <p class="text-muted m-0">{% translate "Browse a survey, read its details, and open the external survey link when you are ready to participate." %}</p>
         </div>
 
         <!-- Section 4: My Posted Surveys (Researchers Only) -->

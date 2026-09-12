@@ -70,3 +70,30 @@ class AdvertViewTests(TestCase):
         self.client.login(email='user@test.com', password='password123')
         response = self.client.get(self.create_url)
         self.assertEqual(response.status_code, 200)
+
+class AdminJobDeletionTests(TestCase):
+    def setUp(self):
+        self.admin = User.objects.create_user(email='admin-delete@example.com', password='pass1234', role='admin')
+        self.researcher = User.objects.create_user(email='researcher-delete@example.com', password='pass1234', role='researcher')
+        self.advert = Advert.objects.create(
+            author=self.researcher, title='Delete Me', summary='Test job', duration='1 month',
+            experience_level='BEGINNER', payment_type='FIXED', budget_or_rate=1000,
+            project_type='ONE_TIME', skills_needed='Django'
+        )
+
+    def test_admin_can_delete_any_job(self):
+        self.client.force_login(self.admin)
+        response = self.client.post(reverse('advert_delete', args=[self.advert.pk]))
+        self.assertRedirects(response, reverse('advert_list'))
+        self.assertFalse(Advert.objects.filter(pk=self.advert.pk).exists())
+
+    def test_researcher_can_only_delete_own_job(self):
+        other = Advert.objects.create(
+            author=self.admin, title='Admin Job', summary='Test job', duration='1 month',
+            experience_level='BEGINNER', payment_type='FIXED', budget_or_rate=1000,
+            project_type='ONE_TIME', skills_needed='Django'
+        )
+        self.client.force_login(self.researcher)
+        response = self.client.post(reverse('advert_delete', args=[other.pk]))
+        self.assertEqual(response.status_code, 404)
+        self.assertTrue(Advert.objects.filter(pk=other.pk).exists())

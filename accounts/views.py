@@ -14,9 +14,10 @@ from research.models import ResearchTopic
 from notifications.services import notify_user
 from moderation.models import Report
 from workshops.models import Workshop, WorkshopSignup
-from surveys.models import SurveySignup
 from research.models import Comment
 from django.utils.translation import gettext as _
+from auditlog.models import AuditLog
+from auditlog.services import record_action
 
 def landing_page(request):
     if not request.user.is_authenticated:
@@ -32,7 +33,7 @@ def landing_page(request):
 
     my_stats = {
         'jobs_applied': request.user.job_applications.count(),
-        'surveys_joined': SurveySignup.objects.filter(participant=request.user).count(),
+        'surveys_joined': Survey.objects.filter(is_active=True).count(),
         'workshops_joined': WorkshopSignup.objects.filter(participant=request.user).count(),
     }
 
@@ -64,6 +65,14 @@ def signup(request):
             user = form.save()
             print('user', user.email)
             auth_login(request, user)
+            record_action(
+                user,
+                AuditLog.Action.ACCOUNT_CREATED,
+                f"Created user account for {user.email}.",
+                object_type='User',
+                object_id=user.pk,
+                request=request,
+            )
             return redirect('home')
         
     else:
@@ -92,6 +101,14 @@ def apply_researcher(request):
             application = form.save(commit=False)
             application.user = request.user
             application.save()
+            record_action(
+                request.user,
+                AuditLog.Action.RESEARCHER_APPLICATION,
+                f"Submitted researcher application for {request.user.email}.",
+                object_type='ResearcherApplication',
+                object_id=application.pk,
+                request=request,
+            )
             messages.success(request, _("Your application has been submitted"))
             return redirect("home")
     else:
@@ -113,6 +130,22 @@ def researcher_signup(request):
             )
             print("debug:", application.id)
             auth_login(request, user)
+            record_action(
+                user,
+                AuditLog.Action.ACCOUNT_CREATED,
+                f"Created researcher applicant account for {user.email}.",
+                object_type='User',
+                object_id=user.pk,
+                request=request,
+            )
+            record_action(
+                user,
+                AuditLog.Action.RESEARCHER_APPLICATION,
+                f"Submitted researcher application for {user.email}.",
+                object_type='ResearcherApplication',
+                object_id=application.pk,
+                request=request,
+            )
             messages.success(request, "Account created! Your researcher application has been submitted for review.")
             return redirect('landing')
     else:
@@ -130,6 +163,14 @@ def admin_signup(request):
             user.is_superuser = True
             user.save()
             auth_login(request, user)
+            record_action(
+                user,
+                AuditLog.Action.ACCOUNT_CREATED,
+                f"Created admin account for {user.email}.",
+                object_type='User',
+                object_id=user.pk,
+                request=request,
+            )
             messages.success(request, "Admin account created.")
             return redirect('landing')
     else:
@@ -170,6 +211,15 @@ def approve_researcher_application(request, application_id):
     application.user.role = 'researcher'
     application.user.save()
 
+    record_action(
+        request.user,
+        AuditLog.Action.RESEARCHER_APPROVED,
+        f"Approved {application.user.email} as a researcher.",
+        object_type='ResearcherApplication',
+        object_id=application.pk,
+        request=request,
+    )
+
     notify_user(application.user, "Your researcher application was approved!", 'application_status')
     messages.success(request, f"{application.user} approved as researcher.")
     return redirect('review_applications')
@@ -186,6 +236,15 @@ def reject_researcher_application(request, application_id):
     application.reviewed_at = timezone.now()
     application.reviewed_by = request.user
     application.save()
+
+    record_action(
+        request.user,
+        AuditLog.Action.RESEARCHER_REJECTED,
+        f"Rejected researcher application for {application.user.email}.",
+        object_type='ResearcherApplication',
+        object_id=application.pk,
+        request=request,
+    )
 
     notify_user(application.user, "Your researcher application was not approved.", 'application_status')
     messages.success(request, f"{application.user}'s application rejected.")

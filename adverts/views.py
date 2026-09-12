@@ -7,6 +7,8 @@ from .models import Advert, Application, InterviewSlot
 from .forms import ApplicationForm, AdvertForm, InterviewSlotForm
 from notifications.services import notify_user
 from tags.models import Tag
+from auditlog.models import AuditLog
+from auditlog.services import record_action
 
 def advert_list(request):
     query = request.GET.get('q', '').strip()
@@ -79,15 +81,38 @@ def advert_detail(request, pk):
 
 @login_required
 def advert_delete(request, pk):
-    """View to delete a job advert posted by the user"""
-    advert = get_object_or_404(Advert, pk=pk, author=request.user)
-    
-    if request.method == 'POST':
-        advert.delete()
+    """Delete a job advert by its owner or an administrator.
+
+    Administrators may delete any advert. Regular users/researchers may
+    only delete adverts that they own, preserving the existing behaviour.
+    """
+    if request.user.role == 'admin':
+        advert = get_object_or_404(Advert, pk=pk)
+        redirect_url = 'advert_list'
+    else:
+        advert = get_object_or_404(Advert, pk=pk, author=request.user)
+        redirect_url = 'profile'
+
+    if request.method != 'POST':
+        messages.error(request, _("Job deletion must be confirmed."))
+        return redirect('advert_detail', pk=pk)
+
+    title = advert.title
+    advert_id = advert.pk
+    advert.delete()
+    record_action(
+        request.user,
+        AuditLog.Action.JOB_DELETED,
+        f"{'Administrator deleted' if request.user.role == 'admin' else 'Deleted'} job '{title}' ({advert_id}).",
+        object_type='Advert',
+        object_id=advert_id,
+        request=request,
+    )
+    if request.user.role == 'admin':
+        messages.success(request, _("Job '%(title)s' was deleted by an administrator.") % {'title': title})
+    else:
         messages.success(request, _("Job advert deleted successfully!"))
-        return redirect('profile')
-        
-    return redirect('profile')
+    return redirect(redirect_url)
 
 @login_required
 def advert_create(request):
@@ -98,6 +123,14 @@ def advert_create(request):
             advert = form.save(commit=False)
             advert.author = request.user
             advert.save()
+            record_action(
+                request.user,
+                AuditLog.Action.JOB_CREATED,
+                f"Created job '{advert.title}' ({advert.pk}).",
+                object_type='Advert',
+                object_id=advert.pk,
+                request=request,
+            )
             messages.success(request, _("Job advert created successfully!"))
             return redirect('advert_detail', pk=advert.pk)
     else:
@@ -110,13 +143,11 @@ def profile_view(request):
     """User profile page showing posted jobs and job applications"""
     posted_adverts = Advert.objects.filter(author=request.user).order_by('-created_at')
     my_applications = Application.objects.filter(applicant=request.user).select_related('advert').order_by('-applied_at')
-    my_survey_signups = request.user.survey_signups.select_related('survey').order_by('-signed_up_at')
     posted_surveys = request.user.surveys.all()
 
     return render(request, 'adverts/profile.html', {
         'posted_adverts': posted_adverts,
         'my_applications': my_applications,
-        'my_survey_signups': my_survey_signups,
         'posted_surveys': posted_surveys,
     })
 

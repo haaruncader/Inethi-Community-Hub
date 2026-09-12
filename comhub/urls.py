@@ -46,6 +46,7 @@ urlpatterns = [
     path('signup/researcher/', account_views.researcher_signup, name='researcher_signup'),
     path('admin-signup/', account_views.admin_signup, name='admin_signup'),
     path('moderation/', include('moderation.urls')),
+    path('audit-logs/', include('auditlog.urls')),
     path('stats/', include('stats.urls')),
 ]
 

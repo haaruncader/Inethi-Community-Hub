@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'research',
     'contact',
     'moderation',
+    'auditlog',
     'tags',
 ]
 

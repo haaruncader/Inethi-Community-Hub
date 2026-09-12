@@ -16,7 +16,7 @@ class SurveyForm(forms.ModelForm):
         model = Survey
         fields = [
             'title', 'description', 'topic', 'estimated_minutes',
-            'participant_limit', 'closing_date', 'is_active',
+            'survey_link', 'closing_date', 'is_active',
         ]
         widgets = {
             'description': forms.Textarea(attrs={
@@ -25,6 +25,6 @@ class SurveyForm(forms.ModelForm):
             }),
             'topic': forms.TextInput(attrs={'placeholder': _('e.g. Education, Technology, Health')}),
             'estimated_minutes': forms.NumberInput(attrs={'min': 1, 'placeholder': '10'}),
-            'participant_limit': forms.NumberInput(attrs={'min': 1, 'placeholder': _('Leave blank for unlimited participants')}),
+            'survey_link': forms.URLInput(attrs={'placeholder': 'https://forms.example.com/your-survey'}),
             'closing_date': forms.DateTimeInput(attrs={'type': 'datetime-local'}),
         }
