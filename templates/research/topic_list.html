@@ -1,10 +1,12 @@
 {% extends 'base.html' %}
+{% load i18n %}
+
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2 class="fw-bold m-0">Research Topics</h2>
+    <h2 class="fw-bold m-0">{% translate "Research Topics" %}</h2>
     {% if user.role in 'researcher,admin' %}
         <a href="{% url 'topic_create' %}" class="btn btn-success btn-sm">
-            <i class="bi bi-plus-lg"></i> New Topic
+            <i class="bi bi-plus-lg"></i> {% translate "New Topic" %}
         </a>
     {% endif %}
 </div>
@@ -12,10 +14,10 @@
 <form method="GET" action="{% url 'topic_list' %}" class="mb-3">
     <div class="input-group shadow-sm">
         <input type="text" name="q" class="form-control bg-white"
-               placeholder="Search topics by title or description..." value="{{ query|default:'' }}">
-        <button class="btn btn-success px-4" type="submit"><i class="bi bi-search"></i> Search</button>
+               placeholder="{% translate 'Search topics by title or description...' %}" value="{{ query|default:'' }}">
+        <button class="btn btn-success px-4" type="submit"><i class="bi bi-search"></i> {% translate "Search" %}</button>
         {% if query or selected_tag %}
-            <a href="{% url 'topic_list' %}" class="btn btn-outline-secondary d-flex align-items-center">Clear</a>
+            <a href="{% url 'topic_list' %}" class="btn btn-outline-secondary d-flex align-items-center">{% translate "Clear" %}</a>
         {% endif %}
     </div>
 </form>
@@ -23,7 +25,7 @@
 {% if all_tags %}
     <div class="d-flex flex-wrap gap-2 mb-4">
         <a href="?{% if query %}q={{ query }}{% endif %}" class="btn btn-sm {% if not selected_tag %}btn-success{% else %}btn-outline-secondary{% endif %}">
-            All Tags
+            {% translate "All Tags" %}
         </a>
         {% for tag in all_tags %}
             <a href="?{% if query %}q={{ query }}&{% endif %}tag={{ tag.slug }}" class="btn btn-sm {% if selected_tag == tag.slug %}btn-success{% else %}btn-outline-secondary{% endif %}">
@@ -47,12 +49,16 @@
         </div>
 
         <div class="text-muted small">
-            By {{ topic.author.email }} • {{ topic.created_at|timesince }} ago • {{ topic.comments.count }} comments
+            {% blocktranslate with email=topic.author.email time=topic.created_at|timesince count count=topic.comments.count %}
+                By {{ email }} • {{ time }} ago • {{ count }} comment
+            {% plural %}
+                By {{ email }} • {{ time }} ago • {{ count }} comments
+            {% endblocktranslate %}
         </div>
     </div>
 {% empty %}
     <div class="card p-5 text-center text-muted">
-        <p class="fs-5 m-0">No research topics posted yet.</p>
+        <p class="fs-5 m-0">{% translate "No research topics posted yet." %}</p>
     </div>
 {% endfor %}
 {% endblock %}

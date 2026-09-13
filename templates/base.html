@@ -141,7 +141,7 @@
                         {% else %}
                             <li>
                                 <a class="dropdown-item py-2 text-success" href="/admin/login/">
-                                    <i class="bi bi-box-arrow-in-right me-2"></i> {% trans "Log In" %}
+                                    <i class="bi bi-box-arrow-in-right me-2"></i> {% trans "Log In" %}   
                                 </a>
                             </li>
                         {% endif %}
@@ -164,23 +164,23 @@
         <div class="container d-flex justify-content-around align-items-center py-1">
             <a href="{% url 'survey_list' %}" class="text-center text-decoration-none text-secondary flex-fill">
                 <i class="bi bi-clipboard-data fs-4 d-block"></i>
-                <span class="small fw-semibold">Survey</span>
+                <span class="small fw-semibold">{% trans "Surveys" %}</span>
             </a>
             <a href="{% url 'advert_list' %}" class="text-center text-decoration-none text-secondary flex-fill">
                 <i class="bi bi-briefcase fs-4 d-block"></i>
-                <span class="small fw-semibold">Jobs</span>
+                <span class="small fw-semibold">{% trans "Jobs" %}</span>
             </a>
             <a href="{% url 'landing' %}" class="text-center text-decoration-none text-secondary flex-fill">
                 <i class="bi bi-house fs-4 d-block"></i>
-                <span class="small fw-semibold">Home</span>
+                <span class="small fw-semibold">{% trans "Home" %}</span>
             </a>
             <a href="{% url 'topic_list' %}" class="text-center text-decoration-none text-secondary flex-fill">
                 <i class="bi bi-journal-text fs-4 d-block"></i>
-                <span class="small fw-semibold">Research</span>
+                <span class="small fw-semibold">{% trans "Research" %}</span>
             </a>
             <a href="{% url 'profile' %}" class="text-center text-decoration-none text-secondary flex-fill">
                 <i class="bi bi-person-circle fs-4 d-block"></i>
-                <span class="small fw-semibold">Profile</span>
+                <span class="small fw-semibold">{% trans "Profile" %}</span>
             </a>
         </div>
     </nav>

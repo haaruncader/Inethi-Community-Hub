@@ -1,8 +1,10 @@
 {% extends 'base.html' %}
+{% load i18n %}
+
 {% block content %}
 <div class="row justify-content-center text-center py-4">
     <div class="col-lg-8">
-        <h1 class="display-5 fw-bold text-success mb-2">Welcome back</h1>
+        <h1 class="display-5 fw-bold text-success mb-2">{% translate "Welcome back" %}</h1>
     </div>
 </div>
 
@@ -10,32 +12,32 @@
     <div class="col-6 col-md-3">
         <div class="card text-center p-3 border bg-white">
             <span class="fs-2 fw-bold text-success">{{ stats.researcher_count }}</span>
-            <span class="text-muted small">Researchers</span>
+            <span class="text-muted small">{% translate "Researchers" %}</span>
         </div>
     </div>
     <div class="col-6 col-md-3">
         <div class="card text-center p-3 border bg-white">
             <span class="fs-2 fw-bold text-success">{{ stats.user_count }}</span>
-            <span class="text-muted small">Total Users</span>
+            <span class="text-muted small">{% translate "Total Users" %}</span>
         </div>
     </div>
     <div class="col-6 col-md-3">
         <div class="card text-center p-3 border bg-white">
             <span class="fs-2 fw-bold text-success">{{ stats.job_count }}</span>
-            <span class="text-muted small">Jobs Posted</span>
+            <span class="text-muted small">{% translate "Jobs Posted" %}</span>
         </div>
     </div>
     <div class="col-6 col-md-3">
         <div class="card text-center p-3 border bg-white">
             <span class="fs-2 fw-bold text-success">{{ stats.survey_count }}</span>
-            <span class="text-muted small">Surveys Posted</span>
+            <span class="text-muted small">{% translate "Surveys Posted" %}</span>
         </div>
     </div>
 </div>
 
 <div class="row justify-content-center mb-4">
     <div class="col-lg-8">
-        <h5 class="fw-bold mb-3">Featured Research Topic</h5>
+        <h5 class="fw-bold mb-3">{% translate "Featured Research Topic" %}</h5>
         {% if featured_topic %}
             <div class="card p-4 border bg-white">
                 {% if featured_topic.image %}
@@ -47,31 +49,31 @@
                 <p class="text-secondary mb-0">{{ featured_topic.description|truncatewords:30 }}</p>
             </div>
         {% else %}
-            <p class="text-muted">No research topics at this time.</p>
+            <p class="text-muted">{% translate "No research topics at this time." %}</p>
         {% endif %}
     </div>
 </div>
 
 <div class="row justify-content-center mb-4">
     <div class="col-lg-8">
-        <h5 class="fw-bold mb-3">Your Activity</h5>
+        <h5 class="fw-bold mb-3">{% translate "Your Activity" %}</h5>
         <div class="row g-3">
             <div class="col-4">
                 <div class="card text-center p-3 border bg-white">
                     <span class="fs-2 fw-bold text-success">{{ my_stats.jobs_applied }}</span>
-                    <span class="text-muted small">Jobs Applied To</span>
+                    <span class="text-muted small">{% translate "Jobs Applied To" %}</span>
                 </div>
             </div>
             <div class="col-4">
                 <div class="card text-center p-3 border bg-white">
                     <span class="fs-2 fw-bold text-success">{{ my_stats.surveys_joined }}</span>
-                    <span class="text-muted small">Surveys Joined</span>
+                    <span class="text-muted small">{% translate "Surveys Joined" %}</span>
                 </div>
             </div>
             <div class="col-4">
                 <div class="card text-center p-3 border bg-white">
                     <span class="fs-2 fw-bold text-success">{{ my_stats.workshops_joined }}</span>
-                    <span class="text-muted small">Workshops Joined</span>
+                    <span class="text-muted small">{% translate "Workshops Joined" %}</span>
                 </div>
             </div>
         </div>
@@ -81,24 +83,24 @@
 {% if researcher_stats %}
 <div class="row justify-content-center mb-4">
     <div class="col-lg-8">
-        <h5 class="fw-bold mb-3">Researcher Activity</h5>
+        <h5 class="fw-bold mb-3">{% translate "Researcher Activity" %}</h5>
         <div class="row g-3">
             <div class="col-4">
                 <div class="card text-center p-3 border bg-white">
                     <span class="fs-2 fw-bold text-success">{{ stats.workshop_count }}</span>
-                    <span class="text-muted small">Workshops Posted</span>
+                    <span class="text-muted small">{% translate "Workshops Posted" %}</span>
                 </div>
             </div>
             <div class="col-4">
                 <div class="card text-center p-3 border bg-white">
                     <span class="fs-2 fw-bold text-success">{{ researcher_stats.active_workshops }}</span>
-                    <span class="text-muted small">Active Workshops</span>
+                    <span class="text-muted small">{% translate "Active Workshops" %}</span>
                 </div>
             </div>
             <div class="col-4">
                 <div class="card text-center p-3 border bg-white">
                     <span class="fs-2 fw-bold text-success">{{ researcher_stats.topic_comments }}</span>
-                    <span class="text-muted small">Comments on Your Topics</span>
+                    <span class="text-muted small">{% translate "Comments on Your Topics" %}</span>
                 </div>
             </div>
         </div>

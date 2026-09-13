@@ -1,9 +1,23 @@
 {% extends 'base.html' %}
+{% load i18n %}
+
 {% block content %}
-<h2 class="fw-bold mb-3">{% if editing %}Edit Research Topic{% else %}Post a Research Topic{% endif %}</h2>
+<h2 class="fw-bold mb-3">
+    {% if editing %}
+        {% translate "Edit Research Topic" %}
+    {% else %}
+        {% translate "Post a Research Topic" %}
+    {% endif %}
+</h2>
 <form method="post" enctype="multipart/form-data">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit" class="btn btn-success">{% if editing %}Save Changes{% else %}Post Topic{% endif %}</button>
+    <button type="submit" class="btn btn-success">
+        {% if editing %}
+            {% translate "Save Changes" %}
+        {% else %}
+            {% translate "Post Topic" %}
+        {% endif %}
+    </button>
 </form>
 {% endblock %}
