@@ -48,6 +48,12 @@
             {% endfor %}
         </div>
 
+        <div class="mb-3">
+                    <a href="{% url 'topic_detail' topic.pk %}" class="btn btn-outline-success btn-sm">
+                        {% translate "View Topic" %}
+                    </a>
+                </div>
+
         <div class="text-muted small">
             {% blocktranslate with email=topic.author.email time=topic.created_at|timesince count count=topic.comments.count %}
                 By {{ email }} • {{ time }} ago • {{ count }} comment

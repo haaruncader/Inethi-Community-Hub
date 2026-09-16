@@ -47,7 +47,7 @@ class AdminSignUpForm(UserCreationForm):
 
     class Meta:
         model = User
-        fields = ('email',)   # admin_code left out — it's a form-only field, not a model field
+        fields = ('email',)   # admin_code left out - it's a form-only field, not a model field
 
     def clean_admin_code(self):
         code = self.cleaned_data.get('admin_code')

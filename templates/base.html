@@ -1,14 +1,18 @@
 {% load i18n %}
+{% comment %}
+This template handles global navigation, asset imports, and page layouts site-wide.
+It acts as the primary layout frame to standardise top branding and global CSS.
+{% endcomment %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% trans "ComHub - Job Marketplace" %}</title>
-    <!-- Bootstrap 5 CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
     <style>
         body { 
             background-color: #f7f9fa; 
@@ -20,7 +24,6 @@
         .badge-skill { background-color: #fff3cd; color: #856404; font-weight: 500; border-radius: 12px; padding: 6px 12px; }
         .bottom-nav { background-color: #ffffff; border-top: 1px solid #e0e0e0; z-index: 1030; }
 
-        /* Form styling — applies to every {{ form.as_p }} rendered form site-wide */
         form p {
             margin-bottom: 1rem;
         }
@@ -47,22 +50,38 @@
             border-color: #198754;
             box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.15);
         }
+
+        .bottom-nav a {
+            transition: all 0.2s ease-in-out;
+            border-radius: 8px;
+        }
+
+        .bottom-nav a:hover,
+        .bottom-nav a:active,
+        .bottom-nav a:focus,
+        .bottom-nav a.active {
+            color: #198754 !important; /* ComHub Green */
+        }
+
+        .bottom-nav a:hover i,
+        .bottom-nav a:active i,
+        .bottom-nav a:focus i {
+            filter: drop-shadow(0 0 8px rgba(25, 135, 84, 0.75));
+            transform: translateY(-2px);
+            transition: all 0.2s ease-in-out;
+        }
     </style>
 </head>
 <body>
 
-<!-- Header Navbar -->
     {% block navbar %}
     <nav class="navbar navbar-light bg-white border-bottom sticky-top py-2">
         <div class="container position-relative d-flex justify-content-between align-items-center">
             <div style="width: 40px;"></div>
-            <!-- Top-Center: ComHub Logo -->
             <a class="navbar-brand fw-bold text-success fs-3 m-0 position-absolute start-50 translate-middle-x" 
                href="{% if user.is_authenticated %}{% url 'home' %}{% else %}/{% endif %}">
                 ComHub
             </a>
-
-            <!-- Top-Right: Hamburger Menu (Settings & Logout) -->        
             <div class="d-flex align-items-center gap-2">
                 {% if unread_notification_count > 0 %}
                     <a href="{% url 'notification_list' %}" class="btn btn-light border-0 p-1 position-relative" aria-label="{% trans 'Notifications' %}">
@@ -153,12 +172,10 @@
     </nav>
     {% endblock %}
 
-<!-- Main Content Block -->
 <div class="container my-4">
     {% block content %}{% endblock %}
 </div>
 
-<!-- Sticky Bottom Navigation Bar -->
     {% block bottom_nav %}
     <nav class="navbar fixed-bottom bottom-nav shadow-lg">
         <div class="container d-flex justify-content-around align-items-center py-1">

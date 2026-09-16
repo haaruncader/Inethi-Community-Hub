@@ -1,12 +1,16 @@
 {% extends 'base.html' %}
 {% load i18n %}
+{% comment %}
+User profile dashboard displaying user account details, submitted job applications,
+posted jobs with applicant management, and researcher survey management.
+{% endcomment %}
 
 {% block content %}
 <div class="row justify-content-center">
     <div class="col-md-10">
 
         <a href="{% url 'home' %}" class="btn btn-outline-secondary btn-sm mb-3">
-            &larr; {% translate "Back to Jobs" %}
+            &larr; {% translate "Back to Home" %}
         </a>
         {% if messages %}
             {% for message in messages %}
@@ -17,13 +21,11 @@
             {% endfor %}
         {% endif %}
 
-        <!-- Account Info Header -->
         <div class="card p-4 bg-white border mb-4 shadow-sm">
             <h3 class="fw-bold mb-1">{% translate "My Profile" %}</h3>
             <p class="text-muted m-0"><i class="bi bi-envelope"></i> {{ user.email }}</p>
         </div>
 
-        <!-- Section 1: Jobs Applied To -->
         <div class="card p-4 bg-white border mb-4 shadow-sm">
             <h4 class="fw-bold mb-3">{% blocktranslate count count=my_applications.count %}Job You Applied To ({{ count }}){% plural %}Jobs You Applied To ({{ count }}){% endblocktranslate %}</h4>
             {% if my_applications %}
@@ -47,7 +49,6 @@
             {% endif %}
         </div>
 
-        <!-- Section 2: Jobs Posted & Applicants Received -->
         <div class="card p-4 bg-white border mb-4 shadow-sm">
             <h4 class="fw-bold mb-3">{% blocktranslate count count=posted_adverts.count %}Job You Posted ({{ count }}){% plural %}Jobs You Posted ({{ count }}){% endblocktranslate %}</h4>
             {% if posted_adverts %}
@@ -119,7 +120,6 @@
             {% endif %}
         </div>
 
-        <!-- Section 3: Research Surveys -->
         <div class="card p-4 bg-white border mb-4 shadow-sm">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h4 class="fw-bold m-0">{% translate "Research Surveys" %}</h4>
@@ -128,7 +128,6 @@
             <p class="text-muted m-0">{% translate "Browse a survey, read its details, and open the external survey link when you are ready to participate." %}</p>
         </div>
 
-        <!-- Section 4: My Posted Surveys (Researchers Only) -->
         {% if user.role == 'researcher' %}
             <div class="card p-4 bg-white border mb-4 shadow-sm">
                 <div class="d-flex justify-content-between align-items-center mb-3">

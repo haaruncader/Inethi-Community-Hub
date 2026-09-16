@@ -1,5 +1,9 @@
 {% extends 'base.html' %}
 {% load i18n %}
+{% comment %}
+User settings template displaying account metadata (email/role),
+language selector, and dynamic back-navigation routing.
+{% endcomment %}
 
 {% block bottom_nav %}{% endblock %}
 
@@ -8,33 +12,24 @@
     <div class="col-md-6 col-lg-5">
         <h3 class="fw-bold mb-4">{% trans "Settings" %}</h3>
 
-        <!-- Section 1: Data Usage -->
+        {% if user.is_authenticated %}
         <div class="card border-0 shadow-sm rounded-3 mb-3">
             <div class="card-body">
-                <h6 class="fw-bold text-muted text-uppercase mb-3 small">{% trans "Data Usage" %}</h6>
-                <div class="form-check form-switch d-flex justify-content-between align-items-center ps-0">
-                    <label class="form-check-label fw-semibold" for="highDataSwitch">
-                        {% trans "High Data Mode" %}
-                    </label>
-                    <input class="form-check-input ms-auto" type="checkbox" id="highDataSwitch">
+                <h6 class="fw-bold text-muted text-uppercase mb-3 small">{% trans "Account" %}</h6>
+                <div class="mb-2">
+                    <small class="text-muted d-block">{% trans "Email" %}</small>
+                    <span class="fw-semibold text-dark">{{ user.email }}</span>
                 </div>
+                {% if user.role %}
+                <div>
+                    <small class="text-muted d-block">{% trans "Role" %}</small>
+                    <span class="badge bg-light text-dark border fw-semibold text-capitalize">{{ user.role }}</span>
+                </div>
+                {% endif %}
             </div>
         </div>
+        {% endif %}
 
-        <!-- Section 2: Display -->
-        <div class="card border-0 shadow-sm rounded-3 mb-3">
-            <div class="card-body">
-                <h6 class="fw-bold text-muted text-uppercase mb-3 small">{% trans "Display" %}</h6>
-                <div class="form-check form-switch d-flex justify-content-between align-items-center ps-0">
-                    <label class="form-check-label fw-semibold" for="darkModeSwitch">
-                        {% trans "Dark Mode" %}
-                    </label>
-                    <input class="form-check-input ms-auto" type="checkbox" id="darkModeSwitch">
-                </div>
-            </div>
-        </div>
-
-        <!-- Section 3: Language -->
         <div class="card border-0 shadow-sm rounded-3 mb-3">
             <div class="card-body">
                 <h6 class="fw-bold text-muted text-uppercase mb-3 small">{% trans "Language" %}</h6>
@@ -53,7 +48,7 @@
             </div>
         </div>
 
-        <!-- Back Link -->
+
         <div class="text-center mt-4">
             <a id="backBtn" href="{% url 'home' %}" class="btn btn-outline-secondary btn-sm mb-3">
                 ← {% trans "Back" %}

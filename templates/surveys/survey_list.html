@@ -15,7 +15,6 @@
   {% endif %}
 </div>
 
-<!-- Search Bar -->
 <form method="GET" class="mb-4">
   <div class="input-group shadow-sm">
     <input 
@@ -53,7 +52,7 @@
           <i class="bi bi-clock me-1"></i>{% blocktranslate with mins=survey.estimated_minutes %}{{ mins }} min{% endblocktranslate %}
           {% blocktranslate with email=survey.researcher.email %} · By {{ email }}{% endblocktranslate %}
         </div>
-        <a href="{% url 'survey_detail' survey.pk %}" class="btn btn-outline-success fw-semibold">{% translate "View survey" %}</a>
+        <a href="{% url 'survey_detail' survey.pk %}" class="btn btn-outline-success btn-sm">{% translate "View survey" %}</a>
       </div>
     </div>
   </div>

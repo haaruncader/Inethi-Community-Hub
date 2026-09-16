@@ -4,8 +4,6 @@
 {% block content %}
 <div class="row justify-content-center">
     <div class="col-md-9">
-
-        <!-- Search Bar -->
         <form method="GET" action="{% url 'advert_list' %}" class="mb-3">
             <div class="input-group shadow-sm">
                 <input 
@@ -22,9 +20,8 @@
                     <a href="{% url 'advert_list' %}" class="btn btn-outline-secondary d-flex align-items-center">{% translate "Clear" %}</a>
                 {% endif %}
             </div>
-        </form>
 
-        <!-- Tag Filter Bar -->
+        </form>
         {% if all_tags %}
             <div class="d-flex flex-wrap gap-2 mb-2">
                 <a href="?{% if query %}q={{ query }}&{% endif %}{% if selected_experience %}experience={{ selected_experience }}{% endif %}"
@@ -40,7 +37,6 @@
             </div>
         {% endif %}
 
-        <!-- Experience Level Filter -->
         <select onchange="window.location.href=this.value" class="form-select w-auto mb-4">
             <option value="?{% if query %}q={{ query }}&{% endif %}{% if selected_tag %}tag={{ selected_tag }}{% endif %}">
                 {% translate "All Experience Levels" %}
@@ -76,17 +72,12 @@
 
         {% for advert in adverts %}
             <div class="card job-card bg-white p-4 mb-3">
-                <!-- Posted Timestamp -->
                 <div class="text-muted small mb-1">
                     {% blocktranslate with time=advert.created_at|timesince %}Posted {{ time }} ago{% endblocktranslate %}
                 </div>
-
-                <!-- Job Title -->
                 <h5 class="fw-bold mb-2">
                     {{ advert.title }}
                 </h5>
-
-                <!-- Upwork Meta Row (Price, Experience, Duration) -->
                 <div class="text-muted small mb-3">
                     <span class="fw-semibold text-dark">{{ advert.get_payment_type_display }}: R{{ advert.budget_or_rate }}</span>
                     &nbsp;•&nbsp;
@@ -94,27 +85,19 @@
                     &nbsp;•&nbsp;
                     <span>{% blocktranslate with duration=advert.duration %}Est. Time: {{ duration }}{% endblocktranslate %}</span>
                 </div>
-
-                <!-- Summary snippet -->
                 <p class="text-secondary mb-3">
                     {{ advert.summary|truncatewords:35 }}
                 </p>
-
-                <!-- Tags -->
                 <div class="d-flex flex-wrap gap-2 mb-3">
                     {% for tag in advert.tags.all %}
                         <span class="badge badge-skill">{{ tag.name }}</span>
                     {% endfor %}
                 </div>
-
-                <!-- View Job Button -->
                 <div class="mb-3">
                     <a href="{% url 'advert_detail' advert.pk %}" class="btn btn-outline-success btn-sm">
                         {% translate "View Job" %}
                     </a>
                 </div>
-
-                <!-- Footer info -->
                 <div class="d-flex align-items-center text-muted small pt-2 border-top">
                     <span><i class="bi bi-person-fill"></i> {% blocktranslate with email=advert.author.email %}Client: {{ email }}{% endblocktranslate %}</span>
                     <span class="ms-auto"><i class="bi bi-file-earmark-person"></i> {% blocktranslate count count=advert.applications.count %}{{ count }} applicant{% plural %}{{ count }} applicants{% endblocktranslate %}</span>

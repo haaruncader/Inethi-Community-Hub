@@ -4,7 +4,7 @@
 {% block content %}
 <div class="row justify-content-center">
   <div class="col-lg-8">
-    <a href="{% url 'survey_list' %}" class="text-decoration-none">&larr; {% translate "Back to surveys" %}</a>
+    <a href="{% url 'survey_list' %}" class="btn btn-outline-secondary btn-sm mb-3">&larr; {% translate "Back to surveys" %}</a>
     <div class="card job-card mt-3">
       <div class="card-body p-4">
         <div class="d-flex justify-content-between gap-3">
@@ -50,7 +50,7 @@
             <strong>{% translate "Ready to participate?" %}</strong><br>
             {% translate "Read the details above, then use the button below to open the researcher's survey." %}
           </div>
-          <a href="{{ survey.survey_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-lg">
+          <a href="{{ survey.survey_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success btn-sm">
             {% translate "Take the Survey" %} <i class="bi bi-box-arrow-up-right ms-1"></i>
           </a>
         {% else %}
