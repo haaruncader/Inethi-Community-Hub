@@ -98,6 +98,11 @@ It acts as the primary layout frame to standardise top branding and global CSS.
                     <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2">
                         {% if user.is_authenticated %}
                             <li>
+                                <a class="dropdown-item py-2" href="{% url 'profile' %}">
+                                    <i class="bi bi-person-circle me-2 text-secondary"></i> {% trans "Profile" %}
+                                </a>
+                            </li>
+                            <li>
                                 <a class="dropdown-item py-2" href="{% url 'settings' %}">
                                     <i class="bi bi-gear me-2 text-secondary"></i> {% trans "Settings" %}
                                 </a>
@@ -108,20 +113,17 @@ It acts as the primary layout frame to standardise top branding and global CSS.
                                 </a>
                             </li>
                             <li>
-                                <a class="dropdown-item py-2" href="{% url 'workshop_list' %}">
-                                    <i class="bi bi-easel me-2 text-secondary"></i> {% trans "Workshops" %}
-                                </a>
-                            </li>
-                            <li>
                                 <a class="dropdown-item py-2" href="{% url 'contact_view' %}">
                                     <i class="bi bi-telephone me-2 text-secondary"></i> Contacts
                                 </a>
                             </li>
-                            <li>
-                                <a class="dropdown-item py-2" href="{% url 'my_job_reports' %}">
-                                    <i class="bi bi-flag me-2 text-secondary"></i> {% trans "My Job Reports" %}
-                                </a>
-                            </li>
+                            {% if user.role != 'admin' %}
+                                <li>
+                                    <a class="dropdown-item py-2" href="{% url 'my_job_reports' %}">
+                                        <i class="bi bi-flag me-2 text-secondary"></i> {% trans "My Job Reports" %}
+                                    </a>
+                                </li>
+                            {% endif %}
                             {% if user.role == 'researcher' %}
                             <li>
                                 <a class="dropdown-item py-2" href="{% url 'survey_dashboard' %}">
@@ -195,9 +197,9 @@ It acts as the primary layout frame to standardise top branding and global CSS.
                 <i class="bi bi-journal-text fs-4 d-block"></i>
                 <span class="small fw-semibold">{% trans "Research" %}</span>
             </a>
-            <a href="{% url 'profile' %}" class="text-center text-decoration-none text-secondary flex-fill">
-                <i class="bi bi-person-circle fs-4 d-block"></i>
-                <span class="small fw-semibold">{% trans "Profile" %}</span>
+            <a href="{% url 'workshop_list' %}" class="text-center text-decoration-none text-secondary flex-fill">
+                <i class="bi bi-easel fs-4 d-block"></i>
+                <span class="small fw-semibold">{% trans "Workshops" %}</span>
             </a>
         </div>
     </nav>
