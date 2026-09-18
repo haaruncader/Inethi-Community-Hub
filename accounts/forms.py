@@ -42,12 +42,24 @@ class ResearcherSignUpForm(UserCreationForm):
         model = User
         fields = ('email',)
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            existing_class = field.widget.attrs.get('class', '')
+            field.widget.attrs['class'] = f"{existing_class} form-control".strip()    
+
 class AdminSignUpForm(UserCreationForm):
     admin_code = forms.CharField(label="Admin Invite Code", widget=forms.PasswordInput)
 
     class Meta:
         model = User
         fields = ('email',)   # admin_code left out - it's a form-only field, not a model field
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            existing_class = field.widget.attrs.get('class', '')
+            field.widget.attrs['class'] = f"{existing_class} form-control".strip()    
 
     def clean_admin_code(self):
         code = self.cleaned_data.get('admin_code')

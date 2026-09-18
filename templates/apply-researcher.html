@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <a href="{% url 'landing' %}" class="btn btn-outline-secondary btn-sm mb-3">
+            &larr; {% translate "Back" %}
+        </a>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="card p-4 bg-white border shadow-sm">
+            <h3 class="fw-bold mb-2">{% translate "Apply to Become a Researcher" %}</h3>
+            <p class="text-secondary mb-4">{% translate "Tell us a bit about your background and interests." %}</p>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label for="id_institution" class="form-label fw-semibold">{% translate "Institution" %}</label>
+                    {{ form.institution }}
+                    {% for error in form.institution.errors %}
+                        <div class="text-danger small mt-1">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_institution_id" class="form-label fw-semibold">{% translate "Institution ID" %}</label>
+                    {{ form.institution_id }}
+                    {% for error in form.institution_id.errors %}
+                        <div class="text-danger small mt-1">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_research_area" class="form-label fw-semibold">{% translate "Research Area" %}</label>
+                    {{ form.research_area }}
+                    {% for error in form.research_area.errors %}
+                        <div class="text-danger small mt-1">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-4">
+                    <label for="id_motivation" class="form-label fw-semibold">{% translate "Why do you want to become a researcher?" %}</label>
+                    {{ form.motivation }}
+                    {% for error in form.motivation.errors %}
+                        <div class="text-danger small mt-1">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <p class="text-muted small mb-3">
+                    <strong>{% translate "Privacy Notice:" %}</strong> {% translate "Personal details collected on this form are used strictly to process your request or application, shared only with site administrators and relevant listing owners, and included in aggregate community statistics." %}
+                </p>
+
+                <button type="submit" class="btn btn-success btn-lg w-100">{% translate "Submit Application" %}</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

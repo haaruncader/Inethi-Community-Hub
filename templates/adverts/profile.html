@@ -23,7 +23,8 @@ posted jobs with applicant management, and researcher survey management.
 
         <div class="card p-4 bg-white border mb-4 shadow-sm">
             <h3 class="fw-bold mb-1">{% translate "My Profile" %}</h3>
-            <p class="text-muted m-0"><i class="bi bi-envelope"></i> {{ user.email }}</p>
+            <p class="text-muted mb-1"><i class="bi bi-envelope"></i> {{ user.email }}</p>
+            <p class="text-muted m-0"><i class="bi bi-person-badge"></i> {{ user.get_role_display|default:user.role|title }}</p>
         </div>
 
         <div class="card p-4 bg-white border mb-4 shadow-sm">

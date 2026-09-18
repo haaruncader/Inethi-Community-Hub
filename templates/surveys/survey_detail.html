@@ -50,6 +50,10 @@
             <strong>{% translate "Ready to participate?" %}</strong><br>
             {% translate "Read the details above, then use the button below to open the researcher's survey." %}
           </div>
+
+          <p class="text-muted small mb-3">
+              <strong>{% translate "Privacy Notice" %}:</strong> {% translate "Responses collected from this survey are used strictly by the researcher and site administrators to assess community needs and compile aggregate statistics." %}
+          </p>
           <a href="{{ survey.survey_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success btn-sm">
             {% translate "Take the Survey" %} <i class="bi bi-box-arrow-up-right ms-1"></i>
           </a>

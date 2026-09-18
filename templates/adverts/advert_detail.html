@@ -146,6 +146,9 @@
                             <label class="form-label fw-semibold">{% translate "Phone Number" %}</label>
                             <input type="text" name="phone_number" class="form-control" placeholder="082 123 4567" required>
                         </div>
+                        <p class="text-muted small mb-3">
+                            <strong>{% translate "Privacy Notice:" %}</strong> {% translate "Personal details collected on this form are used strictly to process your request or application, shared only with site administrators and relevant listing owners, and included in aggregate community statistics." %}
+                        </p>
                         <button type="submit" class="btn btn-success px-4">{% translate "Submit Application" %}</button>
                     </form>
                 {% endif %}
