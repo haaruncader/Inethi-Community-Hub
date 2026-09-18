@@ -43,10 +43,17 @@
                 {% if featured_topic.image %}
                     <img src="{{ featured_topic.image.url }}" class="img-fluid rounded mb-3" alt="{{ featured_topic.title }}">
                 {% endif %}
+
                 <h5 class="fw-bold mb-1">
-                    <a href="{% url 'topic_detail' featured_topic.pk %}" class="text-decoration-none text-dark">{{ featured_topic.title }}</a>
+                    <a class="text-decoration-none text-dark">{{ featured_topic.title }}</a>
                 </h5>
-                <p class="text-secondary mb-0">{{ featured_topic.description|truncatewords:30 }}</p>
+                <p class="text-secondary mb-3">{{ featured_topic.description|truncatewords:30 }}</p>
+                <div class="mb-3">
+                    <a href="{% url 'topic_detail' featured_topic.pk %}" class="btn btn-outline-success btn-sm">
+                        {% translate "View Topic" %}
+                    </a>
+                </div>
+
             </div>
         {% else %}
             <p class="text-muted">{% translate "No research topics at this time." %}</p>
