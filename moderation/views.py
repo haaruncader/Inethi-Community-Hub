@@ -14,17 +14,24 @@ from .forms import ReportForm
 
 @login_required
 def report_content(request, app_label, model_name, object_id):
-    # This route is used for ComHub job reporting. Keep it restricted to adverts.
-    if app_label != 'adverts' or model_name != 'advert':
-        messages.error(request, _('Only job listings can be reported here.'))
-        return redirect('landing')
+    content_type = get_object_or_404(ContentType, app_label=app_label, model=model_name)
+    model_class = content_type.model_class()
+    target = get_object_or_404(model_class, pk=object_id)
 
-    content_type = get_object_or_404(ContentType, app_label='adverts', model='advert')
-    target = get_object_or_404(Advert, pk=object_id)
+    if model_name == 'researchtopic':
+        destination = redirect('topic_detail', pk=target.pk)
+    elif model_name == 'comment' and hasattr(target, 'topic'):
+        destination = redirect('topic_detail', pk=target.topic.pk)
+    elif model_name == 'advert':
+        destination = redirect('advert_detail', pk=target.pk)
+    else:
+        destination = redirect('landing')
 
-    if target.author == request.user:
-        messages.error(request, _('You cannot report your own job listing.'))
-        return redirect('advert_detail', pk=target.pk)
+    # Prevent users from reporting their own content
+    author = getattr(target, 'author', None)
+    if author == request.user:
+        messages.error(request, _('You cannot report your own content.'))
+        return destination
 
     if request.method == 'POST':
         form = ReportForm(request.POST)
@@ -36,8 +43,8 @@ def report_content(request, app_label, model_name, object_id):
                 status=Report.Status.PENDING,
             ).first()
             if existing:
-                messages.info(request, _('You already have a pending report for this job.'))
-                return redirect('advert_detail', pk=target.pk)
+                messages.info(request, _('You already have a pending report for this item.'))
+                return destination
 
             report = form.save(commit=False)
             report.reporter = request.user
@@ -45,19 +52,19 @@ def report_content(request, app_label, model_name, object_id):
             report.object_id = target.pk
             report.save()
 
+            item_display = getattr(target, 'title', f'{model_name} #{target.pk}')
             record_action(
                 request.user,
                 AuditLog.Action.JOB_REPORT_SUBMITTED,
-                f"Reported job '{target.title}' ({target.pk}): {report.reason}",
-                object_type='Advert',
+                f"Reported {model_name} '{item_display}' ({target.pk}): {report.reason}",
+                object_type=content_type.model.title(),
                 object_id=target.pk,
                 request=request,
             )
             messages.success(request, _('Report submitted. An admin will review it.'))
-            return redirect('advert_detail', pk=target.pk)
+            return destination
     else:
         form = ReportForm()
-
     return render(request, 'moderation/report_form.html', {'form': form, 'target': target})
 
 
