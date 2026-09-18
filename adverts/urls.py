@@ -17,4 +17,5 @@ urlpatterns = [
     path('slot/<int:slot_id>/cancel/', views.cancel_slot, name='cancel_slot'),
     path('slot/<int:slot_id>/delete/', views.delete_slot, name='delete_slot'),
     path('slot/<int:slot_id>/reschedule/', views.reschedule_booking, name='reschedule_booking'),
+    path('<int:pk>/edit/', views.advert_edit, name='advert_edit'),
 ]

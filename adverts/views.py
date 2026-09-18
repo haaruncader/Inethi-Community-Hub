@@ -157,6 +157,26 @@ def advert_create(request):
 
     return render(request, 'adverts/advert_form.html', {'form': form})   
 
+
+@login_required
+def advert_edit(request, pk):
+    advert = get_object_or_404(Advert, pk=pk)
+
+    if request.user != advert.author:
+        messages.error(request, _("You do not have permission to edit this job."))
+        return redirect('advert_detail', pk=pk)
+
+    if request.method == 'POST':
+        form = AdvertForm(request.POST, instance=advert)
+        if form.is_valid():
+            form.save()
+            messages.success(request, _("Job listing updated successfully!"))
+            return redirect('advert_detail', pk=advert.pk)
+    else:
+        form = AdvertForm(instance=advert)
+    return render(request, 'adverts/advert_edit.html', {'form': form, 'advert': advert})
+
+
 @login_required
 def profile_view(request):
     """User profile page showing posted jobs and job applications"""

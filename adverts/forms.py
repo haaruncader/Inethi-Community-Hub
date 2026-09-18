@@ -21,7 +21,7 @@ class AdvertForm(forms.ModelForm):
                 field.widget.attrs.setdefault('class', 'form-control')
 
         # Pre-fill tags_input when editing an existing advert
-        if self.instance.pk:
+        if self.instance.pk and hasattr(self.instance, 'tags'):
             self.fields['tags_input'].initial = ', '.join(t.name for t in self.instance.tags.all())
 
     def clean_skills_needed(self):
@@ -36,8 +36,8 @@ class AdvertForm(forms.ModelForm):
 
     def save(self, commit=True):
         instance = super().save(commit=commit)
-        if commit:
-            instance.tags.set(parse_and_get_tags(self.cleaned_data['tags_input']))
+        if commit and hasattr(instance, 'tags'):
+            instance.tags.set(parse_and_get_tags(self.cleaned_data.get('tags_input', '')))
         return instance
 
     class Meta:
@@ -51,8 +51,6 @@ class AdvertForm(forms.ModelForm):
             'budget_or_rate',
             'project_type',
             'skills_needed',
-            'end_date',
-            'is_active',
         ]
         widgets = {
             'summary': forms.Textarea(attrs={'rows': 4, 'placeholder': _('Describe the task or role...')}),

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <a href="{% url 'advert_detail' advert.pk %}" class="btn btn-outline-secondary btn-sm mb-3">
+            &larr; {% translate "Back to Job Details" %}
+        </a>
+
+        <div class="card bg-white p-4 border mb-4">
+            <h3 class="fw-bold mb-3">{% translate "Edit Job Listing" %}</h3>
+
+            <form method="post">
+                {% csrf_token %}
+                
+                {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <div class="form-text text-muted">{{ field.help_text }}</div>
+                        {% endif %}
+                        {% if field.errors %}
+                            <div class="text-danger small mt-1">
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                <p class="text-muted small my-3">
+                    <strong>{% translate "Privacy Notice:" %}</strong> {% translate "Personal details collected on this form are used strictly to process your request or application, shared only with site administrators and relevant listing owners, and included in aggregate community statistics." %}
+                </p>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success px-4">{% translate "Save Changes" %}</button>
+                    <a href="{% url 'advert_detail' advert.pk %}" class="btn btn-light px-4">{% translate "Cancel" %}</a>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
