@@ -3,50 +3,50 @@
 
 {% block content %}
 <div class="row justify-content-center">
-    <div class="col-md-8">
-        <a href="{% url 'workshop_list' %}" class="btn btn-outline-secondary btn-sm mb-3">&larr; {% translate "Back to workshops" %}</a>
-        <div class="card p-4 bg-white border shadow-sm">
-            <h3 class="fw-bold mb-4">{% translate "Create a Workshop" %}</h3>
-            <form method="POST">
-                {% csrf_token %}
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">{% translate "Title" %}</label>
-                    {{ form.title }}
-                </div>
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">{% translate "Description" %}</label>
-                    {{ form.description }}
-                </div>
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">{% translate "Format" %}</label>
-                    {{ form.format }}
-                </div>
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">{% translate "Location" %}</label>
-                    {{ form.location }}
-                    <div class="form-text">{% translate "Address, for in-person workshops" %}</div>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">{% translate "Online Link" %}</label>
-                    {{ form.online_link }}
-                    <div class="form-text">{% translate "Meeting link, for online workshops" %}</div>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">{% translate "Start Time" %}</label>
-                    {{ form.start_time }}
-                </div>
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">{% translate "End Time" %}</label>
-                    {{ form.end_time }}
-                </div>
-                <div class="mb-4">
-                    <label class="form-label fw-semibold">{% translate "Capacity" %}</label>
-                    {{ form.capacity }}
-                    <div class="form-text">{% translate "Leave blank for unlimited" %}</div>
-                </div>
-                <button type="submit" class="btn btn-success btn-lg w-100">{% translate "Create Workshop" %}</button>
-            </form>
-        </div>
-    </div>
+<div class="col-md-8">
+<a href="{% url 'workshop_list' %}" class="btn btn-outline-secondary btn-sm mb-3">&larr; {% translate "Back to workshops" %}</a>
+<div class="card p-4 bg-white border shadow-sm">
+<h3 class="fw-bold mb-4">{% if editing %}{% translate "Edit Workshop" %}{% else %}{% translate "Create a Workshop" %}{% endif %}</h3>
+<form method="POST">
+{% csrf_token %}
+<div class="mb-3">
+<label class="form-label fw-semibold">{% translate "Title" %}</label>
+{{ form.title }}
+</div>
+<div class="mb-3">
+<label class="form-label fw-semibold">{% translate "Description" %}</label>
+{{ form.description }}
+</div>
+<div class="mb-3">
+<label class="form-label fw-semibold">{% translate "Format" %}</label>
+{{ form.format }}
+</div>
+<div class="mb-3">
+<label class="form-label fw-semibold">{% translate "Location" %}</label>
+{{ form.location }}
+<div class="form-text">{% translate "Address, for in-person workshops" %}</div>
+</div>
+<div class="mb-3">
+<label class="form-label fw-semibold">{% translate "Online Link" %}</label>
+{{ form.online_link }}
+<div class="form-text">{% translate "Meeting link, for online workshops" %}</div>
+</div>
+<div class="mb-3">
+<label class="form-label fw-semibold">{% translate "Start Time" %}</label>
+{{ form.start_time }}
+</div>
+<div class="mb-3">
+<label class="form-label fw-semibold">{% translate "End Time" %}</label>
+{{ form.end_time }}
+</div>
+<div class="mb-4">
+<label class="form-label fw-semibold">{% translate "Capacity" %}</label>
+{{ form.capacity }}
+<div class="form-text">{% translate "Leave blank for unlimited" %}</div>
+</div>
+<button type="submit" class="btn btn-success btn-lg w-100">{% if editing %}{% translate "Save Changes" %}{% else %}{% translate "Create Workshop" %}{% endif %}</button>
+</form>
+</div>
+</div>
 </div>
 {% endblock %}

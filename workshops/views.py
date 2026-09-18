@@ -6,8 +6,11 @@ from .models import Workshop, WorkshopSignup
 from .forms import WorkshopForm
 from django.db.models import Q
 from tags.models import Tag
+from django.utils import timezone
 
 def workshop_list(request):
+    Workshop.objects.filter(end_time__lt=timezone.now()).delete()
+
     query = request.GET.get('q', '').strip()
     tag_slug = request.GET.get('tag', '')
     format_filter = request.GET.get('format', '')
@@ -30,12 +33,17 @@ def workshop_list(request):
         'all_tags': all_tags,
         'selected_tag': tag_slug,
         'selected_format': format_filter,
-        'format_choices': Workshop.Format.choices,
         'query': query,
     })
 
 def workshop_detail(request, pk):
     workshop = get_object_or_404(Workshop, pk=pk)
+
+    if workshop.end_time < timezone.now():
+        workshop.delete()
+        messages.info(request, "This workshop has ended and been removed.")
+        return redirect('workshop_list')
+
     has_signed_up = False
     if request.user.is_authenticated:
         has_signed_up = WorkshopSignup.objects.filter(workshop=workshop, participant=request.user).exists()
@@ -115,3 +123,22 @@ def workshop_delete(request, pk):
         return redirect('workshop_list')
 
     return redirect('workshop_detail', pk=pk)
+
+@login_required
+def workshop_edit(request, pk):
+    workshop = get_object_or_404(Workshop, pk=pk)
+
+    if request.user != workshop.researcher:
+        messages.error(request, "Only the workshop's creator can edit it.")
+        return redirect('workshop_detail', pk=pk)
+
+    if request.method == 'POST':
+        form = WorkshopForm(request.POST, instance=workshop)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Workshop updated.")
+            return redirect('workshop_detail', pk=pk)
+    else:
+        form = WorkshopForm(instance=workshop)
+
+    return render(request, 'workshops/workshop_form.html', {'form': form, 'editing': True})
