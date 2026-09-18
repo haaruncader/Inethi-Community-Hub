@@ -12,12 +12,17 @@
             <span class="badge bg-secondary mb-2">{{ workshop.get_format_display }}</span>
             <h2 class="fw-bold m-0">{{ workshop.title }}</h2>
         </div>
-        
+
         {% if user.is_authenticated and user == workshop.researcher or user.role == 'admin' %}
             <div class="d-flex gap-2">
                 <a href="{% url 'workshop_attendees' workshop.pk %}" class="btn btn-outline-secondary btn-sm">
                     {% translate "View Attendees" %}
                 </a>
+                {% if user == workshop.researcher %}
+                    <a href="{% url 'workshop_edit' workshop.pk %}" class="btn btn-outline-success btn-sm">
+                        {% translate "Edit" %}
+                    </a>
+                {% endif %}
                 <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteWorkshopModal">
                     {% translate "Delete Workshop" %}
                 </button>
@@ -34,7 +39,6 @@
             <p class="mb-0"><strong>{% translate "Spots Remaining" %}:</strong> {{ workshop.spots_left }} / {{ workshop.capacity }}</p>
         {% endif %}
     </div>
-
 
     {% if user.is_authenticated %}
         {% if has_signed_up %}
@@ -66,7 +70,7 @@
                 {% translate "Log in to Join" %}
             </a>
         </div>
-{% endif %}
+    {% endif %}
 
 </div>
 
