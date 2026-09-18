@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% load i18n %}{% block content %}
+<div class="row justify-content-center"><div class="col-md-7"><div class="card border-danger shadow-sm p-4">
+<h2 class="fw-bold text-danger">{% translate "Confirm Job Deletion" %}</h2>
+<p>{% blocktranslate with title=advert.title %}Are you sure you want to permanently delete <strong>{{ title }}</strong>? This will also remove its applications and interview slots.{% endblocktranslate %}</p>
+<form method="post">{% csrf_token %}<button class="btn btn-danger">Delete Job</button><a href="{% url 'advert_detail' advert.pk %}" class="btn btn-outline-secondary ms-2">Cancel</a></form>
+</div></div></div>{% endblock %}

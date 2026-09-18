@@ -29,6 +29,10 @@
             {% if survey.closing_date %} · {% blocktranslate with date=survey.closing_date %}Closes {{ date }}{% endblocktranslate %}{% endif %}
         </div>
         <a href="{% url 'survey_detail' survey.pk %}" class="btn btn-outline-success">{% translate "View survey" %}</a>
+        <a href="{% url 'survey_edit' survey.pk %}" class="btn btn-outline-success">{% translate "Edit" %}</a>
+        {% if survey.is_open %}
+        <form method="post" action="{% url 'survey_close' survey.pk %}" class="d-inline">{% csrf_token %}<button class="btn btn-outline-warning" onclick="return confirm('Close this survey?')">{% translate "Close" %}</button></form>
+        {% endif %}
         <a href="{{ survey.survey_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-success">{% translate "Open survey link" %}</a>
     </div>
 </div>

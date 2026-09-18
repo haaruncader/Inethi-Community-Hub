@@ -2,6 +2,7 @@ from django.db import models
 from django.conf import settings
 from django.core.validators import MinValueValidator
 from django.utils.translation import gettext_lazy as _
+from django.utils import timezone
 from tags.models import Tag
 
 class Advert(models.Model):
@@ -45,6 +46,12 @@ class Advert(models.Model):
     
     # Timestamps
     created_at = models.DateTimeField(auto_now_add=True)
+    end_date = models.DateTimeField(null=True, blank=True, help_text=_("When this job stops accepting applications."))
+    is_active = models.BooleanField(default=True)
+
+    @property
+    def is_open(self):
+        return self.is_active and (self.end_date is None or self.end_date > timezone.now())
 
     def __str__(self):
         return f"{self.title} ({self.get_payment_type_display()} - R{self.budget_or_rate})"

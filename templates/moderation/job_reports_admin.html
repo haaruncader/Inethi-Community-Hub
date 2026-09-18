@@ -58,9 +58,7 @@
                 {% csrf_token %}<button class="btn btn-sm btn-outline-secondary" type="submit">{% translate "Dismiss" %}</button>
             </form>
             {% if report.content_object %}
-            <form method="post" action="{% url 'delete_reported_content' report.pk %}" onsubmit="return confirm('{% translate "Permanently delete this job?" %}');">
-                {% csrf_token %}<button class="btn btn-sm btn-outline-danger" type="submit">{% translate "Delete Job" %}</button>
-            </form>
+            <a class="btn btn-sm btn-outline-danger" href="{% url 'delete_reported_content' report.pk %}">{% translate "Delete Job" %}</a>
             {% endif %}
         </div>
         {% endif %}

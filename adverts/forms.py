@@ -50,12 +50,15 @@ class AdvertForm(forms.ModelForm):
             'payment_type',
             'budget_or_rate',
             'project_type',
-            'skills_needed'
+            'skills_needed',
+            'end_date',
+            'is_active',
         ]
         widgets = {
             'summary': forms.Textarea(attrs={'rows': 4, 'placeholder': _('Describe the task or role...')}),
             'skills_needed': forms.TextInput(attrs={'placeholder': _('e.g. Python, MySQL, Design')}),
             'duration': forms.TextInput(attrs={'placeholder': _('e.g. 2 weeks, 1-3 months')}),
+            'end_date': forms.DateTimeInput(attrs={'type': 'datetime-local'}),
             'budget_or_rate': forms.NumberInput(attrs={'placeholder': _('Amount in ZAR'), 'min': 0, 'step': 1}),
         }
 

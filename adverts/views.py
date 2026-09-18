@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db.models import Q
 from django.utils.translation import gettext as _
+from django.utils import timezone
 from .models import Advert, Application, InterviewSlot
 from .forms import ApplicationForm, AdvertForm, InterviewSlotForm
 from notifications.services import notify_user
@@ -15,7 +16,18 @@ def advert_list(request):
     tag_slug = request.GET.get('tag', '')
     experience = request.GET.get('experience', '')
 
-    adverts = Advert.objects.all().order_by('-created_at')
+    now = timezone.now()
+    if request.user.is_authenticated and request.user.role == 'admin':
+        adverts = Advert.objects.all()
+    elif request.user.is_authenticated:
+        adverts = Advert.objects.filter(
+            Q(author=request.user) |
+            Q(is_active=True, end_date__isnull=True) |
+            Q(is_active=True, end_date__gt=now)
+        )
+    else:
+        adverts = Advert.objects.filter(is_active=True).filter(Q(end_date__isnull=True) | Q(end_date__gt=now))
+    adverts = adverts.order_by('-created_at')
 
     if query:
         adverts = adverts.filter(
@@ -41,6 +53,12 @@ def advert_list(request):
 def advert_detail(request, pk):
     """View to see full job details and apply with contact info"""
     advert = get_object_or_404(Advert, pk=pk)
+    if advert.end_date and advert.end_date <= timezone.now() and request.user != advert.author and request.user.role != 'admin':
+        messages.error(request, _("This job has expired."))
+        return redirect('advert_list')
+    if not advert.is_active and request.user != advert.author and request.user.role != 'admin':
+        messages.error(request, _("This job is closed."))
+        return redirect('advert_list')
     has_applied = Application.objects.filter(advert=advert, applicant=request.user).exists()
 
     if request.method == 'POST':
@@ -81,11 +99,7 @@ def advert_detail(request, pk):
 
 @login_required
 def advert_delete(request, pk):
-    """Delete a job advert by its owner or an administrator.
-
-    Administrators may delete any advert. Regular users/researchers may
-    only delete adverts that they own, preserving the existing behaviour.
-    """
+    """Show a confirmation page and delete a job for its owner or an admin."""
     if request.user.role == 'admin':
         advert = get_object_or_404(Advert, pk=pk)
         redirect_url = 'advert_list'
@@ -93,26 +107,31 @@ def advert_delete(request, pk):
         advert = get_object_or_404(Advert, pk=pk, author=request.user)
         redirect_url = 'profile'
 
-    if request.method != 'POST':
-        messages.error(request, _("Job deletion must be confirmed."))
-        return redirect('advert_detail', pk=pk)
+    if request.method == 'POST':
+        title = advert.title
+        advert_id = advert.pk
+        advert.delete()
+        record_action(
+            request.user,
+            AuditLog.Action.JOB_DELETED,
+            f"{'Administrator deleted' if request.user.role == 'admin' else 'Deleted'} job '{title}' ({advert_id}).",
+            object_type='Advert',
+            object_id=advert_id,
+            request=request,
+        )
+        messages.success(request, _("Job '%(title)s' was deleted.") % {'title': title})
+        return redirect(redirect_url)
 
-    title = advert.title
-    advert_id = advert.pk
-    advert.delete()
-    record_action(
-        request.user,
-        AuditLog.Action.JOB_DELETED,
-        f"{'Administrator deleted' if request.user.role == 'admin' else 'Deleted'} job '{title}' ({advert_id}).",
-        object_type='Advert',
-        object_id=advert_id,
-        request=request,
-    )
-    if request.user.role == 'admin':
-        messages.success(request, _("Job '%(title)s' was deleted by an administrator.") % {'title': title})
-    else:
-        messages.success(request, _("Job advert deleted successfully!"))
-    return redirect(redirect_url)
+    return render(request, 'adverts/advert_delete_confirm.html', {'advert': advert, 'is_admin': request.user.role == 'admin'})
+
+@login_required
+def advert_close(request, pk):
+    advert = get_object_or_404(Advert, pk=pk, author=request.user)
+    if request.method == 'POST':
+        advert.is_active = False
+        advert.save(update_fields=['is_active'])
+        messages.success(request, _("Job closed successfully."))
+    return redirect('advert_detail', pk=pk)
 
 @login_required
 def advert_create(request):

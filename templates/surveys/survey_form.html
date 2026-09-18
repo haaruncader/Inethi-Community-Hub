@@ -7,7 +7,7 @@
     <a href="{% url 'survey_list' %}" class="text-decoration-none">&larr; {% translate "Back to surveys" %}</a>
     <div class="card job-card mt-3">
       <div class="card-body p-4">
-        <h1 class="h3 mb-1">{% translate "Post a Research Survey" %}</h1>
+        <h1 class="h3 mb-1">{% if editing %}{% translate "Edit Research Survey" %}{% else %}{% translate "Post a Research Survey" %}{% endif %}</h1>
         <p class="text-muted">{% translate "Only approved researchers can publish surveys." %}</p>
         <form method="post" novalidate>
           {% csrf_token %}
@@ -26,7 +26,7 @@
               {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
             </div>
           {% endfor %}
-          <button class="btn btn-success" type="submit">{% translate "Publish Survey" %}</button>
+          <button class="btn btn-success" type="submit">{% if editing %}{% translate "Save Changes" %}{% else %}{% translate "Publish Survey" %}{% endif %}</button>
           <a class="btn btn-outline-secondary" href="{% url 'survey_list' %}">{% translate "Cancel" %}</a>
         </form>
       </div>

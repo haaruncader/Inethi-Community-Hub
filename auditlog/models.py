@@ -15,6 +15,10 @@ class AuditLog(models.Model):
         JOB_DELETED = 'job_deleted', _('Job deleted')
         SURVEY_CREATED = 'survey_created', _('Survey created')
         SURVEY_DELETED = 'survey_deleted', _('Survey deleted')
+        SURVEY_UPDATED = 'survey_updated', _('Survey updated')
+        SURVEY_CLOSED = 'survey_closed', _('Survey closed')
+        SURVEY_ADMIN_DELETED = 'survey_admin_deleted', _('Survey deleted by admin')
+        JOB_CLOSED = 'job_closed', _('Job closed')
         JOB_REPORT_SUBMITTED = 'job_report_submitted', _('Job report submitted')
         JOB_REPORT_REVIEWED = 'job_report_reviewed', _('Job report reviewed')
 

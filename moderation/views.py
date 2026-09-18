@@ -148,19 +148,28 @@ def delete_reported_content(request, report_id):
     advert_type = ContentType.objects.get_for_model(Advert)
     report = get_object_or_404(Report, pk=report_id, content_type=advert_type)
     advert = report.content_object
-    if advert is not None:
-        title = advert.title
-        advert_id = advert.pk
-        advert.delete()
-        record_action(
-            request.user,
-            AuditLog.Action.JOB_DELETED,
-            f"Administrator deleted reported job '{title}' ({advert_id}).",
-            object_type='Advert',
-            object_id=advert_id,
-            request=request,
-        )
-        messages.success(request, _('The reported job was deleted.'))
+    if advert is None:
+        messages.info(request, _('The reported job is no longer available.'))
+        return redirect('job_reports_admin')
+
+    if request.method != 'POST':
+        return render(request, 'moderation/delete_reported_job_confirm.html', {
+            'report': report,
+            'advert': advert,
+        })
+
+    title = advert.title
+    advert_id = advert.pk
+    advert.delete()
+    record_action(
+        request.user,
+        AuditLog.Action.JOB_DELETED,
+        f"Administrator deleted reported job '{title}' ({advert_id}).",
+        object_type='Advert',
+        object_id=advert_id,
+        request=request,
+    )
     report.status = Report.Status.REVIEWED
     report.save(update_fields=['status'])
+    messages.success(request, _('The reported job was deleted.'))
     return redirect('job_reports_admin')
