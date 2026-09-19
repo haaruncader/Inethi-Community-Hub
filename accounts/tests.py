@@ -1,11 +1,9 @@
-# accounts/tests.py
 from django.test import TestCase, Client
 from django.urls import reverse
 from django.contrib.auth import get_user_model
 from .forms import SignUpForm
 
 User = get_user_model()
-
 
 class SignUpTests(TestCase):
     def setUp(self):

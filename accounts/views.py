@@ -60,10 +60,8 @@ def landing_page(request):
 def signup(request):
     if request.method == 'POST':
         form = SignUpForm(request.POST)
-        print('Form errors', form.errors)
         if form.is_valid():
             user = form.save()
-            print('user', user.email)
             auth_login(request, user)
             record_action(
                 user,
