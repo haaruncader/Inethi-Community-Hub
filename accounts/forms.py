@@ -25,7 +25,7 @@ class LoginForm(AuthenticationForm):
 class ResearcherApplicationForm(forms.ModelForm):
     class Meta:
         model = ResearcherApplication
-        fields = ('institution', 'research_area', 'motivation')
+        fields = ('institution', 'institution_id', 'research_area', 'motivation')
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
