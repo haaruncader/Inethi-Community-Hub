@@ -50,11 +50,16 @@ def landing_page(request):
         rotation_index = int(time.time() // (2 * 3600)) % len(topics)
         featured_topic = topics[rotation_index]
 
+    featured_comments = []
+    if featured_topic:
+        featured_comments = featured_topic.comments.select_related('author').all()
+
     return render(request, 'home.html', {
         'stats': stats,
         'my_stats': my_stats,
         'researcher_stats': researcher_stats,
         'featured_topic': featured_topic,
+        'featured_comments': featured_comments,
     })
 
 def signup(request):

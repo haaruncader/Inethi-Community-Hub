@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <a href="{% url 'topic_detail' comment.topic.pk %}" class="btn btn-outline-secondary btn-sm mb-3">&larr; {% translate "Back to Topic" %}</a>
+        <div class="card bg-white p-4 border">
+            <h2 class="h4 fw-bold mb-3">{% translate "Edit Comment" %}</h2>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-success btn-sm">{% translate "Save Comment" %}</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

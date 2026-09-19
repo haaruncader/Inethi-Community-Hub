@@ -65,7 +65,11 @@ def report_content(request, app_label, model_name, object_id):
             return destination
     else:
         form = ReportForm()
-    return render(request, 'moderation/report_form.html', {'form': form, 'target': target})
+    return render(request, 'moderation/report_form.html', {
+        'form': form,
+        'target': target,
+        'back_url': destination.url,
+    })
 
 
 @login_required

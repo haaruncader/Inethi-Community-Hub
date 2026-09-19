@@ -88,6 +88,29 @@ def topic_delete(request, pk):
     return redirect('topic_detail', pk=pk)
 
 
+
+@login_required
+def comment_edit(request, pk):
+    comment = get_object_or_404(Comment, pk=pk)
+
+    if not (request.user == comment.author or request.user.role == 'admin'):
+        messages.error(request, "You don't have permission to edit this comment.")
+        return redirect('topic_detail', pk=comment.topic.pk)
+
+    if request.method == 'POST':
+        form = CommentForm(request.POST, instance=comment)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Comment updated.")
+            return redirect('topic_detail', pk=comment.topic.pk)
+    else:
+        form = CommentForm(instance=comment)
+
+    return render(request, 'research/comment_form.html', {
+        'form': form,
+        'comment': comment,
+    })
+
 @login_required
 def comment_delete(request, pk):
     comment = get_object_or_404(Comment, pk=pk)
