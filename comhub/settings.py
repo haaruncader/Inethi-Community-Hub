@@ -160,3 +160,6 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR/'media'
 
 ADMIN_SIGNUP_CODE = os.environ.get('ADMIN_SIGNUP_CODE', 'test-test-test-test')
+
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+DEFAULT_FROM_EMAIL = 'noreply@comhub.local'
