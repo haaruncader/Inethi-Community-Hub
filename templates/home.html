@@ -48,11 +48,41 @@
                     <a class="text-decoration-none text-dark">{{ featured_topic.title }}</a>
                 </h5>
                 <p class="text-secondary mb-3">{{ featured_topic.description|truncatewords:30 }}</p>
-                <div class="mb-3">
+                <div class="mb-3 d-flex gap-2 flex-wrap">
                     <a href="{% url 'topic_detail' featured_topic.pk %}" class="btn btn-outline-success btn-sm">
                         {% translate "View Topic" %}
                     </a>
+                    {% if user.is_authenticated and user != featured_topic.author %}
+                    <a href="{% url 'report_content' 'research' 'researchtopic' featured_topic.pk %}" class="btn btn-outline-danger btn-sm">
+                        <i class="bi bi-flag"></i> {% translate "Report" %}
+                    </a>
+                    {% endif %}
                 </div>
+
+                <h6 class="fw-bold mt-3 mb-2">{% translate "Comments" %}</h6>
+                {% for comment in featured_comments %}
+                    <div class="border rounded p-2 mb-2 text-start">
+                        <div class="d-flex justify-content-between">
+                            <strong class="small">{{ comment.author.email }}</strong>
+                            <span class="text-muted small">{{ comment.created_at|timesince }} ago</span>
+                        </div>
+                        <p class="small mb-1">{{ comment.body }}</p>
+                        <div class="d-flex gap-2">
+                            {% if user == comment.author or user.role == 'admin' %}
+                                <a href="{% url 'comment_edit' comment.pk %}" class="btn btn-sm btn-link p-0 text-success">
+                                    {% translate "Edit" %}
+                                </a>
+                            {% endif %}
+                            {% if user.is_authenticated and user != comment.author %}
+                                <a href="{% url 'report_content' 'research' 'comment' comment.pk %}" class="btn btn-sm btn-link p-0 text-muted">
+                                    <i class="bi bi-flag"></i> {% translate "Report" %}
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="text-muted small mb-0">{% translate "No comments yet." %}</p>
+                {% endfor %}
 
             </div>
         {% else %}
