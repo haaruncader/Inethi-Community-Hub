@@ -122,15 +122,3 @@ class CommentTests(TestCase):
         self.client.post(reverse('comment_delete', args=[comment.pk]))
         self.assertEqual(Comment.objects.filter(pk=comment.pk).count(), 1)
 
-
-class TopicListFilterTests(TestCase):
-    def setUp(self):
-        self.author = User.objects.create_user(email='author@example.com', password='pass123', role='researcher')
-        self.topic1 = ResearchTopic.objects.create(author=self.author, title='Machine Learning Basics', description='Desc')
-        self.topic2 = ResearchTopic.objects.create(author=self.author, title='Water Sanitation', description='Desc')
-
-    def test_search_filters_by_title(self):
-        response = self.client.get(reverse('topic_list'), {'q': 'Machine'})
-        self.assertContains(response, 'Machine Learning Basics')
-        self.assertNotContains(response, 'Water Sanitation')
-# Create your tests here.

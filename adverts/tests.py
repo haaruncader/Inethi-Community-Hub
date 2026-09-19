@@ -6,7 +6,6 @@ from .forms import AdvertForm
 
 User = get_user_model()
 
-
 class AdvertModelTests(TestCase):
     """Tests for the Advert model definition, fields, and string representations."""
 
